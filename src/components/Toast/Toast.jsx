@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
-import styled, { keyframes } from 'styled-components';
+import { styled, keyframes } from 'styled-components';
 const noop = () => {};
 
 // Icons
@@ -345,12 +345,21 @@ const Logo = ({ type, $main, $side }) => {
   );
 };
 
-export const ToastContainer = ({ toasts, ...rest }) => {
+const EMPTY_TOASTS = [];
+
+export const ToastContainer = ({ toasts = EMPTY_TOASTS, ...rest }) => {
   const [allToasts, setAllToasts] = useState(toasts);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     setAllToasts(toasts);
   }, [toasts]);
+
+  if (!isMounted) return null;
 
   const renderToasts = ({ type, id, title, subtitle, duration, onExpire = noop }, i) => (
     <Toast {...{ type, title, subtitle, duration }} key={id} onExpire={onExpire} />

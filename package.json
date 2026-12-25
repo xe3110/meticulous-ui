@@ -1,6 +1,6 @@
 {
   "name": "meticulous-ui",
-  "version": "3.12.2",
+  "version": "3.12.3",
   "license": "ISC",
   "description": "A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications.",
   "types": "./index.d.ts",
@@ -86,15 +86,9 @@
     "node": ">=16"
   },
   "peerDependencies": {
-    "prop-types": ">=15.0.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "styled-components": "^6.0.0"
-  },
-  "peerDependenciesMeta": {
-    "prop-types": {
-      "optional": true
-    }
   },
   "keywords": [
     "react",
@@ -129,7 +123,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --mode lib",
     "generate-dts": "node src/scripts/generate-dts.js",
     "format": "npx prettier --write .",
     "generate-icons": "rm -rf src/components/Icons/* && node src/scripts/generateIcons.js && npx prettier --write .",
@@ -146,6 +140,7 @@
     "@types/react": "^19.2.15",
     "@vitejs/plugin-react": "^5.0.4",
     "babel-plugin-annotate-pure-calls": "^0.5.0",
+    "babel-plugin-transform-react-remove-prop-types": "^0.4.24",
     "eslint-plugin-storybook": "^9.1.10",
     "gh-pages": "^6.3.0",
     "prop-types": "^15.8.1",

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import { white, grey, black } from '../../colors';
 import NavItem from './components/NavItem';
 import BottomNav from './components/BottomNav';

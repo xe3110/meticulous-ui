@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import PropTypes from 'prop-types';
 import grey from '../../colors/grey';
 import green from '../../colors/green';

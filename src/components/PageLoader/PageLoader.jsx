@@ -9,7 +9,7 @@ import violet from '../../colors/violet';
 import teal from '../../colors/teal';
 import purple from '../../colors/purple';
 import pink from '../../colors/pink';
-import styled, { keyframes } from 'styled-components';
+import { styled, keyframes } from 'styled-components';
 
 const COLOR_SHADE_MAP = {
   blue,

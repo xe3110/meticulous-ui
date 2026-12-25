@@ -1,6 +1,6 @@
 import P from '../../Typography/P';
 import blue from '../../../colors/blue';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import grey from '../../../colors/grey';
 
 const Circle = styled.div`
@@ -74,12 +74,12 @@ const Radio = ({
   const innerShade = color?.m500 ?? blue.m500;
   const outerShade = color?.m800 ?? blue.m800;
 
-  const changeHandler = () => onChange(value);
+  const changeHandler = () => onChange?.(value);
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (!disabled) onChange(value);
+      if (!disabled) onChange?.(value);
     }
   };
 

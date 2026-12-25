@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 const ChevronSvg = styled.svg`
   transform: ${({ $direction }) => ($direction === 'up' ? 'rotate(180deg)' : 'none')};

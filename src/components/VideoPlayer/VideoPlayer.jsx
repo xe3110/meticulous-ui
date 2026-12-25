@@ -3,7 +3,7 @@ import { useSpacebarToggle } from './useSpacebarToggle';
 import VolumeBar from './components/Volumebar/Volumebar';
 import { useVolumeOverlay } from './useVolumeOverlay';
 import Shimmer from '../Shimmer';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import black from '../../colors/black';
 
 const ShimmerOverlay = styled.div`

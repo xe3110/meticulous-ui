@@ -8,7 +8,7 @@ import Link from '../../Icons/Link';
 import colors from '../../../colors/colorMap';
 import Ripple from '../../Ripple';
 import { MEDIUM, SIZE } from './constants';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import P from '../../Typography/P';
 
 const UploadBtnContainer = styled.div`

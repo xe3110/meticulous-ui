@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 import icons from '../src/components/Icons';
 import grey from '../src/colors/grey';

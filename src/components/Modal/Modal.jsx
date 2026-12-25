@@ -1,7 +1,7 @@
 import { useEffect, useCallback, useRef, useState, isValidElement, useId } from 'react';
 import PropTypes from 'prop-types';
 import { createPortal } from 'react-dom';
-import styled, { css, keyframes } from 'styled-components';
+import { styled, css, keyframes } from 'styled-components';
 import grey from '../../colors/grey';
 import white from '../../colors/white';
 
@@ -186,6 +186,7 @@ const Modal = ({
 }) => {
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const closeTimerRef = useRef(null);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
@@ -256,7 +257,11 @@ const Modal = ({
     };
   }, [isOpen, handleKeyDown]);
 
-  if (!shouldRender) return null;
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!shouldRender || !isMounted) return null;
 
   const handleOverlayClick = (e) => {
     if (closeOnOverlayClick && e.target === e.currentTarget) onClose?.();

@@ -1,6 +1,6 @@
 import { MEDIUM, BLUE, SIZE, THEME_SHADE, ANIMATION_DELAYS } from './constants';
 import PropTypes from 'prop-types';
-import styled, { keyframes, css } from 'styled-components';
+import { styled, keyframes, css } from 'styled-components';
 import blue from '../../colors/blue';
 import green from '../../colors/green';
 import red from '../../colors/red';

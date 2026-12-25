@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 import blueGray from '../src/colors/blueGray';
 import green from '../src/colors/green';

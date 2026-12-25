@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import white from '../../../colors/white';
 import grey from '../../../colors/grey';
 import SvgIcon from './SvgIcon';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import black from '../../../colors/black';
 import red from '../../../colors/red';
 import blue from '../../../colors/blue';
@@ -164,6 +164,7 @@ const Textarea = ({
   label,
   onChange,
   value,
+  defaultValue,
   type,
   hasError,
   name = 'textarea',
@@ -181,6 +182,9 @@ const Textarea = ({
   ...params
 }) => {
   const [$isFocused, setIsFocused] = useState(false);
+  const [innerValue, setInnerValue] = useState(defaultValue ?? '');
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : innerValue;
   const $shade = getColor(color);
   const textAreaRef = useRef(null);
 
@@ -200,7 +204,8 @@ const Textarea = ({
     if (isDynamic && textAreaRef.current) {
       resizeToContent(textAreaRef.current);
     }
-    onChange(e);
+    if (!isControlled) setInnerValue(e.target.value);
+    onChange?.(e);
   };
 
   const iconStyles = { color: grey.m500, size: 20 };
@@ -220,7 +225,7 @@ const Textarea = ({
           type,
           name,
           $hasError,
-          value,
+          value: currentValue,
           $isFocused,
           $shade,
           $isDynamic,
@@ -252,7 +257,7 @@ const Textarea = ({
         </RightIconWrapper>
       )}
       <Parent>
-        {(label || (placeholder && !value)) && (
+        {(label || (placeholder && !currentValue)) && (
           <Label
             as='label'
             htmlFor={textareaId}
@@ -260,8 +265,8 @@ const Textarea = ({
               $hasError,
               $isFocused,
               $shade,
-              $value: value,
-              $outerBackground: $isFocused || !!value ? outerBackground : background,
+              $value: currentValue,
+              $outerBackground: $isFocused || !!currentValue ? outerBackground : background,
               $hasLeftIcon,
               $hasRightIcon,
               $onlyPh: placeholder && !label,

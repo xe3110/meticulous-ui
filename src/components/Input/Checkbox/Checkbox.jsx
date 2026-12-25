@@ -13,7 +13,7 @@ import violet from '../../../colors/violet';
 import teal from '../../../colors/teal';
 import purple from '../../../colors/purple';
 import pink from '../../../colors/pink';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import Check from '../../Icons/Check';
 
 const COLOR_SHADE_MAP = {
@@ -100,7 +100,7 @@ const Checkbox = ({
   const outerShade = outerShadeOverride ?? shade?.m600 ?? blue.m600;
   const lastKeyPressRef = useRef(0);
 
-  const changeHandler = (e) => onChange(e.target.checked);
+  const changeHandler = (e) => onChange?.(e.target.checked);
   const keyDownHandler = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       const now = Date.now();
@@ -112,10 +112,10 @@ const Checkbox = ({
       lastKeyPressRef.current = now;
       if (e.key === ' ') {
         e.preventDefault();
-        onChange(!value);
+        onChange?.(!value);
         return;
       }
-      onChange(!value);
+      onChange?.(!value);
       setFocused(false);
     }
     if (e.key === 'Escape') setFocused(false);

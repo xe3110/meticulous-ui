@@ -66,9 +66,13 @@ function buildEntries(root) {
   return entries;
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
-    react(),
+    react(
+      mode === 'lib'
+        ? { babel: { plugins: [['transform-react-remove-prop-types', { mode: 'remove', removeImport: true }]] } }
+        : {}
+    ),
     svgr(),
     // analyzer(),
     {
@@ -95,7 +99,7 @@ export default defineConfig({
     rollupOptions: {
       treeshake: true,
       preserveEntrySignatures: 'strict',
-      external: ['react', 'react-dom', 'react/jsx-runtime', 'styled-components', 'prop-types'],
+      external: ['react', 'react-dom', 'react/jsx-runtime', 'styled-components'],
       output: {
         format: 'es',
         dir: 'dist',
@@ -109,4 +113,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

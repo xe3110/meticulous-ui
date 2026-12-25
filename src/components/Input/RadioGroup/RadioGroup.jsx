@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import Radio from '../Radio/Radio';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import blue from '../../../colors/blue';
 import green from '../../../colors/green';
 import red from '../../../colors/red';
@@ -47,8 +47,10 @@ const Wrapper = styled.fieldset`
         `};
 `;
 
+const EMPTY_LIST = [];
+
 const RadioGroup = ({
-  options,
+  options = EMPTY_LIST,
   color = 'blue',
   value,
   onChange,
@@ -62,7 +64,7 @@ const RadioGroup = ({
 
   const clickHandler = (val) => {
     if (val !== value) {
-      onChange(val);
+      onChange?.(val);
     }
   };
 

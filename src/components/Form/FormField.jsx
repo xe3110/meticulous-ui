@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import styled, { keyframes } from 'styled-components';
+import { styled, keyframes } from 'styled-components';
 import red from '../../colors/red';
 
 const shake = keyframes`

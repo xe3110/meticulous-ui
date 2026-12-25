@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import ChevronLeft from '../Icons/ChevronLeft';
 import ChevronRight from '../Icons/ChevronRight';
-import styled, { keyframes } from 'styled-components';
+import { styled, keyframes } from 'styled-components';
 
 const Wrapper = styled.div`
   position: relative;
@@ -195,9 +195,13 @@ const PlayIcon = () => (
   </svg>
 );
 
+const EMPTY_LIST = [];
+
+const renderNothing = () => null;
+
 const Carousel = ({
-  data,
-  renderCarousel,
+  data = EMPTY_LIST,
+  renderCarousel = renderNothing,
   visibleSlides = 1,
   hasArrow = true,
   overlayArrows = false,
@@ -234,7 +238,7 @@ const Carousel = ({
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  const maxIndex = data.length - visibleSlides;
+  const maxIndex = Math.max(data.length - visibleSlides, 0);
 
   const prev = () => setCurrentIndex((i) => (loop && i === 0 ? maxIndex : Math.max(i - 1, 0)));
   const next = () =>
@@ -352,6 +356,8 @@ const Carousel = ({
       : undefined;
 
   const totalSlides = maxIndex + 1;
+
+  if (!data.length) return null;
 
   return (
     <Wrapper

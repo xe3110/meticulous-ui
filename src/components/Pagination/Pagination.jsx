@@ -1,6 +1,6 @@
 // Libraries
 import { useRef, useEffect } from 'react';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 
 // Icons
 import ChevronLeft from '../Icons/ChevronLeft';
@@ -8,6 +8,7 @@ import ChevronRight from '../Icons/ChevronRight';
 
 // helpers
 import Ripple from '../Ripple';
+import noop from '../../utils/noop';
 
 // colors
 import colors from '../../colors/colorMap';
@@ -205,9 +206,9 @@ const NextArrow = ({ iconSize, shades, setNextPage }) => (
 );
 
 const Pagination = ({
-  pageNumber,
-  setPageNumber,
-  totalPages,
+  pageNumber = 1,
+  setPageNumber = noop,
+  totalPages = 1,
   theme = 'lime',
   size = MEDIUM,
   isDisabled = false,

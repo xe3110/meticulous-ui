@@ -7,7 +7,7 @@ import white from '../../colors/white';
 import grey from '../../colors/grey';
 import { MEDIUM, SIZE } from './constants';
 import PropTypes from 'prop-types';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 
 const ButtonWrapper = styled.button`
   height: ${({ $height }) => $height}rem;

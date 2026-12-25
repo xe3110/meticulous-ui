@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import white from '../../../colors/white';
 import grey from '../../../colors/grey';
 import black from '../../../colors/black';
@@ -149,6 +149,7 @@ const Input = ({
   label,
   onChange,
   value,
+  defaultValue,
   type,
   hasError,
   name = 'input',
@@ -164,13 +165,17 @@ const Input = ({
   ...params
 }) => {
   const [$isFocused, setIsFocused] = useState(false);
+  const [innerValue, setInnerValue] = useState(defaultValue ?? '');
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : innerValue;
   const $shade = getColor(color);
 
   const handleFocus = () => setIsFocused(true);
   const handleBlur = () => setIsFocused(false);
 
   const handleChange = (e) => {
-    onChange(e);
+    if (!isControlled) setInnerValue(e.target.value);
+    onChange?.(e);
   };
 
   const iconStyles = { color: grey.m500, size: 22 };
@@ -191,7 +196,7 @@ const Input = ({
           name,
           $hasError,
           size,
-          value,
+          value: currentValue,
           $isFocused,
           $shade,
           $background,
@@ -217,7 +222,7 @@ const Input = ({
           <SvgIcon svgIcon={rightIcon} iconStyles={iconStyles} />
         </RightIconWrapper>
       )}
-      {(label || (placeholder && !value)) && (
+      {(label || (placeholder && !currentValue)) && (
         <Label
           as='label'
           htmlFor={inputId}
@@ -225,8 +230,8 @@ const Input = ({
             $hasError,
             $isFocused,
             $shade,
-            value,
-            $outerBackground: $isFocused || !!value ? outerBackground : background,
+            value: currentValue,
+            $outerBackground: $isFocused || !!currentValue ? outerBackground : background,
             $hasLeftIcon,
             $hasRightIcon,
             $onlyPh: placeholder && !label,

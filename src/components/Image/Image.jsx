@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Shimmer from '../Shimmer';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 const ImageWrapper = styled.span`
   position: relative;

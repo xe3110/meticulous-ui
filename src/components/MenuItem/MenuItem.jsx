@@ -1,7 +1,7 @@
 import grey from '../../colors/grey';
 import blue from '../../colors/blue';
 import white from '../../colors/white';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import P from '../Typography/P';
 
 const Wrapper = styled.div`
@@ -64,7 +64,7 @@ const MenuItem = ({
 }) => {
   const handleClick = () => {
     if (!isDisabled) {
-      onSelect(value);
+      onSelect?.(value);
     }
   };
 

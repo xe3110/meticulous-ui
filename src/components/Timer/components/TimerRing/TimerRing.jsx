@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import white from '../../../../colors/white';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 const SVG = styled.svg``;
 

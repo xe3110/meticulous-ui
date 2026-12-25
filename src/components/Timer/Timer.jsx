@@ -19,7 +19,7 @@ const getSize =
   (ratio) =>
   ({ $size }) =>
     $size / ratio;
-import styled, { css, keyframes } from 'styled-components';
+import { styled, css, keyframes } from 'styled-components';
 
 const WRAPPER_RATIO = 1;
 const WRAPPER_BR_RATIO = 16.67;

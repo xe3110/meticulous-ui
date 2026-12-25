@@ -12,7 +12,7 @@ import {
   isRangeStart,
   isRangeEnd,
 } from './utils';
-import styled, { css, keyframes } from 'styled-components';
+import { styled, css, keyframes } from 'styled-components';
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(6px); }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 import Toast, { ToastContainer } from '../src/components/Toast/Toast';
 import grey from '../src/colors/grey';

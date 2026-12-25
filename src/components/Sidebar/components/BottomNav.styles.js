@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 export const BottomSection = styled.ul`
   border-top: 1px solid ${({ $divider }) => $divider};

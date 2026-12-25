@@ -5,7 +5,7 @@ import MenuItem from '../MenuItem/MenuItem';
 import colors from '../../colors/colorMap';
 import blue from '../../colors/blue';
 import Spinner from '../Spinner/Spinner';
-import styled, { css, keyframes } from 'styled-components';
+import { styled, css, keyframes } from 'styled-components';
 import P from '../Typography/P';
 import ChevronDown from '../Icons/ChevronDown';
 import Search from '../Icons/Search';
@@ -179,8 +179,11 @@ const getPixelValue = (value) => {
   return parseFloat(value);
 };
 
+const EMPTY_LIST = [];
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 const Dropdown = ({
-  options,
+  options = EMPTY_LIST,
   onChange,
   value,
   width = '32rem',
@@ -215,7 +218,7 @@ const Dropdown = ({
 
   const handleChange = (val) => {
     if (val !== value) {
-      onChange(val);
+      onChange?.(val);
       setOpen(false);
     }
   };
@@ -274,7 +277,7 @@ const Dropdown = ({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (isOpen && menuRef.current && containerRef.current) {
       const containerRect = containerRef.current.getBoundingClientRect();
       const viewportHeight = window.innerHeight;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Pagination from '../src/components/Pagination'; // adjust path as needed
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 export default {
   title: 'Organisms/Pagination',

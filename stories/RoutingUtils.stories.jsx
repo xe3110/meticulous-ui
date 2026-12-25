@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 import blueGray from '../src/colors/blueGray';
 import teal from '../src/colors/teal';

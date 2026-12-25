@@ -90,7 +90,10 @@ export declare const Accordion: React.FC<AccordionProps>;
 // ---------------------------------------------------------------------------
 
 export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
-  label: string;
+  /** Link content. Takes precedence over `label`. */
+  children?: React.ReactNode;
+  /** Text content, used when `children` is not provided */
+  label?: string;
   theme?: ThemeColor;
   shade?: string;
   href?: string;
@@ -191,8 +194,10 @@ export declare const Modal: React.FC<ModalProps>;
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  /** Controlled value. Omit it (optionally with `defaultValue`) to let Input manage its own state. */
   value?: string;
+  defaultValue?: string;
   hasError?: boolean;
   name?: string;
   color?: ThemeColor;
@@ -217,7 +222,9 @@ export interface TextareaProps extends Omit<
   'cols' | 'rows'
 > {
   label?: string;
-  onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  /** Omit `value` (optionally with `defaultValue`) to let Textarea manage its own state. */
+  defaultValue?: string;
   value?: string;
   hasError?: boolean;
   name?: string;

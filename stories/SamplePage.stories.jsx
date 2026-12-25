@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styled, { css, keyframes } from 'styled-components';
+import { styled, css, keyframes } from 'styled-components';
 
 // ─── Components ───────────────────────────────────────────────────────────────
 import RootComponent from '../src/components/RootComponent/RootComponent';

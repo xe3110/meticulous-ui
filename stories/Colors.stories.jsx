@@ -2,7 +2,7 @@ import * as colors from '../src/colors';
 import white from '../src/colors/white';
 import capitalize from '../src/utils/capitalize';
 
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 const P = styled.p`
   width: 100%;

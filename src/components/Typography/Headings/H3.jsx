@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import PropTypes from 'prop-types';
 
 const H3Wrapper = styled.h3`

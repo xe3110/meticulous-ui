@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import Button from '../Button/Button';
 import FormField from './FormField';
 

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import styled, { css } from 'styled-components';
+import { styled, css } from 'styled-components';
 import colors from '../../colors/colorMap';
 
 const resolveColor = (theme, shade) => {
@@ -67,6 +67,7 @@ const Arrow = styled.span`
 `;
 
 const Link = ({
+  children,
   label,
   theme = 'red',
   shade = 'm500',
@@ -93,14 +94,17 @@ const Link = ({
       onClick={disabled ? undefined : onClick}
       {...rest}
     >
-      {label}
+      {children ?? label}
       <Arrow aria-hidden='true'>&#9658;</Arrow>
     </Anchor>
   );
 };
 
 Link.propTypes = {
-  label: PropTypes.string.isRequired,
+  /** Link content. Takes precedence over `label`. */
+  children: PropTypes.node,
+  /** Text content, used when `children` is not provided */
+  label: PropTypes.string,
   theme: PropTypes.oneOf([
     'red',
     'orange',

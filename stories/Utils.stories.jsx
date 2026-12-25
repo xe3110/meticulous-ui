@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 import blueGray from '../src/colors/blueGray';
 import violet from '../src/colors/violet';
