@@ -1,6 +1,6 @@
 {
   "name": "meticulous-ui",
-  "version": "3.12.3",
+  "version": "3.12.4",
   "license": "ISC",
   "description": "A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications.",
   "types": "./index.d.ts",
@@ -131,7 +131,8 @@
     "build-storybook": "storybook build",
     "deploy-storybook": "gh-pages -d storybook-static",
     "predist": "npm run build && npm run generate-dts && cp index.d.ts dist/ && cp README.md dist/ && node -e \"const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); delete p.scripts; delete p.devDependencies; p.files=['*']; fs.writeFileSync('dist/package.json', JSON.stringify(p,null,2))\"",
-    "release": "npm run predist && npm publish dist/"
+    "release": "npm run predist && npm publish dist/",
+    "prepublishOnly": "node -e \"console.error('\\\\nDo not publish from the repo root. Run: npm run release (it builds and publishes dist/)\\\\n');process.exit(1)\""
   },
   "devDependencies": {
     "@storybook/addon-docs": "^9.1.13",
