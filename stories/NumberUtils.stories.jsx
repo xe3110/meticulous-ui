@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import blue from '../src/colors/blue';
-import pink from '../src/colors/pink';
-import green from '../src/colors/green';
-import teal from '../src/colors/teal';
-import purple from '../src/colors/purple';
-import orange from '../src/colors/orange';
-import indigo from '../src/colors/indigo';
-import yellow from '../src/colors/yellow';
-import red from '../src/colors/red';
+import {
+  blue,
+  blueGray,
+  green,
+  indigo,
+  orange,
+  pink,
+  purple,
+  red,
+  surface,
+  teal,
+  yellow,
+} from './palettes';
 import white from '../src/colors/white';
 
 import randomInt from '../src/utils/randomInt';
@@ -43,7 +46,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -160,8 +163,8 @@ const ExamplesTable = ({ rows, outputColor }) => (
 // ─── Source block ─────────────────────────────────────────────────────────────
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -238,7 +241,7 @@ const RandomValuePage = () => {
     <StoryPage $bg={blue.m50}>
       <MaxWidth>
         <Card $accent={blue.m500}>
-          <CardHeader $bg={white} $border={blue.m100}>
+          <CardHeader $bg={surface} $border={blue.m100}>
             <div>
               <FnName $color={blue.m900} $bg={blue.m100}>
                 randomValue
@@ -285,7 +288,7 @@ const RandomValuePage = () => {
                     $focus={blue.m500}
                   />
                 </InputLabel>
-                <RunButton $bg={blue.m500} $hover={blue.m700} onClick={run}>
+                <RunButton $bg={blue.fill.m500} $hover={blue.m700} onClick={run}>
                   Run
                 </RunButton>
                 {result !== null && (
@@ -327,7 +330,7 @@ const RandomIntPage = () => {
     <StoryPage $bg={pink.m50}>
       <MaxWidth>
         <Card $accent={pink.m500}>
-          <CardHeader $bg={white} $border={pink.m100}>
+          <CardHeader $bg={surface} $border={pink.m100}>
             <div>
               <FnName $color={pink.m900} $bg={pink.m100}>
                 randomInt
@@ -382,7 +385,7 @@ const RandomIntPage = () => {
                     $focus={pink.m500}
                   />
                 </InputLabel>
-                <RunButton $bg={pink.m500} $hover={pink.m700} onClick={run}>
+                <RunButton $bg={pink.fill.m500} $hover={pink.m700} onClick={run}>
                   Run
                 </RunButton>
                 {result !== null && (
@@ -419,7 +422,7 @@ const FormatNumberPage = () => (
   <StoryPage $bg={red.m50}>
     <MaxWidth>
       <Card $accent={red.m500}>
-        <CardHeader $bg={white} $border={red.m100}>
+        <CardHeader $bg={surface} $border={red.m100}>
           <div>
             <FnName $color={red.m900} $bg={red.m100}>
               formatNumber
@@ -481,7 +484,7 @@ const FormatCurrencyPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <FnName $color={green.m900} $bg={green.m100}>
               formatCurrency
@@ -543,7 +546,7 @@ const FormatCompactNumberPage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               formatCompactNumber
@@ -604,7 +607,7 @@ const RoundToPage = () => (
   <StoryPage $bg={purple.m50}>
     <MaxWidth>
       <Card $accent={purple.m500}>
-        <CardHeader $bg={white} $border={purple.m100}>
+        <CardHeader $bg={surface} $border={purple.m100}>
           <div>
             <FnName $color={purple.m900} $bg={purple.m100}>
               roundTo
@@ -665,7 +668,7 @@ const RandomBetweenPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m600}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 randomBetween
@@ -713,7 +716,7 @@ const RandomBetweenPage = () => {
                     $focus={orange.m500}
                   />
                 </InputLabel>
-                <RunButton $bg={orange.m500} $hover={orange.m700} onClick={run}>
+                <RunButton $bg={orange.fill.m500} $hover={orange.m700} onClick={run}>
                   Run
                 </RunButton>
                 {result !== null && (
@@ -748,7 +751,7 @@ const ClampPage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <FnName $color={indigo.m900} $bg={indigo.m100}>
               clamp
@@ -799,7 +802,7 @@ const PercentagePage = () => (
   <StoryPage $bg={yellow.m50}>
     <MaxWidth>
       <Card $accent={yellow.m800}>
-        <CardHeader $bg={white} $border={yellow.m200}>
+        <CardHeader $bg={surface} $border={yellow.m200}>
           <div>
             <FnName $color={yellow.m900} $bg={yellow.m200}>
               percentage

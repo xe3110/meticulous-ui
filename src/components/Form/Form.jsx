@@ -2,8 +2,10 @@ import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from '
 import { styled } from 'styled-components';
 import Button from '../Button/Button';
 import FormField from './FormField';
+import { themeVar } from '../../tokens/theme';
 
 const StyledForm = styled.form`
+  color: ${themeVar('textPrimary', 'inherit')};
   display: flex;
   flex-direction: column;
   gap: ${({ $gap }) => $gap};

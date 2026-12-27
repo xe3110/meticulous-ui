@@ -2,6 +2,7 @@ import P from '../../Typography/P';
 import blue from '../../../colors/blue';
 import { styled, css } from 'styled-components';
 import grey from '../../../colors/grey';
+import { themeVar } from '../../../tokens/theme';
 
 const Circle = styled.div`
   position: absolute;
@@ -18,7 +19,8 @@ const Circle = styled.div`
 const CircleBorder = styled.div`
   width: 1.76rem;
   height: 1.76rem;
-  border: 1px solid ${({ $isSelected, $shade }) => ($isSelected ? $shade : grey.m900)};
+  border: 1px solid
+    ${({ $isSelected, $shade }) => ($isSelected ? $shade : themeVar('borderStrong', grey.m900))};
   border-radius: 50%;
   position: relative;
   transition:
@@ -65,7 +67,7 @@ const Radio = ({
   value,
   name,
   color,
-  textColor,
+  textColor = themeVar('textPrimary', 'inherit'),
   isSelected,
   disabled,
   onChange,

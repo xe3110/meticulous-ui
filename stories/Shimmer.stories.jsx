@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Shimmer from '../src/components/Shimmer';
+import { isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Atoms/Shimmer',
@@ -22,6 +23,7 @@ export default {
     },
   },
   argTypes: {
+    isDark: isDarkArgType,
     width: {
       description: 'Width of the shimmer block (rem string or number)',
       control: 'text',
@@ -106,3 +108,14 @@ CustomBorderRadius.parameters = {
     },
   },
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Shimmer from 'meticulous-ui/components/Shimmer';
+
+const App = () => (
+  <Shimmer isDark width='40rem' height='20rem' />
+);
+`
+);

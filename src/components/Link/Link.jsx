@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types';
 import { styled, css } from 'styled-components';
-import colors from '../../colors/colorMap';
+import getShades from '../../tokens/getShades';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 
-const resolveColor = (theme, shade) => {
-  const palette = colors[theme];
-  return palette ? palette[shade] : theme;
+const resolveColor = (theme, shade, isDark) => {
+  const palette = getShades(theme, isDark);
+  if (!palette) return theme;
+  return shade ? palette[shade] : palette.accentText;
 };
 
 const Anchor = styled.a`
@@ -70,7 +72,7 @@ const Link = ({
   children,
   label,
   theme = 'red',
-  shade = 'm500',
+  shade,
   href = '#',
   target,
   rel,
@@ -79,7 +81,8 @@ const Link = ({
   onClick,
   ...rest
 }) => {
-  const color = resolveColor(theme, shade);
+  const { isDark } = useDarkMode();
+  const color = resolveColor(theme, shade, isDark);
   const safeRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
 
   return (
@@ -105,29 +108,9 @@ Link.propTypes = {
   children: PropTypes.node,
   /** Text content, used when `children` is not provided */
   label: PropTypes.string,
-  theme: PropTypes.oneOf([
-    'red',
-    'orange',
-    'deepOrange',
-    'amber',
-    'yellow',
-    'lime',
-    'lightGreen',
-    'green',
-    'teal',
-    'cyan',
-    'lightBlue',
-    'blue',
-    'indigo',
-    'deepPurple',
-    'purple',
-    'pink',
-    'brown',
-    'grey',
-    'blueGray',
-    'violet',
-    'cider',
-  ]),
+  /** Palette name (e.g. `'teal'`), palette object, or raw CSS color. Defaults to `'red'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  /** Palette shade. Defaults to `'m500'`, or `'m200'` in dark mode */
   shade: PropTypes.string,
   href: PropTypes.string,
   target: PropTypes.string,

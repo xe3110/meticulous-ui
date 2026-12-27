@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import OtpInput from '../src/components/OtpInput';
+import { themeArgType, isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Molecules/OtpInput',
@@ -28,6 +29,8 @@ export default {
     },
   },
   argTypes: {
+    isDark: isDarkArgType,
+    theme: themeArgType,
     length: {
       description: 'Number of OTP input boxes',
       control: 'number',
@@ -55,7 +58,13 @@ export const Default = (args) => {
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center' }}>
-      <OtpInput length={args?.length} value={val} onComplete={onChange} onChange={onChange} />
+      <OtpInput
+        length={args?.length}
+        value={val}
+        theme={args?.theme}
+        onComplete={onChange}
+        onChange={onChange}
+      />
     </div>
   );
 };
@@ -63,6 +72,18 @@ export const Default = (args) => {
 Default.storyName = 'OTP Entry';
 
 Default.args = {
+  theme: 'blue',
   length: 6,
   value: '',
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import OtpInput from 'meticulous-ui/components/OtpInput';
+
+const App = () => (
+  <OtpInput isDark value={value} onChange={setValue} />
+);
+`
+);

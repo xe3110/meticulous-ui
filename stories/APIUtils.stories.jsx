@@ -1,14 +1,17 @@
 import { useState, useRef } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import orange from '../src/colors/orange';
-import lightBlue from '../src/colors/lightBlue';
-import red from '../src/colors/red';
-import green from '../src/colors/green';
-import indigo from '../src/colors/indigo';
-import deepPurple from '../src/colors/deepPurple';
-import cyan from '../src/colors/cyan';
+import {
+  blueGray,
+  cyan,
+  deepPurple,
+  green,
+  indigo,
+  lightBlue,
+  orange,
+  red,
+  surface,
+} from './palettes';
 import white from '../src/colors/white';
 
 import retry from '../src/utils/retry';
@@ -37,7 +40,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -97,8 +100,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -230,7 +233,7 @@ const RetryPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 retry
@@ -267,7 +270,7 @@ const RetryPage = () => {
                 <strong>{attempts}</strong>
               </SliderRow>
               <DemoRow style={{ marginTop: '1.2rem' }}>
-                <DemoButton $bg={orange.m500} onClick={run} disabled={running}>
+                <DemoButton $bg={orange.fill.m500} onClick={run} disabled={running}>
                   {running ? 'Running…' : 'Run retry()'}
                 </DemoButton>
               </DemoRow>
@@ -335,7 +338,7 @@ const SleepPage = () => {
     <StoryPage $bg={lightBlue.m50}>
       <MaxWidth>
         <Card $accent={lightBlue.m500}>
-          <CardHeader $bg={white} $border={lightBlue.m100}>
+          <CardHeader $bg={surface} $border={lightBlue.m100}>
             <div>
               <FnName $color={lightBlue.m900} $bg={lightBlue.m100}>
                 sleep
@@ -364,7 +367,7 @@ const SleepPage = () => {
                 <strong>{ms} ms</strong>
               </SliderRow>
               <DemoRow style={{ marginTop: '1.2rem' }}>
-                <DemoButton $bg={lightBlue.m500} onClick={run} disabled={running}>
+                <DemoButton $bg={lightBlue.fill.m500} onClick={run} disabled={running}>
                   {running ? `Sleeping ${ms}ms…` : `await sleep(${ms})`}
                 </DemoButton>
               </DemoRow>
@@ -437,7 +440,7 @@ const WithTimeoutPage = () => {
     <StoryPage $bg={red.m50}>
       <MaxWidth>
         <Card $accent={red.m500}>
-          <CardHeader $bg={white} $border={red.m100}>
+          <CardHeader $bg={surface} $border={red.m100}>
             <div>
               <FnName $color={red.m900} $bg={red.m100}>
                 withTimeout
@@ -480,7 +483,7 @@ const WithTimeoutPage = () => {
                 </strong>
               </SliderRow>
               <DemoRow style={{ marginTop: '1.2rem' }}>
-                <DemoButton $bg={red.m500} onClick={run} disabled={running}>
+                <DemoButton $bg={red.fill.m500} onClick={run} disabled={running}>
                   {running ? 'Racing…' : 'Run withTimeout()'}
                 </DemoButton>
               </DemoRow>
@@ -569,7 +572,7 @@ const ParallelPage = () => {
     <StoryPage $bg={green.m50}>
       <MaxWidth>
         <Card $accent={green.m500}>
-          <CardHeader $bg={white} $border={green.m100}>
+          <CardHeader $bg={surface} $border={green.m100}>
             <div>
               <FnName $color={green.m900} $bg={green.m100}>
                 parallel
@@ -586,7 +589,7 @@ const ParallelPage = () => {
             <div>
               <SectionLabel $color={green.m700}>Demo — 3 tasks: 800ms, 1200ms, 600ms</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={green.m500} onClick={run} disabled={running}>
+                <DemoButton $bg={green.fill.m500} onClick={run} disabled={running}>
                   {running ? 'Running in parallel…' : 'Run parallel()'}
                 </DemoButton>
               </DemoRow>
@@ -682,7 +685,7 @@ const SequentialPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 sequential
@@ -698,7 +701,7 @@ const SequentialPage = () => {
             <div>
               <SectionLabel $color={indigo.m700}>Demo — validate → save → email</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={indigo.m500} onClick={run} disabled={running}>
+                <DemoButton $bg={indigo.fill.m500} onClick={run} disabled={running}>
                   {running ? 'Running sequentially…' : 'Run sequential()'}
                 </DemoButton>
               </DemoRow>
@@ -783,7 +786,7 @@ const SafeAsyncPage = () => {
     <StoryPage $bg={deepPurple.m50}>
       <MaxWidth>
         <Card $accent={deepPurple.m500}>
-          <CardHeader $bg={white} $border={deepPurple.m100}>
+          <CardHeader $bg={surface} $border={deepPurple.m100}>
             <div>
               <FnName $color={deepPurple.m900} $bg={deepPurple.m100}>
                 safeAsync
@@ -821,7 +824,7 @@ const SafeAsyncPage = () => {
                   </span>
                 </label>
               </DemoRow>
-              <DemoButton $bg={deepPurple.m500} onClick={run} disabled={running}>
+              <DemoButton $bg={deepPurple.fill.m500} onClick={run} disabled={running}>
                 {running ? 'Calling safeAsync fn…' : 'Call safeAsync(fetchData)'}
               </DemoButton>
               {result !== null && (
@@ -925,7 +928,7 @@ const CancelablePromisePage = () => {
     <StoryPage $bg={cyan.m50}>
       <MaxWidth>
         <Card $accent={cyan.m500}>
-          <CardHeader $bg={white} $border={cyan.m100}>
+          <CardHeader $bg={surface} $border={cyan.m100}>
             <div>
               <FnName $color={cyan.m900} $bg={cyan.m100}>
                 cancelablePromise
@@ -942,10 +945,10 @@ const CancelablePromisePage = () => {
             <div>
               <SectionLabel $color={cyan.m700}>Demo — 3s task, cancel it mid-flight</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={cyan.m600} onClick={start} disabled={running}>
+                <DemoButton $bg={cyan.fill.m600} onClick={start} disabled={running}>
                   Start 3s task
                 </DemoButton>
-                <DemoButton $bg={red.m500} onClick={cancel} disabled={!running}>
+                <DemoButton $bg={red.fill.m500} onClick={cancel} disabled={!running}>
                   Cancel
                 </DemoButton>
               </DemoRow>

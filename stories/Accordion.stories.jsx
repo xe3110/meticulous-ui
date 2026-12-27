@@ -4,15 +4,10 @@ import InfoCircleOutline from '../src/components/Icons/InfoCircleOutline';
 import LockKeyholeOutline from '../src/components/Icons/LockKeyholeOutline';
 import StarOutline from '../src/components/Icons/StarOutline';
 import CheckDouble from '../src/components/Icons/CheckDouble';
-import blue from '../src/colors/blue';
-import teal from '../src/colors/teal';
-import purple from '../src/colors/purple';
-import amber from '../src/colors/amber';
-import green from '../src/colors/green';
-import grey from '../src/colors/grey';
-import indigo from '../src/colors/indigo';
+import { amber, blue, green, grey, indigo, purple, teal } from './palettes';
 import { H6 } from '../src/components/Typography/Headings';
 import P from '../src/components/Typography/P';
+import { isDarkArgType, darkStory } from './themes';
 
 const BASIC_ITEMS = [
   {
@@ -99,6 +94,7 @@ const Example = () => <Accordion items={items} />;
     },
   },
   argTypes: {
+    isDark: isDarkArgType,
     items: {
       description:
         'Array of accordion items — each requires `id`, `title`, and `content`; `icon` is optional',
@@ -119,12 +115,11 @@ const Example = () => <Accordion items={items} />;
     },
     itemBackground: {
       description:
-        'Background color for resting (closed) items — use a palette token e.g. `blueGray.m800` for dark mode. Defaults to `#fff`',
+        'Background color for resting (closed) items. Defaults to white, or the dark surface when `isDark`',
       control: 'color',
     },
     itemBorderColor: {
-      description:
-        'Border color for all items — use a palette token e.g. `blueGray.m600` for dark mode. Defaults to `grey.m200`',
+      description: 'Border color for all items. Defaults to the theme border',
       control: 'color',
     },
   },
@@ -134,7 +129,6 @@ export const Default = (args) => <Accordion {...args} items={BASIC_ITEMS} />;
 
 Default.args = {
   allowMultiple: false,
-  itemBackground: '#fff',
   activeBackground: undefined,
 };
 
@@ -218,7 +212,7 @@ import grey from 'meticulous-ui/colors/grey';
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
       {[
-        { label: "'#fff' (default)", bg: '#fff' },
+        { label: 'undefined (default)', bg: undefined },
         { label: 'indigo.m50', bg: indigo.m50 },
         { label: 'teal.m50', bg: teal.m50 },
         { label: 'grey.m50', bg: grey.m50 },
@@ -560,3 +554,14 @@ const SingleItem = () => <Accordion items={items} />;
     />
   ),
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Accordion from 'meticulous-ui/components/Accordion';
+
+const App = () => (
+  <Accordion isDark items={items} />
+);
+`
+);

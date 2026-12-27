@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import grey from '../../colors/grey';
 import green from '../../colors/green';
 import white from '../../colors/white';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 
 const THUMB_D = 1.9;
 const THUMB_PAD = 0.28;
@@ -19,7 +20,8 @@ const Track = styled.button`
   min-width: 4.8rem;
   max-width: 20rem;
   border-radius: ${TRACK_H / 2}rem;
-  border: 0.094rem solid rgba(0, 0, 0, 0.08);
+  border: 0.094rem solid
+    ${({ $isDark }) => ($isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)')};
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -38,9 +40,9 @@ const Track = styled.button`
     padding-left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
     padding-right 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  background-color: ${({ $checked, $onColor, $offColor, $disabled }) => {
-    if ($disabled) return grey.m300;
-    return $checked ? $onColor || green.m500 : $offColor || grey.m400;
+  background-color: ${({ $checked, $onColor, $offColor, $disabled, $isDark }) => {
+    if ($disabled) return $isDark ? grey.m800 : grey.m300;
+    return $checked ? $onColor || green.m500 : $offColor || ($isDark ? grey.m600 : grey.m400);
   }};
 
   &:focus-visible {
@@ -60,7 +62,7 @@ const Thumb = styled.div`
   transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 10;
 
-  ${({ $isGlass, $checked }) =>
+  ${({ $isGlass, $checked, $isDark, $disabled }) =>
     $isGlass
       ? css`
           width: ${TRACK_H * 1.55}rem;
@@ -113,7 +115,7 @@ const Thumb = styled.div`
           width: ${THUMB_D}rem;
           height: ${THUMB_D}rem;
           left: ${$checked ? `calc(100% - ${THUMB_ZONE}rem)` : `${THUMB_PAD}rem`};
-          background: ${white};
+          background: ${$isDark && $disabled ? grey.m500 : white};
           box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.25);
         `}
 `;
@@ -165,8 +167,10 @@ const Switch = ({
   id,
   disabled = false,
   isGlass,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark } = useDarkMode(isDarkProp);
   const [internalChecked, setInternalChecked] = useState(defaultChecked);
   const isControlled = controlledChecked !== undefined;
   const checked = isControlled ? controlledChecked : internalChecked;
@@ -234,9 +238,16 @@ const Switch = ({
       $onColor={onColor}
       $offColor={offColor}
       $hasLabel={hasLabel}
+      $isDark={isDark}
       style={glassTravel != null ? { ...rest.style, '--glass-travel': glassTravel } : rest.style}
     >
-      <Thumb aria-hidden='true' $checked={checked} $isGlass={isGlass}>
+      <Thumb
+        aria-hidden='true'
+        $checked={checked}
+        $isGlass={isGlass}
+        $isDark={isDark}
+        $disabled={disabled}
+      >
         {isGlass ? (
           <GlassIcon $color={checked ? onColor : offColor}>{currentIcon}</GlassIcon>
         ) : (
@@ -254,6 +265,8 @@ const Switch = ({
 };
 
 Switch.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   checked: PropTypes.bool,
   defaultChecked: PropTypes.bool,
   onChange: PropTypes.func,

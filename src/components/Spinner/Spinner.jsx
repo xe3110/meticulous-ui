@@ -1,7 +1,5 @@
-import colors from '../../colors/colorMap';
-import green from '../../colors/green';
-import white from '../../colors/white';
-import grey from '../../colors/grey';
+import getShades from '../../tokens/getShades';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 import PropTypes from 'prop-types';
 import { styled, keyframes } from 'styled-components';
 
@@ -41,9 +39,10 @@ const SIZE_PARAMS = {
   large: { strokeWidth: 5, $length: '5rem' },
 };
 
-const Spinner = ({ color = 'green', size = 'medium', ...rest }) => {
+const Spinner = ({ theme, color = 'green', size = 'medium', ...rest }) => {
+  const { isDark } = useDarkMode();
   const { strokeWidth, $length } = SIZE_PARAMS[size];
-  const colorValue = [white, grey.m600].includes(color) ? color : (colors[color] ?? green)?.m500;
+  const colorValue = getShades(theme ?? color, isDark)?.accent ?? color;
 
   return (
     <SpinnerSVG
@@ -69,6 +68,8 @@ const Spinner = ({ color = 'green', size = 'medium', ...rest }) => {
 };
 
 Spinner.propTypes = {
+  /** Palette name (e.g. `'teal'`) or palette object. Takes precedence over `color` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Color theme key (e.g. `'green'`, `'blue'`) or a raw color value. Defaults to `'green'` */
   color: PropTypes.string,
   /** Spinner size: `'small'`, `'medium'`, or `'large'`. Defaults to `'medium'` */

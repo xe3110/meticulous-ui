@@ -1,14 +1,7 @@
 import { useState, useEffect } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import teal from '../src/colors/teal';
-import indigo from '../src/colors/indigo';
-import deepOrange from '../src/colors/deepOrange';
-import green from '../src/colors/green';
-import blue from '../src/colors/blue';
-import grey from '../src/colors/grey';
-import purple from '../src/colors/purple';
+import { blue, blueGray, deepOrange, green, grey, indigo, purple, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 import getQueryParams from '../src/utils/getQueryParams';
@@ -37,7 +30,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -97,8 +90,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -185,7 +178,7 @@ const PTd = styled.td`
 `;
 
 const URLBar = styled.div`
-  background: ${blueGray.m900};
+  background: ${blueGray.fill.m900};
   color: ${green.m400};
   font-family: monospace;
   font-size: 1.3rem;
@@ -239,7 +232,7 @@ const GetQueryParamsPage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div>
               <FnName $color={teal.m900} $bg={teal.m100}>
                 getQueryParams
@@ -257,10 +250,14 @@ const GetQueryParamsPage = () => {
               <SectionLabel $color={teal.m700}>Demo</SectionLabel>
               <URLBar>{window.location.href}</URLBar>
               <DemoRow style={{ marginTop: '1.2rem' }}>
-                <DemoButton $bg={teal.m500} onClick={seed}>
+                <DemoButton $bg={teal.fill.m500} onClick={seed}>
                   Seed ?tab=overview&amp;page=1&amp;q=meticulous
                 </DemoButton>
-                <DemoButton $bg={blueGray.m400} onClick={clear} disabled={entries.length === 0}>
+                <DemoButton
+                  $bg={blueGray.fill.m400}
+                  onClick={clear}
+                  disabled={entries.length === 0}
+                >
                   Clear params
                 </DemoButton>
               </DemoRow>
@@ -332,7 +329,7 @@ const SetQueryParamPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 setQueryParam
@@ -349,7 +346,7 @@ const SetQueryParamPage = () => {
               <SectionLabel $color={indigo.m700}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={indigo.m200}
+                  $color={indigo.fill.m200}
                   $focusColor={indigo.m500}
                   placeholder='key'
                   value={key}
@@ -357,13 +354,13 @@ const SetQueryParamPage = () => {
                   style={{ maxWidth: '14rem' }}
                 />
                 <DemoInput
-                  $color={indigo.m200}
+                  $color={indigo.fill.m200}
                   $focusColor={indigo.m500}
                   placeholder='value'
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                 />
-                <DemoButton $bg={indigo.m500} onClick={handleSet} disabled={!key}>
+                <DemoButton $bg={indigo.fill.m500} onClick={handleSet} disabled={!key}>
                   Set
                 </DemoButton>
               </DemoRow>
@@ -427,7 +424,7 @@ const RemoveQueryParamPage = () => {
     <StoryPage $bg={deepOrange.m50}>
       <MaxWidth>
         <Card $accent={deepOrange.m500}>
-          <CardHeader $bg={white} $border={deepOrange.m100}>
+          <CardHeader $bg={surface} $border={deepOrange.m100}>
             <div>
               <FnName $color={deepOrange.m900} $bg={deepOrange.m100}>
                 removeQueryParam
@@ -444,7 +441,7 @@ const RemoveQueryParamPage = () => {
             <div>
               <SectionLabel $color={deepOrange.m700}>Demo</SectionLabel>
               <DemoRow style={{ marginBottom: '1.4rem' }}>
-                <DemoButton $bg={blueGray.m400} onClick={seed}>
+                <DemoButton $bg={blueGray.fill.m400} onClick={seed}>
                   Seed ?filter=active&amp;sort=asc&amp;page=2
                 </DemoButton>
               </DemoRow>
@@ -452,13 +449,13 @@ const RemoveQueryParamPage = () => {
               {liveParams.length > 0 && (
                 <DemoRow style={{ marginTop: '1.2rem' }}>
                   <DemoInput
-                    $color={deepOrange.m200}
+                    $color={deepOrange.fill.m200}
                     $focusColor={deepOrange.m500}
                     placeholder='Key to remove…'
                     value={key}
                     onChange={(e) => setKey(e.target.value)}
                   />
-                  <DemoButton $bg={deepOrange.m500} onClick={handleRemove} disabled={!key}>
+                  <DemoButton $bg={deepOrange.fill.m500} onClick={handleRemove} disabled={!key}>
                     Remove
                   </DemoButton>
                 </DemoRow>
@@ -529,7 +526,7 @@ const BuildURLPage = () => {
     <StoryPage $bg={green.m50}>
       <MaxWidth>
         <Card $accent={green.m500}>
-          <CardHeader $bg={white} $border={green.m100}>
+          <CardHeader $bg={surface} $border={green.m100}>
             <div>
               <FnName $color={green.m900} $bg={green.m100}>
                 buildURL
@@ -558,7 +555,7 @@ const BuildURLPage = () => {
                     Path
                   </label>
                   <DemoInput
-                    $color={green.m200}
+                    $color={green.fill.m200}
                     $focusColor={green.m500}
                     placeholder='/path'
                     value={path}
@@ -595,7 +592,7 @@ const BuildURLPage = () => {
                   />
                 </div>
                 <DemoButton
-                  $bg={green.m500}
+                  $bg={green.fill.m500}
                   onClick={handleBuild}
                   style={{ alignSelf: 'flex-start' }}
                 >
@@ -646,7 +643,7 @@ const RedirectToPage = () => {
     <StoryPage $bg={blue.m50}>
       <MaxWidth>
         <Card $accent={blue.m500}>
-          <CardHeader $bg={white} $border={blue.m100}>
+          <CardHeader $bg={surface} $border={blue.m100}>
             <div>
               <FnName $color={blue.m900} $bg={blue.m100}>
                 redirectTo
@@ -664,13 +661,13 @@ const RedirectToPage = () => {
               <SectionLabel $color={blue.m700}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={blue.m200}
+                  $color={blue.fill.m200}
                   $focusColor={blue.m500}
                   placeholder='/path or https://...'
                   value={path}
                   onChange={(e) => setPath(e.target.value)}
                 />
-                <DemoButton $bg={blue.m500} onClick={() => redirectTo(path)} disabled={!path}>
+                <DemoButton $bg={blue.fill.m500} onClick={() => redirectTo(path)} disabled={!path}>
                   Redirect
                 </DemoButton>
               </DemoRow>
@@ -731,7 +728,7 @@ const GetCurrentPathPage = () => {
     <StoryPage $bg={grey.m100}>
       <MaxWidth>
         <Card $accent={grey.m600}>
-          <CardHeader $bg={white} $border={grey.m200}>
+          <CardHeader $bg={surface} $border={grey.m200}>
             <div>
               <FnName $color={grey.m900} $bg={grey.m200}>
                 getCurrentPath
@@ -761,7 +758,7 @@ const GetCurrentPathPage = () => {
                 {routes.map((r) => (
                   <DemoButton
                     key={r}
-                    $bg={path === r ? grey.m700 : grey.m400}
+                    $bg={path === r ? grey.fill.m700 : grey.fill.m400}
                     onClick={() => simulate(r)}
                   >
                     {r}
@@ -810,7 +807,7 @@ const IsActiveRoutePage = () => {
     <StoryPage $bg={purple.m50}>
       <MaxWidth>
         <Card $accent={purple.m500}>
-          <CardHeader $bg={white} $border={purple.m100}>
+          <CardHeader $bg={surface} $border={purple.m100}>
             <div>
               <FnName $color={purple.m900} $bg={purple.m100}>
                 isActiveRoute
@@ -830,7 +827,7 @@ const IsActiveRoutePage = () => {
                 style={{
                   display: 'flex',
                   gap: '0.4rem',
-                  background: purple.m900,
+                  background: purple.fill.m900,
                   padding: '1rem 1.6rem',
                   borderRadius: 10,
                   flexWrap: 'wrap',
@@ -847,8 +844,8 @@ const IsActiveRoutePage = () => {
                       cursor: 'pointer',
                       fontSize: '1.3rem',
                       fontWeight: 600,
-                      background: isActiveRoute(r) ? purple.m400 : 'transparent',
-                      color: isActiveRoute(r) ? white : purple.m200,
+                      background: isActiveRoute(r) ? purple.fill.m400 : 'transparent',
+                      color: isActiveRoute(r) ? white : purple.fill.m200,
                       transition: 'background 0.15s',
                     }}
                   >
@@ -860,14 +857,14 @@ const IsActiveRoutePage = () => {
                 <SectionLabel $color={purple.m700}>Test any path</SectionLabel>
                 <DemoRow>
                   <DemoInput
-                    $color={purple.m200}
+                    $color={purple.fill.m200}
                     $focusColor={purple.m500}
                     placeholder='/path'
                     value={testPath}
                     onChange={(e) => setTestPath(e.target.value)}
                   />
                   <Pill
-                    $bg={isActive ? purple.m500 : blueGray.m200}
+                    $bg={isActive ? purple.fill.m500 : blueGray.m200}
                     $color={white}
                     style={{ fontSize: '1.5rem', padding: '0.7rem 1.8rem' }}
                   >

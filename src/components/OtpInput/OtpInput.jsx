@@ -1,9 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { styled } from 'styled-components';
+import { styled, css } from 'styled-components';
 import grey from '../../colors/grey';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 
 const OTPWrapper = styled.div`
+  ${({ $scope }) => $scope}
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -18,9 +22,19 @@ const OtpInputBox = styled.input`
   width: 3.2rem;
   font-size: 1.92rem;
   text-align: center;
-  color: ${grey.m600};
-  border: 1px solid ${grey.m800};
+  color: ${themeVar('textPrimary', grey.m600)};
+  background-color: ${themeVar('surface', 'field')};
+  border: 1px solid ${themeVar('borderStrong', grey.m800)};
   border-radius: 0.32rem;
+
+  ${({ $accent }) =>
+    $accent &&
+    css`
+      &:focus {
+        border-color: ${$accent};
+        outline: 1px solid ${$accent};
+      }
+    `}
 `;
 
 const changeHandler = (handleChange, index) => (e) => {
@@ -38,6 +52,7 @@ const Num = ({
   index,
   length,
   isTabStop,
+  accent,
 }) => {
   const getRef = (el) => (inputsRef.current[index] = el);
 
@@ -46,6 +61,7 @@ const Num = ({
       key={`key-${index}`}
       ref={getRef}
       maxLength={1}
+      $accent={accent}
       inputMode='numeric'
       autoComplete='one-time-code'
       aria-label={`Digit ${index + 1} of ${length}`}
@@ -59,7 +75,7 @@ const Num = ({
 };
 
 const renderNums =
-  ({ inputsRef, handleChange, handleKeyDown, handleFocus, length, tabStopIndex }) =>
+  ({ inputsRef, handleChange, handleKeyDown, handleFocus, length, tabStopIndex, accent }) =>
   (digit, index) => (
     <Num
       key={`otp-num-${index}`}
@@ -71,12 +87,22 @@ const renderNums =
         digit,
         index,
         length,
+        accent,
         isTabStop: index === tabStopIndex,
       }}
     />
   );
 
-const OtpInput = ({ length = 6, value = '', onChange, onComplete, ...rest }) => {
+const OtpInput = ({
+  length = 6,
+  value = '',
+  onChange,
+  onComplete,
+  theme,
+  isDark: isDarkProp,
+  ...rest
+}) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [otp, setOtp] = useState(Array(length).fill(''));
   const inputsRef = useRef([]);
   const otpRef = useRef(otp);
@@ -176,19 +202,30 @@ const OtpInput = ({ length = 6, value = '', onChange, onComplete, ...rest }) => 
     focusCell(lastIndex);
   };
 
+  const accent = getShades(theme, isDark)?.accent;
   const firstEmpty = otp.findIndex((d) => d === '');
   const tabStopIndex = firstEmpty === -1 ? length - 1 : firstEmpty;
 
   return (
-    <OTPWrapper onPaste={handlePaste} {...rest}>
+    <OTPWrapper onPaste={handlePaste} $scope={scope} {...rest}>
       {otp.map(
-        renderNums({ inputsRef, handleChange, handleKeyDown, handleFocus, length, tabStopIndex })
+        renderNums({
+          inputsRef,
+          handleChange,
+          handleKeyDown,
+          handleFocus,
+          length,
+          tabStopIndex,
+          accent,
+        })
       )}
     </OTPWrapper>
   );
 };
 
 OtpInput.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Number of OTP input boxes. Defaults to 6 */
   length: PropTypes.number,
   /** Controlled OTP value (digits only) */
@@ -197,6 +234,8 @@ OtpInput.propTypes = {
   onChange: PropTypes.func,
   /** Called with the completed OTP string when all boxes are filled */
   onComplete: PropTypes.func,
+  /** Focus color: a palette name or palette object. Defaults to the browser's focus ring */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 };
 
 export default OtpInput;

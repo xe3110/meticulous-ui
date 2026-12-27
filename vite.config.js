@@ -59,6 +59,10 @@ function buildEntries(root) {
   // Icons as a standalone entry for tree-shakeable icon imports
   entries['components/Icons/index'] = resolve(root, 'src/components/Icons/index.js');
 
+  // Barrels for the `meticulous-ui/colors` and `meticulous-ui/tokens` subpaths
+  entries['colors/index'] = resolve(root, 'src/colors/index.js');
+  entries['tokens/index'] = resolve(root, 'src/tokens/index.js');
+
   // hooks and reactUtils have index files
   entries['hooks/index'] = resolve(root, 'src/hooks/index.js');
   entries['reactUtils/index'] = resolve(root, 'src/reactUtils/index.js');
@@ -70,7 +74,13 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(
       mode === 'lib'
-        ? { babel: { plugins: [['transform-react-remove-prop-types', { mode: 'remove', removeImport: true }]] } }
+        ? {
+            babel: {
+              plugins: [
+                ['transform-react-remove-prop-types', { mode: 'remove', removeImport: true }],
+              ],
+            },
+          }
         : {}
     ),
     svgr(),

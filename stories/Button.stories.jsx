@@ -1,31 +1,6 @@
 import Button from '../src/components/Button/Button';
 import { H6 } from '../src/components/Typography/Headings';
-
-const THEMES = [
-  'amber',
-  'blue',
-  'blueGray',
-  'brown',
-  'cider',
-  'cyan',
-  'deepOrange',
-  'deepPurple',
-  'green',
-  'grey',
-  'indigo',
-  'lightBlue',
-  'lightGreen',
-  'lime',
-  'orange',
-  'pink',
-  'purple',
-  'red',
-  'teal',
-  'violet',
-  'white',
-  'yellow',
-  'black',
-];
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 const SIZES = [
   {
@@ -73,35 +48,7 @@ export default {
     },
   },
   argTypes: {
-    theme: {
-      description: 'Color theme key from the meticulous-ui color map',
-      control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
-    },
+    theme: themeArgType,
     size: {
       description: "Button size variant: `'small'`, `'medium'`, `'large'`, or `'ex-large'`",
       control: 'select',
@@ -258,9 +205,7 @@ export const DifferentThemes = {
 import Button from 'meticulous-ui/components/Button';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['amber', 'blue', 'blueGray', 'brown', 'cider', 'cyan', 'deepOrange',
-  'deepPurple', 'green', 'grey', 'indigo', 'lightBlue', 'lightGreen', 'lime',
-  'orange', 'pink', 'purple', 'red', 'teal', 'violet', 'white', 'yellow', 'black'];
+const THEMES = ${THEMES_SOURCE};
 
 const DifferentThemes = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>

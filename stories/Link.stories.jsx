@@ -1,29 +1,6 @@
 import Link from '../src/components/Link/Link';
 import P from '../src/components/Typography/P';
-
-const THEMES = [
-  'amber',
-  'blue',
-  'blueGray',
-  'brown',
-  'cider',
-  'cyan',
-  'deepOrange',
-  'deepPurple',
-  'green',
-  'grey',
-  'indigo',
-  'lightBlue',
-  'lightGreen',
-  'lime',
-  'orange',
-  'pink',
-  'purple',
-  'red',
-  'teal',
-  'violet',
-  'yellow',
-];
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 export default {
   title: 'Atoms/Link',
@@ -47,11 +24,7 @@ const Example = () => (
     },
   },
   argTypes: {
-    theme: {
-      description: 'Color palette key',
-      control: 'select',
-      options: THEMES,
-    },
+    theme: themeArgType,
     shade: {
       description: "Shade token within the palette (e.g. `'m500'`, `'a400'`)",
       control: 'text',
@@ -97,9 +70,7 @@ export const Themes = {
         code: `
 import Link from 'meticulous-ui/components/Link';
 
-const THEMES = ['amber', 'blue', 'blueGray', 'brown', 'cider', 'cyan', 'deepOrange',
-  'deepPurple', 'green', 'grey', 'indigo', 'lightBlue', 'lightGreen', 'lime',
-  'orange', 'pink', 'purple', 'red', 'teal', 'violet', 'yellow'];
+const THEMES = ${THEMES_SOURCE};
 
 const Themes = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
@@ -241,11 +212,11 @@ export const MultipleThemesDisabled = {
         code: `
 import Link from 'meticulous-ui/components/Link';
 
-const themes = ['red', 'blue', 'green', 'orange', 'purple'];
+const THEMES = ${THEMES_SOURCE};
 
 const DisabledThemes = () => (
   <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-    {themes.map((theme) => (
+    {THEMES.map((theme) => (
       <Link key={theme} label="Report now" theme={theme} href="#" disabled />
     ))}
   </div>
@@ -256,7 +227,7 @@ const DisabledThemes = () => (
   },
   render: () => (
     <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap', padding: '1rem' }}>
-      {['red', 'blue', 'green', 'orange', 'purple'].map((theme) => (
+      {THEMES.map((theme) => (
         <div
           key={theme}
           style={{

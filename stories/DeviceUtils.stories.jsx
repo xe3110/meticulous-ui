@@ -1,18 +1,21 @@
 import { useState, useEffect } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import blue from '../src/colors/blue';
-import grey from '../src/colors/grey';
-import green from '../src/colors/green';
-import lightBlue from '../src/colors/lightBlue';
-import deepPurple from '../src/colors/deepPurple';
-import teal from '../src/colors/teal';
-import indigo from '../src/colors/indigo';
-import orange from '../src/colors/orange';
-import cyan from '../src/colors/cyan';
-import brown from '../src/colors/brown';
-import red from '../src/colors/red';
+import {
+  blue,
+  blueGray,
+  brown,
+  cyan,
+  deepPurple,
+  green,
+  grey,
+  indigo,
+  lightBlue,
+  orange,
+  red,
+  surface,
+  teal,
+} from './palettes';
 import white from '../src/colors/white';
 
 import isMobile from '../src/utils/isMobile';
@@ -46,7 +49,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -106,8 +109,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -220,7 +223,7 @@ const IsMobilePage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <FnName $color={blue.m900} $bg={blue.m100}>
               isMobile
@@ -265,7 +268,7 @@ const IsIOSPage = () => (
   <StoryPage $bg={grey.m100}>
     <MaxWidth>
       <Card $accent={grey.m600}>
-        <CardHeader $bg={white} $border={grey.m200}>
+        <CardHeader $bg={surface} $border={grey.m200}>
           <div>
             <FnName $color={grey.m900} $bg={grey.m200}>
               isIOS
@@ -311,7 +314,7 @@ const IsAndroidPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <FnName $color={green.m900} $bg={green.m100}>
               isAndroid
@@ -354,7 +357,7 @@ const IsSafariPage = () => (
   <StoryPage $bg={lightBlue.m50}>
     <MaxWidth>
       <Card $accent={lightBlue.m500}>
-        <CardHeader $bg={white} $border={lightBlue.m100}>
+        <CardHeader $bg={surface} $border={lightBlue.m100}>
           <div>
             <FnName $color={lightBlue.m900} $bg={lightBlue.m100}>
               isSafari
@@ -408,7 +411,7 @@ const IsDarkModePage = () => {
     <StoryPage $bg={deepPurple.m50}>
       <MaxWidth>
         <Card $accent={deepPurple.m500}>
-          <CardHeader $bg={white} $border={deepPurple.m100}>
+          <CardHeader $bg={surface} $border={deepPurple.m100}>
             <div>
               <FnName $color={deepPurple.m900} $bg={deepPurple.m100}>
                 isDarkMode
@@ -465,7 +468,7 @@ const IsOnlinePage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div>
               <FnName $color={teal.m900} $bg={teal.m100}>
                 isOnline
@@ -524,7 +527,7 @@ const CopyToClipboardPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 copyToClipboard
@@ -541,7 +544,7 @@ const CopyToClipboardPage = () => {
             <div>
               <SectionLabel $color={indigo.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={indigo.m500} onClick={handleCopy}>
+                <DemoButton $bg={indigo.fill.m500} onClick={handleCopy}>
                   Copy &quot;{sampleText}&quot;
                 </DemoButton>
                 {status === 'copied' && (
@@ -602,7 +605,7 @@ const DownloadFilePage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 downloadFile
@@ -619,7 +622,7 @@ const DownloadFilePage = () => {
             <div>
               <SectionLabel $color={orange.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={orange.m500} onClick={handleDownload}>
+                <DemoButton $bg={orange.fill.m500} onClick={handleDownload}>
                   Download sample.svg
                 </DemoButton>
                 {triggered && <StatusChip $color={orange.m700}>Download triggered!</StatusChip>}
@@ -661,7 +664,7 @@ const OpenInNewTabPage = () => (
   <StoryPage $bg={cyan.m50}>
     <MaxWidth>
       <Card $accent={cyan.m500}>
-        <CardHeader $bg={white} $border={cyan.m100}>
+        <CardHeader $bg={surface} $border={cyan.m100}>
           <div>
             <FnName $color={cyan.m900} $bg={cyan.m100}>
               openInNewTab
@@ -678,7 +681,7 @@ const OpenInNewTabPage = () => (
           <div>
             <SectionLabel $color={cyan.m700}>Demo</SectionLabel>
             <DemoButton
-              $bg={cyan.m600}
+              $bg={cyan.fill.m600}
               onClick={() => openInNewTab('https://meticulous-ui.vercel.app')}
             >
               Open meticulous-ui docs in new tab
@@ -727,7 +730,7 @@ const GetScreenSizePage = () => {
     <StoryPage $bg={brown.m50}>
       <MaxWidth>
         <Card $accent={brown.m500}>
-          <CardHeader $bg={white} $border={brown.m100}>
+          <CardHeader $bg={surface} $border={brown.m100}>
             <div>
               <FnName $color={brown.m900} $bg={brown.m100}>
                 getScreenSize

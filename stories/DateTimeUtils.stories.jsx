@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import teal from '../src/colors/teal';
-import blue from '../src/colors/blue';
-import violet from '../src/colors/violet';
-import green from '../src/colors/green';
-import orange from '../src/colors/orange';
-import indigo from '../src/colors/indigo';
-import pink from '../src/colors/pink';
-import yellow from '../src/colors/yellow';
-import purple from '../src/colors/purple';
-import white from '../src/colors/white';
+import {
+  blue,
+  blueGray,
+  green,
+  indigo,
+  orange,
+  pink,
+  purple,
+  surface,
+  teal,
+  violet,
+  yellow,
+} from './palettes';
 
 import formatDate from '../src/utils/formatDate';
 import formatTime from '../src/utils/formatTime';
@@ -43,7 +45,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -160,8 +162,8 @@ const ExamplesTable = ({ rows, outputColor }) => (
 // ─── Source block ─────────────────────────────────────────────────────────────
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -242,7 +244,7 @@ const FormatDatePage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               formatDate
@@ -314,7 +316,7 @@ const FormatTimePage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <FnName $color={blue.m900} $bg={blue.m100}>
               formatTime
@@ -384,7 +386,7 @@ const TimeAgoPage = () => (
   <StoryPage $bg={violet.m50}>
     <MaxWidth>
       <Card $accent={violet.m500}>
-        <CardHeader $bg={white} $border={violet.m100}>
+        <CardHeader $bg={surface} $border={violet.m100}>
           <div>
             <FnName $color={violet.m900} $bg={violet.m100}>
               timeAgo
@@ -467,7 +469,7 @@ const IsTodayPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <FnName $color={green.m900} $bg={green.m100}>
               isToday
@@ -535,7 +537,7 @@ const IsPastPage = () => (
   <StoryPage $bg={orange.m50}>
     <MaxWidth>
       <Card $accent={orange.m600}>
-        <CardHeader $bg={white} $border={orange.m100}>
+        <CardHeader $bg={surface} $border={orange.m100}>
           <div>
             <FnName $color={orange.m900} $bg={orange.m100}>
               isPast
@@ -598,7 +600,7 @@ const AddDaysPage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <FnName $color={indigo.m900} $bg={indigo.m100}>
               addDays
@@ -663,7 +665,7 @@ const DifferenceInDaysPage = () => (
   <StoryPage $bg={pink.m50}>
     <MaxWidth>
       <Card $accent={pink.m500}>
-        <CardHeader $bg={white} $border={pink.m100}>
+        <CardHeader $bg={surface} $border={pink.m100}>
           <div>
             <FnName $color={pink.m900} $bg={pink.m100}>
               differenceInDays
@@ -737,7 +739,7 @@ const GetGreetingByTimePage = () => {
     <StoryPage $bg={yellow.m50}>
       <MaxWidth>
         <Card $accent={yellow.m800}>
-          <CardHeader $bg={white} $border={yellow.m200}>
+          <CardHeader $bg={surface} $border={yellow.m200}>
             <div>
               <FnName $color={yellow.m900} $bg={yellow.m200}>
                 getGreetingByTime
@@ -834,7 +836,7 @@ const CountdownPage = () => {
     <StoryPage $bg={purple.m50}>
       <MaxWidth>
         <Card $accent={purple.m500}>
-          <CardHeader $bg={white} $border={purple.m100}>
+          <CardHeader $bg={surface} $border={purple.m100}>
             <div>
               <FnName $color={purple.m900} $bg={purple.m100}>
                 countdown

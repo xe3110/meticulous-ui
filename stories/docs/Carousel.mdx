@@ -74,6 +74,12 @@ Use `defaultIndex` to set the initial active slide without controlling it, and `
 
 <Canvas of={CarouselStories.ExternalControl} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={CarouselStories.Dark} />
+
 ## Props
 
 <table>
@@ -296,6 +302,19 @@ Use `defaultIndex` to set the initial active slide without controlling it, and `
       <td>
         Callback fired whenever the active slide changes, regardless of the navigation method.
         Receives the new zero-based index.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import Selectbox from '../src/components/Selectbox/Selectbox';
 import { H6 } from '../src/components/Typography/Headings';
+import { themeArgType, THEMES, isDarkArgType, darkStory } from './themes';
 
 const OPTIONS = [
   { label: 'New York', value: 'New York' },
@@ -43,40 +44,14 @@ const SelectboxWrapper = () => {
   return (
     <Selectbox onChange={setValue} value={value} options={OPTIONS} placeholder='Select cities' />
   );
+  argTypes: { isDark: isDarkArgType },
 };
         `,
       },
     },
   },
   argTypes: {
-    theme: {
-      control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
-    },
+    theme: themeArgType,
     isDisabled: { description: 'Disables the selectbox', control: 'boolean' },
     placeholder: {
       description: 'Placeholder text shown when nothing is selected',
@@ -348,30 +323,7 @@ export const Themes = {
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {[
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ].map((clr) => (
+      {THEMES.map((clr) => (
         <div key={clr} style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
           <H6>{clr}</H6>
           <SelectboxThemeWrapper theme={clr} />
@@ -380,3 +332,14 @@ export const Themes = {
     </div>
   ),
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Selectbox from 'meticulous-ui/components/Selectbox';
+
+const App = () => (
+  <Selectbox isDark options={options} value={value} onChange={setValue} />
+);
+`
+);

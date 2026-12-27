@@ -7,6 +7,37 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Design tokens at `meticulous-ui/tokens`: `spacing`, `radii`, `shadows`, `typography`, `breakpoints`, `media`, `zIndex`, `motion`, and semantic `lightTheme`, `darkTheme` and `themeVars`
+- `ThemeProvider` and `useTheme` — light, dark and system modes
+- `isDark` prop on `RootComponent`, `ThemeProvider` and components with their own background, such as `DatePicker`, `Modal` and `Table`. Other components, such as `Button`, follow the component or app around them
+- `Tabs`, `Tooltip` and `Table` components
+- `useControlledState`, `useDisclosure`, `useFocusTrap` and `useScrollLock` hooks
+- Root exports for `Grid`, `GridItem`, `H1`–`H6` and `getQrAsJsonContent`
+
+### Changed
+
+- Sidebar: `theme` takes a palette name or object, like every other component. Light and dark moved to the new `isDark` prop; `theme='light'` and `theme='dark'` still work but are deprecated
+- `theme` prop on `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `OtpInput`, `Modal`, `Timer` and `Spinner`. `color` still works where it existed
+- `theme` accepts a palette object as well as a palette name on every themeable component, and `Loader`, `PageLoader` and `Timer` accept every palette
+- Every component follows the `ThemeProvider` mode; colors are unchanged without `isDark` or a provider
+
+### Fixed
+
+- DatePicker: the selected date box overflowed the card
+- Dropdown and Selectbox: the field was wider than the space it reserved, so it overlapped the next field in a row, overflowed its container with `width='100%'`, and grew by 2px on focus
+- Button: palette objects passed to `theme` were ignored and always rendered blue
+- Pagination: extra props such as `style` were dropped on the middle pages of 10 or more
+- Spinner: raw color values were ignored and always rendered green
+- `meticulous-ui/colors` could not be imported because its index file was missing from the build
+- Type declarations for `Accordion`, `Toast` and the `components/Input/*` subpaths
+- Modal and `trapFocus`: focus could escape when the last button had `tabindex="-1"`
+
+---
+
 ## [3.9.3] — 2026-05-10, [3.9.4] — 2026-05-10
 
 ### Added

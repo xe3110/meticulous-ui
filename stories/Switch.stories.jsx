@@ -3,6 +3,8 @@ import Switch from '../src/components/Switch/Switch';
 import Check from '../src/components/Icons/Check';
 import Close from '../src/components/Icons/Close';
 import { green, grey, blue, red, purple, white } from '../src/colors';
+import { themeVar } from '../src/tokens/theme';
+import { isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Atoms/Switch',
@@ -26,6 +28,7 @@ const Example = () => (
     },
   },
   argTypes: {
+    isDark: isDarkArgType,
     checked: {
       description: 'Controlled checked state',
       control: 'boolean',
@@ -323,7 +326,9 @@ import { green, grey, purple, red, white } from 'meticulous-ui/colors';
       ].map(({ label, props }) => (
         <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '1.6rem' }}>
           <Switch {...props} />
-          <span style={{ fontSize: '1.3rem', color: grey.m600 }}>{label}</span>
+          <span style={{ fontSize: '1.3rem', color: themeVar('textSecondary', grey.m600) }}>
+            {label}
+          </span>
         </div>
       ))}
       <div
@@ -405,3 +410,14 @@ import { green, grey, purple, red, white } from 'meticulous-ui/colors';
     </div>
   ),
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Switch from 'meticulous-ui/components/Switch';
+
+const App = () => (
+  <Switch isDark checked={checked} onChange={setChecked} label='Wi-Fi' />
+);
+`
+);

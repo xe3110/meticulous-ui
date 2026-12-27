@@ -4,6 +4,9 @@ import { createPortal } from 'react-dom';
 import { styled, css, keyframes } from 'styled-components';
 import grey from '../../colors/grey';
 import white from '../../colors/white';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 
 const fadeIn = keyframes`
   from { opacity: 0; }
@@ -31,9 +34,10 @@ const shrinkToBottom = keyframes`
 `;
 
 const Overlay = styled.div`
+  ${({ $scope }) => $scope}
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: ${themeVar('overlay', 'rgba(0, 0, 0, 0.5)')};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +56,8 @@ const Overlay = styled.div`
 `;
 
 const ModalContainer = styled.div`
-  background-color: ${white};
+  background-color: ${themeVar('surface', white)};
+  color: ${themeVar('textPrimary', 'inherit')};
   border-radius: 1rem;
   box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
   display: flex;
@@ -82,7 +87,8 @@ const ModalHeader = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid ${grey.m200};
+  border-bottom: ${({ $accent }) =>
+    $accent ? `2px solid ${$accent}` : `1px solid ${themeVar('border', grey.m200)}`};
   flex-shrink: 0;
 `;
 
@@ -90,7 +96,7 @@ const ModalTitle = styled.h2`
   margin: 0;
   font-size: 2.4rem;
   font-weight: 600;
-  color: ${grey.m900};
+  color: ${themeVar('textPrimary', grey.m900)};
   line-height: 1.4;
 `;
 
@@ -102,7 +108,7 @@ const CloseButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${grey.m500};
+  color: ${themeVar('textSecondary', grey.m500)};
   border-radius: 0.5rem;
   transition:
     background-color 0.15s,
@@ -110,12 +116,12 @@ const CloseButton = styled.button`
   flex-shrink: 0;
 
   &:hover {
-    background-color: ${grey.m100};
-    color: ${grey.m800};
+    background-color: ${themeVar('surfaceMuted', grey.m100)};
+    color: ${themeVar('textPrimary', grey.m800)};
   }
 
   &:focus-visible {
-    outline: 2px solid ${grey.m400};
+    outline: 2px solid ${({ $accent }) => $accent || themeVar('focusRing', grey.m400)};
     outline-offset: 2px;
   }
 `;
@@ -124,7 +130,7 @@ const ModalBody = styled.div`
   padding: 1.5rem;
   overflow-y: auto;
   flex: 1;
-  color: ${grey.m700};
+  color: ${themeVar('textSecondary', grey.m700)};
   font-size: 0.95rem;
   line-height: 1.6;
 `;
@@ -135,7 +141,7 @@ const ModalFooter = styled.div`
   justify-content: flex-end;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid ${grey.m200};
+  border-top: 1px solid ${themeVar('border', grey.m200)};
   flex-shrink: 0;
 
   ${({ $align }) =>
@@ -153,6 +159,10 @@ const ModalFooter = styled.div`
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+// Buttons with tabindex=-1 (e.g. inactive tabs) match FOCUSABLE but are not tab stops.
+const getTabbable = (container) =>
+  [...container.querySelectorAll(FOCUSABLE)].filter((el) => el.tabIndex >= 0);
 
 const CloseIcon = () => (
   <svg
@@ -178,12 +188,15 @@ const Modal = ({
   children,
   footer,
   footerAlign = 'right',
+  theme,
   width,
   closeOnOverlayClick = true,
   showCloseButton = true,
   isFullOnMobile = false,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp, { isPortal: true });
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -191,6 +204,7 @@ const Modal = ({
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
   const titleId = useId();
+  const accent = getShades(theme, isDark)?.accent;
 
   useEffect(() => {
     if (isOpen) {
@@ -214,14 +228,14 @@ const Modal = ({
   // move focus into the modal when it opens
   useEffect(() => {
     if (!isOpen || !containerRef.current) return;
-    const first = containerRef.current.querySelectorAll(FOCUSABLE)[0];
+    const first = getTabbable(containerRef.current)[0];
     (first ?? containerRef.current).focus();
   }, [isOpen, shouldRender]);
 
   // trap focus inside the modal
   const handleTabKey = useCallback((e) => {
     if (e.key !== 'Tab' || !containerRef.current) return;
-    const focusable = [...containerRef.current.querySelectorAll(FOCUSABLE)];
+    const focusable = getTabbable(containerRef.current);
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -268,42 +282,46 @@ const Modal = ({
   };
 
   return createPortal(
-    <Overlay onClick={handleOverlayClick} $fullOnMobile={isFullOnMobile}>
-      <ModalContainer
-        ref={containerRef}
-        role='dialog'
-        aria-modal='true'
-        aria-labelledby={title ? titleId : undefined}
-        tabIndex={-1}
-        $width={width}
-        $fullOnMobile={isFullOnMobile}
-        $isClosing={isClosing}
-        {...rest}
-      >
-        {(title || showCloseButton) && (
-          <ModalHeader>
-            {title &&
-              (isValidElement(title) ? (
-                <div id={titleId}>{title}</div>
-              ) : (
-                <ModalTitle id={titleId}>{title}</ModalTitle>
-              ))}
-            {showCloseButton && (
-              <CloseButton onClick={onClose} aria-label='Close modal'>
-                <CloseIcon />
-              </CloseButton>
-            )}
-          </ModalHeader>
-        )}
-        <ModalBody>{children}</ModalBody>
-        {footer && <ModalFooter $align={footerAlign}>{footer}</ModalFooter>}
-      </ModalContainer>
-    </Overlay>,
+    <DarkModeScope value={isDark}>
+      <Overlay onClick={handleOverlayClick} $fullOnMobile={isFullOnMobile} $scope={scope}>
+        <ModalContainer
+          ref={containerRef}
+          role='dialog'
+          aria-modal='true'
+          aria-labelledby={title ? titleId : undefined}
+          tabIndex={-1}
+          $width={width}
+          $fullOnMobile={isFullOnMobile}
+          $isClosing={isClosing}
+          {...rest}
+        >
+          {(title || showCloseButton) && (
+            <ModalHeader $accent={accent}>
+              {title &&
+                (isValidElement(title) ? (
+                  <div id={titleId}>{title}</div>
+                ) : (
+                  <ModalTitle id={titleId}>{title}</ModalTitle>
+                ))}
+              {showCloseButton && (
+                <CloseButton onClick={onClose} aria-label='Close modal' $accent={accent}>
+                  <CloseIcon />
+                </CloseButton>
+              )}
+            </ModalHeader>
+          )}
+          <ModalBody>{children}</ModalBody>
+          {footer && <ModalFooter $align={footerAlign}>{footer}</ModalFooter>}
+        </ModalContainer>
+      </Overlay>
+    </DarkModeScope>,
     document.body
   );
 };
 
 Modal.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Controls whether the modal is visible */
   isOpen: PropTypes.bool,
   /** Called when the modal requests to close (Escape key, overlay click, or close button) */
@@ -316,6 +334,8 @@ Modal.propTypes = {
   footer: PropTypes.node,
   /** Horizontal alignment of footer content: `'left'`, `'center'`, or `'right'`. Defaults to `'right'` */
   footerAlign: PropTypes.string,
+  /** Accent for the header line and close button focus ring: a palette name or palette object */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** CSS width of the modal dialog */
   width: PropTypes.string,
   /** Closes the modal when the backdrop is clicked. Defaults to `true` */

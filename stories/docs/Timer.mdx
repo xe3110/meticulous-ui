@@ -28,6 +28,12 @@ The `size` prop controls the overall scale of the timer. Alternates between digi
 
 <Canvas of={TimerStories.Sizes} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={TimerStories.Dark} />
+
 ## Props
 
 <table>
@@ -52,6 +58,18 @@ The `size` prop controls the overall scale of the timer. Alternates between digi
     </tr>
     <tr>
       <td>
+        <code>theme</code>
+      </td>
+      <td>
+        <code>string | object</code>
+      </td>
+      <td>
+        <code>'green'</code>
+      </td>
+      <td>Clock color: a palette name or palette object</td>
+    </tr>
+    <tr>
+      <td>
         <code>color</code>
       </td>
       <td>
@@ -60,7 +78,9 @@ The `size` prop controls the overall scale of the timer. Alternates between digi
       <td>
         <code>'green'</code>
       </td>
-      <td>Accent color for the arc / digits</td>
+      <td>
+        Alias of <code>theme</code>, which takes precedence
+      </td>
     </tr>
     <tr>
       <td>
@@ -173,6 +193,19 @@ The `size` prop controls the overall scale of the timer. Alternates between digi
       </td>
       <td>—</td>
       <td>Called when the user adds time</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

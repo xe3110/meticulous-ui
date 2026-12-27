@@ -3,6 +3,7 @@ import blue from '../../colors/blue';
 import white from '../../colors/white';
 import { styled } from 'styled-components';
 import P from '../Typography/P';
+import { themeVar } from '../../tokens/theme';
 
 const Wrapper = styled.div`
   width: ${({ $width }) => $width};
@@ -35,14 +36,14 @@ const PWrapper = styled(P)`
 
 const getColor = ({ isSelected, isDisabled }) => {
   if (isSelected) {
-    return grey.m700;
+    return themeVar('textPrimary', grey.m700);
   }
 
   if (isDisabled) {
-    return grey.m300;
+    return themeVar('textDisabled', grey.m300);
   }
 
-  return grey.m500;
+  return themeVar('textSecondary', grey.m500);
 };
 
 const MenuItem = ({
@@ -51,7 +52,7 @@ const MenuItem = ({
   label,
   width = '32rem',
   isSelected,
-  defaultColor = white,
+  defaultColor = themeVar('surface', white),
   selectedColor = blue.m200,
   hoverColor = blue.m50,
   activeColor = blue.m100,

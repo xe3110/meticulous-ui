@@ -5,6 +5,8 @@ import green from '../src/colors/green';
 import red from '../src/colors/red';
 import grey from '../src/colors/grey';
 import white from '../src/colors/white';
+import { themeVar } from '../src/tokens/theme';
+import { themeArgType, isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Atoms/Modal',
@@ -43,6 +45,7 @@ const Example = () => {
       </Modal>
     </>
   );
+  argTypes: { isDark: isDarkArgType },
 };
         `,
       },
@@ -51,6 +54,7 @@ const Example = () => {
     actions: { disable: true },
   },
   argTypes: {
+    theme: themeArgType,
     title: { description: 'Modal header title — string or React element', control: 'text' },
     width: { description: 'CSS width of the modal dialog', control: 'text' },
     closeOnOverlayClick: {
@@ -74,7 +78,7 @@ const Example = () => {
   },
 };
 
-export const Default = () => {
+export const Default = ({ theme }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -84,6 +88,7 @@ export const Default = () => {
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title='Example Modal'
+        theme={theme}
         footer={
           <>
             <Button theme='grey' onClick={() => setIsOpen(false)}>
@@ -106,6 +111,7 @@ export const Default = () => {
 };
 
 Default.storyName = 'Default';
+Default.args = { theme: 'blue' };
 
 export const NoTitle = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -336,7 +342,13 @@ export const FullOnMobile = () => {
       <Button onClick={() => setIsOpen(true)} width='5rem'>
         Open Full-Screen on Mobile
       </Button>
-      <p style={{ marginTop: '0.75rem', fontSize: '1.4rem', color: grey.m600 }}>
+      <p
+        style={{
+          marginTop: '0.75rem',
+          fontSize: '1.4rem',
+          color: themeVar('textSecondary', grey.m600),
+        }}
+      >
         Resize the viewport below 640 px to see the bottom-sheet behaviour.
       </p>
       <Modal
@@ -399,3 +411,16 @@ export const ScrollableContent = () => {
 };
 
 ScrollableContent.storyName = 'Scrollable Content';
+
+export const Dark = darkStory(
+  Default,
+  `
+import Modal from 'meticulous-ui/components/Modal';
+
+const App = () => (
+  <Modal isDark isOpen={isOpen} onClose={close} title='Edit'>
+    {/* components in here are dark too */}
+  </Modal>
+);
+`
+);

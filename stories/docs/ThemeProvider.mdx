@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+
+import * as ThemeStories from '../ThemeProvider.stories';
+
+<Meta title='Foundation/ThemeProvider' of={ThemeStories} />
+
+# ThemeProvider
+
+Defines the semantic color tokens as CSS custom properties on `:root`. Render one, near the root of the app. Import from `meticulous-ui/components/ThemeProvider`.
+
+```jsx
+import ThemeProvider, { useTheme } from 'meticulous-ui/components/ThemeProvider';
+import { themeVars } from 'meticulous-ui/tokens';
+
+const Card = styled.div`
+  background: ${themeVars.surface};
+  color: ${themeVars.textPrimary};
+`;
+```
+
+It also paints the page background and text color, and every component follows its mode. Components with a `theme` keep that palette; `Button`, `Input` and `Tabs` use the theme's `primary` color without one.
+
+## Modes
+
+Pass `isDark` to control the mode with a boolean:
+
+```jsx
+const [isDark, setIsDark] = useState(false);
+
+<ThemeProvider isDark={isDark}>
+  <Switch checked={isDark} onChange={setIsDark} label='Dark mode' />
+  <Page />
+</ThemeProvider>;
+```
+
+Leave it out to let the provider manage the mode. `defaultMode` is `'light'`, `'dark'` or `'system'` (the default), which follows the operating system.
+
+`useTheme()` returns `isDark`, `toggleMode`, `mode`, `setMode`, `resolvedMode` and `theme`, for your own components.
+
+<Canvas of={ThemeStories.Default} />
+
+<Canvas of={ThemeStories.Dark} />
+
+## Custom Tokens
+
+Override individual tokens with the `light` and `dark` props.
+
+<Canvas of={ThemeStories.CustomTokens} />

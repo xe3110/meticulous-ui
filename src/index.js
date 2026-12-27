@@ -16,11 +16,19 @@ export { default as Shimmer } from './components/Shimmer';
 export { default as VideoPlayer } from './components/VideoPlayer';
 export { default as Image } from './components/Image';
 export { default as Carousel } from './components/Carousel';
-export { default as Headings } from './components/Typography/Headings';
+export { default as Headings, H1, H2, H3, H4, H5, H6 } from './components/Typography/Headings';
 export { default as P } from './components/Typography/P';
 export { default as DatePicker } from './components/DatePicker';
 export { default as Form } from './components/Form';
 export { default as Sidebar } from './components/Sidebar';
+export { default as Grid, GridItem } from './components/Grid';
+export { default as Tabs } from './components/Tabs';
+export { default as Tooltip } from './components/Tooltip';
+export { default as Table } from './components/Table';
+export { default as ThemeProvider, useTheme } from './components/ThemeProvider';
+
+// tokens
+export * from './tokens';
 
 // utils
 export * from './utils';

@@ -4,6 +4,8 @@ import { styled, keyframes } from 'styled-components';
 
 import grey from '../../colors/grey';
 import black from '../../colors/black';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 import ChevronDown from '../Icons/ChevronDown';
 
 const expandIn = keyframes`
@@ -12,6 +14,7 @@ const expandIn = keyframes`
 `;
 
 const Container = styled.div`
+  ${({ $scope }) => $scope}
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -21,7 +24,9 @@ const Container = styled.div`
 const Item = styled.div`
   border: 1.5px solid
     ${({ $isOpen, $activeBackground, $itemBorderColor }) =>
-      $isOpen && $activeBackground ? 'transparent' : $itemBorderColor || grey.m200};
+      $isOpen && $activeBackground
+        ? 'transparent'
+        : $itemBorderColor || themeVar('border', grey.m200)};
   border-radius: 12px;
   overflow: hidden;
   background: ${({ $isOpen, $activeBackground, $itemBackground }) =>
@@ -48,7 +53,7 @@ const Header = styled.button`
   text-align: left;
 
   &:focus-visible {
-    outline: 2px solid ${black.m700};
+    outline: 2px solid ${themeVar('focusRing', black.m700)};
     outline-offset: -2px;
     border-radius: 12px;
   }
@@ -60,7 +65,7 @@ const IconBox = styled.div`
   height: 40px;
   border: 1.5px solid
     ${({ $iconBackground, $borderColor }) =>
-      $iconBackground ? 'transparent' : $borderColor || grey.m200};
+      $iconBackground ? 'transparent' : $borderColor || themeVar('border', grey.m200)};
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -73,7 +78,7 @@ const Title = styled.span`
   flex: 1;
   font-size: 15px;
   font-weight: 600;
-  color: ${({ $titleColor }) => $titleColor || black.m700};
+  color: ${({ $titleColor }) => $titleColor || themeVar('textPrimary', black.m700)};
   line-height: 1.4;
 `;
 
@@ -81,7 +86,7 @@ const ChevronWrap = styled.div`
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  color: ${({ $chevronColor }) => $chevronColor || grey.m600};
+  color: ${({ $chevronColor }) => $chevronColor || themeVar('textSecondary', grey.m600)};
   transform: rotate(${({ $isOpen }) => ($isOpen ? '180deg' : '0deg')});
   transition: transform 0.22s ease;
 `;
@@ -90,16 +95,16 @@ const Body = styled.div`
   padding: 0 20px 18px calc(20px + 40px + 16px);
   font-size: 14px;
   line-height: 1.65;
-  color: ${({ $bodyColor }) => $bodyColor || grey.m700};
+  color: ${({ $bodyColor }) => $bodyColor || themeVar('textSecondary', grey.m700)};
   animation: ${expandIn} 0.22s ease both;
 
   a {
-    color: ${({ $bodyColor }) => $bodyColor || black.m700};
+    color: ${({ $bodyColor }) => $bodyColor || themeVar('textPrimary', black.m700)};
     text-decoration: underline;
   }
 `;
 
-const DEFAULT_ICON_COLOR = black.m700;
+const DEFAULT_ICON_COLOR = themeVar('textPrimary', black.m700);
 
 const Accordion = ({
   items = [],
@@ -107,11 +112,13 @@ const Accordion = ({
   activeBackground,
   iconColor,
   iconBackground,
-  itemBackground = '#fff',
+  itemBackground = themeVar('surface', '#fff'),
   itemBorderColor,
   titleColor,
   bodyColor,
+  isDark: isDarkProp,
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [openSet, setOpenSet] = useState(new Set());
 
   const toggle = (id) => {
@@ -127,58 +134,62 @@ const Accordion = ({
   };
 
   return (
-    <Container>
-      {items.map((item) => {
-        const isOpen = openSet.has(item.id);
-        return (
-          <Item
-            key={item.id}
-            $isOpen={isOpen}
-            $activeBackground={activeBackground}
-            $itemBackground={itemBackground}
-            $itemBorderColor={itemBorderColor}
-          >
-            <Heading>
-              <Header
-                type='button'
-                aria-expanded={isOpen}
-                aria-controls={`accordion-body-${item.id}`}
-                id={`accordion-header-${item.id}`}
-                onClick={() => toggle(item.id)}
-              >
-                {item.icon && (
-                  <IconBox
-                    aria-hidden='true'
-                    $iconColor={item.iconColor ?? iconColor ?? DEFAULT_ICON_COLOR}
-                    $iconBackground={item.iconBackground ?? iconBackground}
-                    $borderColor={itemBorderColor}
-                  >
-                    {item.icon}
-                  </IconBox>
-                )}
-                <Title $titleColor={titleColor}>{item.title}</Title>
-                <ChevronWrap aria-hidden='true' $isOpen={isOpen} $chevronColor={titleColor}>
-                  <ChevronDown size={18} />
-                </ChevronWrap>
-              </Header>
-            </Heading>
-            <Body
-              id={`accordion-body-${item.id}`}
-              role='region'
-              aria-labelledby={`accordion-header-${item.id}`}
-              hidden={!isOpen}
-              $bodyColor={bodyColor}
+    <DarkModeScope value={isDark}>
+      <Container $scope={scope}>
+        {items.map((item) => {
+          const isOpen = openSet.has(item.id);
+          return (
+            <Item
+              key={item.id}
+              $isOpen={isOpen}
+              $activeBackground={activeBackground}
+              $itemBackground={itemBackground}
+              $itemBorderColor={itemBorderColor}
             >
-              {item.content}
-            </Body>
-          </Item>
-        );
-      })}
-    </Container>
+              <Heading>
+                <Header
+                  type='button'
+                  aria-expanded={isOpen}
+                  aria-controls={`accordion-body-${item.id}`}
+                  id={`accordion-header-${item.id}`}
+                  onClick={() => toggle(item.id)}
+                >
+                  {item.icon && (
+                    <IconBox
+                      aria-hidden='true'
+                      $iconColor={item.iconColor ?? iconColor ?? DEFAULT_ICON_COLOR}
+                      $iconBackground={item.iconBackground ?? iconBackground}
+                      $borderColor={itemBorderColor}
+                    >
+                      {item.icon}
+                    </IconBox>
+                  )}
+                  <Title $titleColor={titleColor}>{item.title}</Title>
+                  <ChevronWrap aria-hidden='true' $isOpen={isOpen} $chevronColor={titleColor}>
+                    <ChevronDown size={18} />
+                  </ChevronWrap>
+                </Header>
+              </Heading>
+              <Body
+                id={`accordion-body-${item.id}`}
+                role='region'
+                aria-labelledby={`accordion-header-${item.id}`}
+                hidden={!isOpen}
+                $bodyColor={bodyColor}
+              >
+                {item.content}
+              </Body>
+            </Item>
+          );
+        })}
+      </Container>
+    </DarkModeScope>
   );
 };
 
 Accordion.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Array of accordion items */
   items: PropTypes.arrayOf(
     PropTypes.shape({
@@ -190,7 +201,7 @@ Accordion.propTypes = {
       content: PropTypes.node.isRequired,
       /** Optional icon node rendered in the icon box */
       icon: PropTypes.node,
-      /** Color applied to the icon — defaults to black.m700 */
+      /** Color applied to the icon — defaults to the title color */
       iconColor: PropTypes.string,
       /** Background color of the icon box for this item — overrides accordion-level iconBackground */
       iconBackground: PropTypes.string,
@@ -200,17 +211,17 @@ Accordion.propTypes = {
   allowMultiple: PropTypes.bool,
   /** Background color applied to the expanded item — use a token from the colors palette e.g. blue.m50 */
   activeBackground: PropTypes.string,
-  /** Default icon color for all items — overridden per-item via item.iconColor. Defaults to black.m700 */
+  /** Default icon color for all items — overridden per-item via item.iconColor. Defaults to the title color */
   iconColor: PropTypes.string,
   /** Default icon box background for all items — overridden per-item via item.iconBackground */
   iconBackground: PropTypes.string,
-  /** Background color for resting (closed) items. Defaults to '#fff' — use a palette token e.g. blueGray.m800 for dark mode */
+  /** Background color for resting (closed) items. Defaults to white, or the dark surface when `isDark` */
   itemBackground: PropTypes.string,
-  /** Border color for all items — use a palette token e.g. blueGray.m600 for dark mode */
+  /** Border color for all items */
   itemBorderColor: PropTypes.string,
-  /** Title and chevron text color — use a light palette token e.g. blueGray.m100 for dark mode */
+  /** Title and chevron text color */
   titleColor: PropTypes.string,
-  /** Body content text color — use a muted light token e.g. blueGray.m300 for dark mode */
+  /** Body content text color */
   bodyColor: PropTypes.string,
 };
 

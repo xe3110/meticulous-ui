@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import indigo from '../src/colors/indigo';
-import teal from '../src/colors/teal';
-import green from '../src/colors/green';
-import red from '../src/colors/red';
-import orange from '../src/colors/orange';
+import { blueGray, green, indigo, orange, red, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 import isFeatureEnabled from '../src/utils/isFeatureEnabled';
@@ -30,7 +25,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -90,8 +85,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -197,7 +192,7 @@ const IsFeatureEnabledPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 isFeatureEnabled
@@ -228,7 +223,7 @@ const IsFeatureEnabledPage = () => {
                         gap: '1.2rem',
                         padding: '1rem 1.4rem',
                         borderRadius: 10,
-                        background: enabled ? indigo.m50 : white,
+                        background: enabled ? indigo.m50 : surface,
                         border: `2px solid ${enabled ? indigo.m300 : blueGray.m100}`,
                         transition: 'background 0.15s, border-color 0.15s',
                       }}
@@ -240,7 +235,7 @@ const IsFeatureEnabledPage = () => {
                           width: '4.4rem',
                           height: '2.4rem',
                           borderRadius: '999px',
-                          background: enabled ? indigo.m500 : blueGray.m200,
+                          background: enabled ? indigo.fill.m500 : blueGray.m200,
                           position: 'relative',
                           cursor: 'pointer',
                           flexShrink: 0,
@@ -255,7 +250,7 @@ const IsFeatureEnabledPage = () => {
                             width: '1.8rem',
                             height: '1.8rem',
                             borderRadius: '50%',
-                            background: white,
+                            background: surface,
                             transition: 'left 0.2s',
                             boxShadow: '0 1px 4px rgba(0,0,0,0.2)',
                           }}
@@ -282,7 +277,7 @@ const IsFeatureEnabledPage = () => {
                 })}
               </div>
               <DemoRow style={{ marginTop: '1.4rem' }}>
-                <DemoButton $bg={blueGray.m400} onClick={clearAll}>
+                <DemoButton $bg={blueGray.fill.m400} onClick={clearAll}>
                   Clear all flags
                 </DemoButton>
               </DemoRow>
@@ -388,7 +383,7 @@ const GetVariantPage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div>
               <FnName $color={teal.m900} $bg={teal.m100}>
                 getVariant
@@ -417,7 +412,7 @@ const GetVariantPage = () => {
                       style={{
                         padding: '1.6rem',
                         borderRadius: 10,
-                        background: white,
+                        background: surface,
                         border: `1.5px solid ${active ? teal.m200 : blueGray.m100}`,
                       }}
                     >
@@ -438,7 +433,7 @@ const GetVariantPage = () => {
                         {opts.map((v) => (
                           <DemoButton
                             key={v}
-                            $bg={active === v ? teal.m600 : teal.m300}
+                            $bg={active === v ? teal.fill.m600 : teal.m300}
                             onClick={() => assign(name, v)}
                             style={{ fontSize: '1.25rem', padding: '0.7rem 1.6rem' }}
                           >
@@ -446,7 +441,7 @@ const GetVariantPage = () => {
                           </DemoButton>
                         ))}
                         <DemoButton
-                          $bg={blueGray.m400}
+                          $bg={blueGray.fill.m400}
                           onClick={() => unassign(name)}
                           style={{ fontSize: '1.25rem', padding: '0.7rem 1.4rem' }}
                         >

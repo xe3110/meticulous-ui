@@ -4,6 +4,8 @@ import { styled } from 'styled-components';
 import Toast, { ToastContainer } from '../src/components/Toast/Toast';
 import grey from '../src/colors/grey';
 import { ERROR, INFO, SUCCESS, WARNING } from '../src/components/Toast/constants';
+import { themeVar } from '../src/tokens/theme';
+import { isDarkArgType, darkStory } from './themes';
 
 const P = styled.p`
   width: 100%;
@@ -12,7 +14,7 @@ const P = styled.p`
   font-weight: 500;
   margin-bottom: 0;
   font-size: 1.8rem;
-  color: ${grey.m600};
+  color: ${themeVar('textPrimary', grey.m600)};
 `;
 
 const TYPE_INFO_MAP = {
@@ -171,9 +173,10 @@ export default {
         `,
       },
     },
-    controls: { disable: true },
+    controls: { include: ['isDark'] },
     actions: { disable: true },
   },
+  argTypes: { isDark: isDarkArgType },
 };
 
 // Default story
@@ -260,3 +263,14 @@ export const ClockwiseRotation = () => (
 );
 
 ClockwiseRotation.storyName = 'Has Clockwise Rotation';
+
+export const Dark = darkStory(
+  Default,
+  `
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+
+const App = () => (
+  <ToastContainer isDark toasts={toasts} />
+);
+`
+);

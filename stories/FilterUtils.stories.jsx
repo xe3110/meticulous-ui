@@ -1,11 +1,6 @@
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import violet from '../src/colors/violet';
-import teal from '../src/colors/teal';
-import pink from '../src/colors/pink';
-import blue from '../src/colors/blue';
-import white from '../src/colors/white';
+import { blue, blueGray, pink, surface, teal, violet } from './palettes';
 
 import fuzzySearch from '../src/utils/fuzzySearch';
 import filterByKey from '../src/utils/filterByKey';
@@ -32,7 +27,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -149,8 +144,8 @@ const ExamplesTable = ({ rows, outputColor }) => (
 // ─── Source block ─────────────────────────────────────────────────────────────
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -167,7 +162,7 @@ const FuzzySearchPage = () => (
   <StoryPage $bg={violet.m50}>
     <MaxWidth>
       <Card $accent={violet.m500}>
-        <CardHeader $bg={white} $border={violet.m100}>
+        <CardHeader $bg={surface} $border={violet.m100}>
           <div>
             <FnName $color={violet.m900} $bg={violet.m100}>
               fuzzySearch
@@ -262,7 +257,7 @@ const FilterByKeyPage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               filterByKey
@@ -335,7 +330,7 @@ const MultiSortPage = () => (
   <StoryPage $bg={pink.m50}>
     <MaxWidth>
       <Card $accent={pink.m500}>
-        <CardHeader $bg={white} $border={pink.m100}>
+        <CardHeader $bg={surface} $border={pink.m100}>
           <div>
             <FnName $color={pink.m900} $bg={pink.m100}>
               multiSort
@@ -421,7 +416,7 @@ const PaginatePage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <FnName $color={blue.m900} $bg={blue.m100}>
               paginate

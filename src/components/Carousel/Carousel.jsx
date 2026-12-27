@@ -3,8 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import ChevronLeft from '../Icons/ChevronLeft';
 import ChevronRight from '../Icons/ChevronRight';
 import { styled, keyframes } from 'styled-components';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 
 const Wrapper = styled.div`
+  ${({ $scope }) => $scope}
+  color: ${themeVar('textPrimary', 'inherit')};
   position: relative;
   display: flex;
   flex-direction: column;
@@ -58,10 +62,10 @@ const NavButton = styled.button`
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid #e0e0e0;
-  background: #fff;
+  border: 1px solid ${themeVar('border', '#e0e0e0')};
+  background: ${themeVar('surface', '#fff')};
   cursor: pointer;
-  color: #333;
+  color: ${themeVar('textPrimary', '#333')};
   transition:
     background 0.15s,
     opacity 0.3s;
@@ -73,7 +77,7 @@ const NavButton = styled.button`
       : `right: ${$overlay ? '12px' : '-16px'};`}
 
   &:hover:not(:disabled) {
-    background: #f5f5f5;
+    background: ${themeVar('surfaceMuted', '#f5f5f5')};
   }
 
   &:disabled {
@@ -83,14 +87,14 @@ const NavButton = styled.button`
 
   &:focus-visible {
     outline: none;
-    background: #ffe4ec;
+    background: ${({ $isDark }) => ($isDark ? '#5c2a3a' : '#ffe4ec')};
     border-color: #f9a8c0;
   }
 
   ${({ $viewportFocused }) =>
     $viewportFocused &&
     `
-    border-color: #bdbdbd;
+    border-color: ${themeVar('borderStrong', '#bdbdbd')};
   `}
 
   ${({ $overlay, $visible }) =>
@@ -113,7 +117,8 @@ const Dot = styled.button`
   height: 8px;
   border-radius: 4px;
   border: none;
-  background: ${({ $active }) => ($active ? '#333' : '#ccc')};
+  background: ${({ $active }) =>
+    $active ? themeVar('textPrimary', '#333') : themeVar('border', '#ccc')};
   cursor: pointer;
   padding: 0;
   transition:
@@ -129,7 +134,7 @@ const fillProgress = keyframes`
 const ProgressBar = styled.div`
   width: 100%;
   height: 3px;
-  background: #e0e0e0;
+  background: ${themeVar('border', '#e0e0e0')};
   border-radius: 2px;
   overflow: hidden;
   position: relative;
@@ -139,7 +144,7 @@ const ProgressBar = styled.div`
     position: absolute;
     inset: 0;
     width: 0%;
-    background: #333;
+    background: ${themeVar('textPrimary', '#333')};
     animation: ${fillProgress} ${({ $duration }) => $duration}s linear forwards;
     animation-play-state: ${({ $paused }) => ($paused ? 'paused' : 'running')};
 
@@ -216,8 +221,10 @@ const Carousel = ({
   showProgress = false,
   defaultIndex = 0,
   onSlideChange,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [currentIndex, setCurrentIndex] = useState(defaultIndex);
   const [arrowsVisible, setArrowsVisible] = useState(true);
   const [viewportFocused, setViewportFocused] = useState(false);
@@ -360,123 +367,132 @@ const Carousel = ({
   if (!data.length) return null;
 
   return (
-    <Wrapper
-      onClick={showArrows}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onKeyDown={handleKeyDown}
-      role='region'
-      aria-label='Carousel'
-      {...rest}
-    >
-      <SlideArea
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
+    <DarkModeScope value={isDark}>
+      <Wrapper
+        $scope={scope}
+        onClick={showArrows}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onKeyDown={handleKeyDown}
+        role='region'
+        aria-label='Carousel'
+        {...rest}
       >
-        {hasArrow && (
-          <NavButton
-            onClick={prev}
-            disabled={!loop && currentIndex === 0}
-            aria-label='Previous slide'
-            $direction='prev'
-            $overlay={overlayArrows}
-            $visible={arrowsVisible}
-            $arrowTop={arrowTopValue}
-            $viewportFocused={viewportFocused}
-          >
-            <ChevronLeft size={20} aria-hidden='true' />
-          </NavButton>
-        )}
+        <SlideArea
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          {hasArrow && (
+            <NavButton
+              onClick={prev}
+              disabled={!loop && currentIndex === 0}
+              aria-label='Previous slide'
+              $direction='prev'
+              $overlay={overlayArrows}
+              $isDark={isDark}
+              $visible={arrowsVisible}
+              $arrowTop={arrowTopValue}
+              $viewportFocused={viewportFocused}
+            >
+              <ChevronLeft size={20} aria-hidden='true' />
+            </NavButton>
+          )}
 
-        <SlideViewport
-          ref={viewportRef}
-          tabIndex={0}
-          aria-label='Carousel slides. Use arrow keys to navigate.'
-          $draggable={dragToSlide}
-          onFocus={() => {
-            setViewportFocused(true);
-            setPaused(true);
-          }}
-          onBlur={() => {
-            setViewportFocused(false);
-            setPaused(false);
-          }}
-          onMouseDown={handleMouseDown}
-          onMouseLeave={(e) => {
-            if (e.buttons === 1) return;
-            if (liveDrag && dragging) {
-              setDragging(false);
-              setDragOffsetPx(0);
-            }
-            dragStartX.current = null;
+          <SlideViewport
+            ref={viewportRef}
+            tabIndex={0}
+            aria-label='Carousel slides. Use arrow keys to navigate.'
+            $draggable={dragToSlide}
+            onFocus={() => {
+              setViewportFocused(true);
+              setPaused(true);
+            }}
+            onBlur={() => {
+              setViewportFocused(false);
+              setPaused(false);
+            }}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={(e) => {
+              if (e.buttons === 1) return;
+              if (liveDrag && dragging) {
+                setDragging(false);
+                setDragOffsetPx(0);
+              }
+              dragStartX.current = null;
+            }}
+          >
+            <SlideTrack
+              $translateX={translateX}
+              $visibleSlides={visibleSlides}
+              $dragging={dragging}
+            >
+              {data.map(renderCarousel)}
+            </SlideTrack>
+          </SlideViewport>
+
+          {hasArrow && (
+            <NavButton
+              onClick={next}
+              disabled={!loop && currentIndex === maxIndex}
+              aria-label='Next slide'
+              $direction='next'
+              $overlay={overlayArrows}
+              $isDark={isDark}
+              $visible={arrowsVisible}
+              $arrowTop={arrowTopValue}
+              $viewportFocused={viewportFocused}
+            >
+              <ChevronRight size={20} aria-hidden='true' />
+            </NavButton>
+          )}
+
+          {autoSlide && (
+            <PauseButton
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            >
+              {paused ? <PlayIcon /> : <PauseIcon />}
+            </PauseButton>
+          )}
+        </SlideArea>
+
+        <div
+          aria-live='polite'
+          aria-atomic='true'
+          style={{
+            position: 'absolute',
+            width: 1,
+            height: 1,
+            overflow: 'hidden',
+            clip: 'rect(0,0,0,0)',
+            whiteSpace: 'nowrap',
           }}
         >
-          <SlideTrack $translateX={translateX} $visibleSlides={visibleSlides} $dragging={dragging}>
-            {data.map(renderCarousel)}
-          </SlideTrack>
-        </SlideViewport>
+          Slide {currentIndex + 1} of {totalSlides}
+        </div>
 
-        {hasArrow && (
-          <NavButton
-            onClick={next}
-            disabled={!loop && currentIndex === maxIndex}
-            aria-label='Next slide'
-            $direction='next'
-            $overlay={overlayArrows}
-            $visible={arrowsVisible}
-            $arrowTop={arrowTopValue}
-            $viewportFocused={viewportFocused}
-          >
-            <ChevronRight size={20} aria-hidden='true' />
-          </NavButton>
+        {autoSlide && showProgress && (
+          <ProgressBar key={currentIndex} $duration={autoSlideSec} $paused={paused} />
         )}
 
-        {autoSlide && (
-          <PauseButton
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-          >
-            {paused ? <PlayIcon /> : <PauseIcon />}
-          </PauseButton>
+        {!areDotsHidden && (
+          <DotsWrapper>
+            {Array.from({ length: totalSlides }).map((_, i) => (
+              <Dot
+                key={i}
+                $active={i === currentIndex}
+                onClick={() => setCurrentIndex(i)}
+                aria-label={`Slide ${i + 1} of ${totalSlides}`}
+                aria-current={i === currentIndex ? 'true' : undefined}
+              />
+            ))}
+          </DotsWrapper>
         )}
-      </SlideArea>
-
-      <div
-        aria-live='polite'
-        aria-atomic='true'
-        style={{
-          position: 'absolute',
-          width: 1,
-          height: 1,
-          overflow: 'hidden',
-          clip: 'rect(0,0,0,0)',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        Slide {currentIndex + 1} of {totalSlides}
-      </div>
-
-      {autoSlide && showProgress && (
-        <ProgressBar key={currentIndex} $duration={autoSlideSec} $paused={paused} />
-      )}
-
-      {!areDotsHidden && (
-        <DotsWrapper>
-          {Array.from({ length: totalSlides }).map((_, i) => (
-            <Dot
-              key={i}
-              $active={i === currentIndex}
-              onClick={() => setCurrentIndex(i)}
-              aria-label={`Slide ${i + 1} of ${totalSlides}`}
-              aria-current={i === currentIndex ? 'true' : undefined}
-            />
-          ))}
-        </DotsWrapper>
-      )}
-    </Wrapper>
+      </Wrapper>
+    </DarkModeScope>
   );
 };
 

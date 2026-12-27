@@ -3,6 +3,7 @@ import { styled } from 'styled-components';
 import icons from '../src/components/Icons';
 import grey from '../src/colors/grey';
 import red from '../src/colors/red';
+import { themeVar } from '../src/tokens/theme';
 
 const P = styled.p`
   width: 100%;
@@ -11,7 +12,7 @@ const P = styled.p`
   font-weight: 500;
   margin-bottom: 0;
   font-size: 2rem;
-  color: ${grey.m600};
+  color: ${themeVar('textSecondary', grey.m600)};
 `;
 
 const IconsWrapper = styled.div`

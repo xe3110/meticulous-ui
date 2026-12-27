@@ -40,6 +40,12 @@ Pass an icon component directly — import only the icon you need.
 
 <Canvas of={InputStories.WithRightIcon} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={InputStories.Dark} />
+
 ## Props
 
 <table>
@@ -84,6 +90,18 @@ Pass an icon component directly — import only the icon you need.
     </tr>
     <tr>
       <td>
+        <code>theme</code>
+      </td>
+      <td>
+        <code>string | object</code>
+      </td>
+      <td>
+        <code>'blue'</code>
+      </td>
+      <td>Accent color: a palette name or palette object</td>
+    </tr>
+    <tr>
+      <td>
         <code>color</code>
       </td>
       <td>
@@ -92,7 +110,9 @@ Pass an icon component directly — import only the icon you need.
       <td>
         <code>'blue'</code>
       </td>
-      <td>Accent color for the focused border and label</td>
+      <td>
+        Alias of <code>theme</code>, which takes precedence
+      </td>
     </tr>
     <tr>
       <td>
@@ -219,6 +239,19 @@ Pass an icon component directly — import only the icon you need.
         <code>false</code>
       </td>
       <td>Focuses the input on mount</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

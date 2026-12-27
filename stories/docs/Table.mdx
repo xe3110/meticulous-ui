@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as TableStories from '../Table.stories';
+
+<Meta title='Organisms/Table' of={TableStories} />
+
+# Table
+
+A Table displays row objects using column definitions. Import from `meticulous-ui/components/Table`.
+
+<Canvas of={TableStories.Default} />
+
+<Controls of={TableStories.Default} />
+
+## Sorting
+
+Set `isSortable` on a column. Its header button cycles through ascending, descending and unsorted. Blank values always come last. Use the column's `sortValue` when the displayed value is not the one to sort by.
+
+<Canvas of={TableStories.DefaultSort} />
+
+For server-side sorting, set `isManualSort` and refetch when `onSortChange` is called.
+
+## Sticky Header
+
+<Canvas of={TableStories.StickyHeader} />
+
+## Loading
+
+<Canvas of={TableStories.Loading} />
+
+## Empty
+
+<Canvas of={TableStories.Empty} />
+
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={TableStories.Dark} />
+
+## Accessibility
+
+- Name the table with `caption` or `aria-label`
+- `aria-sort` on the header cell reports the current direction
+- With `maxHeight`, the scrolling area is focusable so it can be scrolled with the keyboard

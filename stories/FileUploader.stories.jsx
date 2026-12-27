@@ -2,32 +2,7 @@ import { useEffect, useState } from 'react';
 import FileUploader from '../src/components/Input/FileUploader';
 import icons from '../src/components/Icons';
 import { H6 } from '../src/components/Typography/Headings';
-
-const THEMES = [
-  'amber',
-  'blue',
-  'blueGray',
-  'brown',
-  'cider',
-  'cyan',
-  'deepOrange',
-  'deepPurple',
-  'green',
-  'grey',
-  'indigo',
-  'lightBlue',
-  'lightGreen',
-  'lime',
-  'orange',
-  'pink',
-  'purple',
-  'red',
-  'teal',
-  'violet',
-  'white',
-  'yellow',
-  'black',
-];
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 const SIZES = [
   { size: 'small', label: 'Small' },
@@ -84,11 +59,7 @@ export default {
       description: 'Override the label text color',
       control: 'text',
     },
-    theme: {
-      description: 'Color theme key',
-      control: 'select',
-      options: THEMES,
-    },
+    theme: themeArgType,
     type: {
       description: "Input type attribute (e.g. `'file'`)",
       control: 'text',
@@ -184,9 +155,7 @@ import FileUploader from 'meticulous-ui/components/Input/FileUploader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 import { Link } from 'meticulous-ui/components/Icons';
 
-const THEMES = ['amber', 'blue', 'blueGray', 'brown', 'cider', 'cyan', 'deepOrange',
-  'deepPurple', 'green', 'grey', 'indigo', 'lightBlue', 'lightGreen', 'lime',
-  'orange', 'pink', 'purple', 'red', 'teal', 'violet', 'white', 'yellow', 'black'];
+const THEMES = ${THEMES_SOURCE};
 
 const Themes = () => (
   <>

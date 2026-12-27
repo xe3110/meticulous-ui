@@ -1,5 +1,6 @@
 import Timer from '../src/components/Timer/Timer';
 import white from '../src/colors/white';
+import { themeArgType, THEMES, THEMES_SOURCE, isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Organisms/Timer',
@@ -15,7 +16,7 @@ export default {
           import Timer from 'meticulous-ui/components/Timer';
 
           <Timer
-            color='green'
+            theme='green'
             showTime
             showTimeWithSec
             timeZone='Asia/Kolkata'
@@ -28,22 +29,8 @@ export default {
     },
   },
   argTypes: {
-    color: {
-      description: 'Color theme key for the clock and accent elements',
-      control: 'select',
-      options: [
-        'green',
-        'red',
-        'blue',
-        'brown',
-        'grey',
-        'indigo',
-        'orange',
-        'teal',
-        'violet',
-        'yellow',
-      ],
-    },
+    isDark: isDarkArgType,
+    theme: themeArgType,
     size: { description: 'Diameter of the clock in pixels', control: 'number' },
     timerSeconds: {
       description: 'Countdown duration in seconds. Shows timer controls when > 0',
@@ -71,7 +58,7 @@ export const Default = (args) => <Timer {...args} />;
 
 Default.storyName = 'Timer';
 Default.args = {
-  color: 'green',
+  theme: 'green',
   size: 30,
   timerSeconds: 61,
   isDigital: true,
@@ -79,19 +66,6 @@ Default.args = {
   showTimeWithSec: true,
   timeZone: 'Asia/Kolkata',
 };
-
-const colors = [
-  'green',
-  'red',
-  'blue',
-  'brown',
-  'grey',
-  'indigo',
-  'orange',
-  'teal',
-  'violet',
-  'yellow',
-];
 
 export const Colors = {
   name: 'Colors',
@@ -102,12 +76,12 @@ export const Colors = {
       source: {
         language: 'jsx',
         code: `
-const colors = ['green', 'red', 'blue', 'brown', 'grey', 'indigo', 'orange', 'teal', 'violet', 'yellow'];
+const colors = ${THEMES_SOURCE};
 
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
   {colors.map((color) => (
     <div key={color} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
-      <Timer color={color} timerSeconds={45} />
+      <Timer theme={color} timerSeconds={45} />
       <span style={{ fontSize: '12px' }}>{color}</span>
     </div>
   ))}
@@ -118,12 +92,12 @@ const colors = ['green', 'red', 'blue', 'brown', 'grey', 'indigo', 'orange', 'te
   },
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
-      {colors.map((color) => (
+      {THEMES.map((color) => (
         <div
           key={color}
           style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
         >
-          <Timer color={color} timerSeconds={45} />
+          <Timer theme={color} timerSeconds={45} />
           <span style={{ color: white, fontSize: '12px' }}>{color}</span>
         </div>
       ))}
@@ -211,3 +185,14 @@ const sizes = [16, 24, 30, 38, 45];
     </div>
   ),
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Timer from 'meticulous-ui/components/Timer';
+
+const App = () => (
+  <Timer isDark />
+);
+`
+);

@@ -81,6 +81,8 @@ export interface AccordionProps {
   titleColor?: string;
   /** Body content text color — use a muted light token e.g. blueGray.m300 for dark mode */
   bodyColor?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Accordion: React.FC<AccordionProps>;
@@ -94,7 +96,8 @@ export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorEle
   children?: React.ReactNode;
   /** Text content, used when `children` is not provided */
   label?: string;
-  theme?: ThemeColor;
+  /** Palette name, palette object, or raw CSS color. */
+  theme?: ThemeColor | ColorShades | (string & {});
   shade?: string;
   href?: string;
   disabled?: boolean;
@@ -109,6 +112,7 @@ export declare const Link: React.FC<LinkProps>;
 // ---------------------------------------------------------------------------
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Palette key or object. Defaults to the ThemeProvider's `primary`, or blue without one. */
   theme?: ThemeColor | ColorShades;
   size?: ComponentSize;
   width?: string | number;
@@ -129,7 +133,7 @@ export interface PaginationProps extends React.HTMLAttributes<HTMLElement> {
   pageNumber: number;
   setPageNumber: (page: number) => void;
   totalPages: number;
-  theme?: ThemeColor;
+  theme?: ThemeColor | ColorShades;
   size?: ComponentSize;
   isDisabled?: boolean;
 }
@@ -149,6 +153,8 @@ export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
   onExpire?: () => void;
   title?: string;
   subtitle?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export interface ToastItem {
@@ -162,6 +168,8 @@ export interface ToastItem {
 
 export interface ToastContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   toasts: ToastItem[];
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Toast: React.FC<ToastProps>;
@@ -184,6 +192,10 @@ export interface ModalProps {
   showCloseButton?: boolean;
   /** On viewports ≤ 640 px the modal fills the screen width and slides up from the bottom. On desktop it behaves as a normal centered modal. */
   isFullOnMobile?: boolean;
+  /** Accent for the header line and the close button's focus ring. */
+  theme?: ThemeColor | ColorShades;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Modal: React.FC<ModalProps>;
@@ -200,6 +212,9 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   defaultValue?: string;
   hasError?: boolean;
   name?: string;
+  /** Accent color. */
+  theme?: ThemeColor | ColorShades;
+  /** Alias of `theme`, which takes precedence. */
   color?: ThemeColor;
   size?: string;
   disableAutoComplete?: boolean;
@@ -209,6 +224,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   leftIcon?: string;
   rightIcon?: string;
   placeholder?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Input: React.FC<InputProps>;
@@ -228,6 +245,9 @@ export interface TextareaProps extends Omit<
   value?: string;
   hasError?: boolean;
   name?: string;
+  /** Accent color. */
+  theme?: ThemeColor | ColorShades;
+  /** Alias of `theme`, which takes precedence. */
   color?: ThemeColor;
   helperText?: string;
   background?: string;
@@ -239,6 +259,8 @@ export interface TextareaProps extends Omit<
   leftIcon?: string;
   rightIcon?: string;
   placeholder?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Textarea: React.FC<TextareaProps>;
@@ -250,6 +272,9 @@ export declare const Textarea: React.FC<TextareaProps>;
 export interface CheckboxProps extends Omit<React.HTMLAttributes<HTMLLabelElement>, 'onChange'> {
   label?: string;
   value?: boolean;
+  /** Accent color. */
+  theme?: ThemeColor | ColorShades;
+  /** Alias of `theme`, which takes precedence. */
   color?: ThemeColor;
   textColor?: string;
   disabled?: boolean;
@@ -274,6 +299,9 @@ export interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   options: RadioOption[];
   value: string | number;
   onChange: (value: string | number) => void;
+  /** Accent color. */
+  theme?: ThemeColor | ColorShades;
+  /** Alias of `theme`, which takes precedence. */
   color?: ThemeColor;
   isHorizonatal?: boolean;
   label?: string;
@@ -321,7 +349,7 @@ export interface DropdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   width?: string;
   menuHeight?: string;
   placeholder?: string;
-  theme?: ThemeColor;
+  theme?: ThemeColor | ColorShades;
   isLoading?: boolean;
   isDisabled?: boolean;
   loaderColor?: string;
@@ -330,6 +358,8 @@ export interface DropdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   hasMore?: boolean;
   isLoadingMore?: boolean;
   searchPh?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Dropdown: React.FC<DropdownProps>;
@@ -355,12 +385,14 @@ export interface DatePickerRangeProps {
 }
 
 export type DatePickerProps = (DatePickerSingleProps | DatePickerRangeProps) & {
-  theme?: ThemeColor;
+  theme?: ThemeColor | ColorShades;
   minDate?: Date;
   maxDate?: Date;
   showModeToggle?: boolean;
   showFooter?: boolean;
   showSelectedDisplay?: boolean;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 };
 
 export declare const DatePicker: React.FC<DatePickerProps>;
@@ -421,7 +453,7 @@ export interface SelectboxProps extends Omit<React.HTMLAttributes<HTMLDivElement
   width?: string;
   menuHeight?: string;
   placeholder?: string;
-  theme?: ThemeColor;
+  theme?: ThemeColor | ColorShades;
   isDisabled?: boolean;
   isLoading?: boolean;
   searchable?: boolean;
@@ -430,6 +462,8 @@ export interface SelectboxProps extends Omit<React.HTMLAttributes<HTMLDivElement
   hasMore?: boolean;
   isLoadingMore?: boolean;
   loaderColor?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Selectbox: React.FC<SelectboxProps>;
@@ -443,6 +477,8 @@ export interface ShimmerProps extends React.HTMLAttributes<HTMLDivElement> {
   height?: string | number;
   borderRadius?: string | number;
   label?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Shimmer: React.FC<ShimmerProps>;
@@ -452,6 +488,9 @@ export declare const Shimmer: React.FC<ShimmerProps>;
 // ---------------------------------------------------------------------------
 
 export interface SpinnerProps extends React.SVGAttributes<SVGElement> {
+  /** Takes precedence over `color`. */
+  theme?: ThemeColor | ColorShades;
+  /** Palette name or raw CSS color. */
   color?: ThemeColor | string;
   size?: 'small' | 'medium' | 'large';
 }
@@ -462,22 +501,12 @@ export declare const Spinner: React.FC<SpinnerProps>;
 // Loader
 // ---------------------------------------------------------------------------
 
-export type LoaderTheme =
-  | 'blue'
-  | 'green'
-  | 'red'
-  | 'yellow'
-  | 'orange'
-  | 'black'
-  | 'grey'
-  | 'violet'
-  | 'teal'
-  | 'purple'
-  | 'pink';
+/** @deprecated Use `ThemeColor`. Loader accepts every palette. */
+export type LoaderTheme = ThemeColor;
 
 export interface LoaderProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: ComponentSize;
-  theme?: LoaderTheme;
+  theme?: ThemeColor | ColorShades;
   isBounce?: boolean;
   isMini?: boolean;
   isMiniDark?: boolean;
@@ -490,7 +519,7 @@ export declare const Loader: React.FC<LoaderProps>;
 // ---------------------------------------------------------------------------
 
 export interface PageLoaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  theme?: ThemeColor;
+  theme?: ThemeColor | ColorShades;
   color?: string;
 }
 
@@ -505,6 +534,10 @@ export interface OtpInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   value?: string;
   onChange?: (value: string) => void;
   onComplete?: (value: string) => void;
+  /** Focus color. Defaults to the browser's focus ring. */
+  theme?: ThemeColor | ColorShades;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const OtpInput: React.FC<OtpInputProps>;
@@ -550,6 +583,8 @@ export declare const VideoPlayer: React.FC<VideoPlayerProps>;
 // ---------------------------------------------------------------------------
 
 export interface TimerProps extends React.HTMLAttributes<HTMLDivElement> {
+  theme?: ThemeColor | ColorShades;
+  /** Alias of `theme`, which takes precedence. */
   color?: ThemeColor;
   showTime?: boolean;
   showTimeWithSec?: boolean;
@@ -562,6 +597,8 @@ export interface TimerProps extends React.HTMLAttributes<HTMLDivElement> {
   onTimerPause?: () => void;
   onTimerPlay?: () => void;
   size?: number;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Timer: React.FC<TimerProps>;
@@ -587,6 +624,8 @@ export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
   showProgress?: boolean;
   defaultIndex?: number;
   onSlideChange?: (index: number) => void;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Carousel: React.FC<CarouselProps>;
@@ -597,6 +636,8 @@ export declare const Carousel: React.FC<CarouselProps>;
 
 export interface RootComponentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const RootComponent: React.FC<RootComponentProps>;
@@ -629,6 +670,8 @@ export interface SwitchProps {
   /** id forwarded to the underlying button element */
   id?: string;
   disabled?: boolean;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Switch: React.FC<SwitchProps>;
@@ -640,21 +683,9 @@ export declare const Switch: React.FC<SwitchProps>;
 type GridAlignItems = 'start' | 'end' | 'center' | 'stretch' | 'baseline';
 type GridJustifyItems = 'start' | 'end' | 'center' | 'stretch';
 type GridAlignContent =
-  | 'start'
-  | 'end'
-  | 'center'
-  | 'stretch'
-  | 'space-between'
-  | 'space-around'
-  | 'space-evenly';
+  'start' | 'end' | 'center' | 'stretch' | 'space-between' | 'space-around' | 'space-evenly';
 type GridJustifyContent =
-  | 'start'
-  | 'end'
-  | 'center'
-  | 'stretch'
-  | 'space-between'
-  | 'space-around'
-  | 'space-evenly';
+  'start' | 'end' | 'center' | 'stretch' | 'space-between' | 'space-around' | 'space-evenly';
 type GridAutoFlow = 'row' | 'column' | 'dense' | 'row dense' | 'column dense';
 
 export interface GridProps extends React.HTMLAttributes<HTMLElement> {
@@ -754,7 +785,13 @@ export interface SidebarProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   hoverExpand?: boolean;
   /** When true shows logo + store name + store URL + small hamburger. When false (default) shows a large hamburger beside the logo only. */
   showStoreInfo?: boolean;
-  theme?: 'light' | 'dark';
+  /**
+   * Accent for active items, badges and dividers. Neutral grey when omitted.
+   * Passing `'light'` or `'dark'` is deprecated: use `isDark`.
+   */
+  theme?: ThemeColor | ColorShades | 'light' | 'dark';
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
 }
 
 export declare const Sidebar: React.FC<SidebarProps>;
@@ -798,6 +835,228 @@ export declare const Headings: {
   H4: React.FC<TypographyProps>;
   H5: React.FC<TypographyProps>;
   H6: React.FC<TypographyProps>;
+};
+
+// ---------------------------------------------------------------------------
+// Tabs
+// ---------------------------------------------------------------------------
+
+export interface TabItem {
+  id: string | number;
+  label: React.ReactNode;
+  content?: React.ReactNode;
+  icon?: React.ReactNode;
+  /** Prevents the tab from being selected. */
+  disabled?: boolean;
+}
+
+export interface TabsProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
+  items?: TabItem[];
+  /** Selected tab id when controlled. */
+  value?: string | number;
+  /** Initially selected tab id when uncontrolled. Defaults to the first enabled tab. */
+  defaultValue?: string | number;
+  onChange?: (id: string | number) => void;
+  variant?: 'line' | 'pill';
+  orientation?: 'horizontal' | 'vertical';
+  /** `'automatic'` selects on arrow key focus; `'manual'` waits for Enter or Space. */
+  activationMode?: 'automatic' | 'manual';
+  /** Stretches tabs to share the full width equally. */
+  isFitted?: boolean;
+  /** Keeps inactive panels in the DOM so their state is preserved. */
+  keepMounted?: boolean;
+  /** Selected tab color. Defaults to the ThemeProvider's `primary`. */
+  theme?: ThemeColor | ColorShades;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
+}
+
+export declare const Tabs: React.FC<TabsProps>;
+
+// ---------------------------------------------------------------------------
+// Tooltip
+// ---------------------------------------------------------------------------
+
+export interface TooltipProps extends Omit<
+  React.HTMLAttributes<HTMLSpanElement>,
+  | 'content'
+  | 'children'
+  | 'onPointerEnter'
+  | 'onPointerLeave'
+  | 'onPointerDown'
+  | 'onFocus'
+  | 'onBlur'
+> {
+  /** Tooltip content. Nothing is shown when empty. Avoid interactive elements. */
+  content?: React.ReactNode;
+  /** A single focusable element that the tooltip describes. */
+  children: React.ReactElement;
+  /** Preferred side. Flips to the opposite side when there is not enough room. */
+  placement?: 'top' | 'bottom' | 'left' | 'right';
+  /** Hover delay in ms before opening. Keyboard focus opens immediately. */
+  openDelay?: number;
+  /** Maximum CSS width of the tooltip. Defaults to `'28rem'`. */
+  maxWidth?: string;
+  isDisabled?: boolean;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
+}
+
+export declare const Tooltip: React.FC<TooltipProps>;
+
+// ---------------------------------------------------------------------------
+// Table
+// ---------------------------------------------------------------------------
+
+export interface TableColumn<Row = any> {
+  /** Row property shown in the column; also identifies the column when sorting. */
+  key: string;
+  header?: React.ReactNode;
+  render?: (value: any, row: Row, rowIndex: number) => React.ReactNode;
+  align?: 'left' | 'center' | 'right';
+  width?: string;
+  /** Adds a sort button to the header. */
+  isSortable?: boolean;
+  /** Returns the value to sort a row by. Defaults to `row[key]`. */
+  sortValue?: (row: Row) => string | number | Date | boolean | null | undefined;
+}
+
+export interface TableSort {
+  key: string;
+  direction: 'asc' | 'desc';
+}
+
+export interface TableProps<Row = any> extends React.HTMLAttributes<HTMLDivElement> {
+  columns?: TableColumn<Row>[];
+  data?: Row[];
+  /** Row property, or a function, that uniquely identifies a row. Defaults to `'id'`. */
+  rowKey?: string | ((row: Row, index: number) => React.Key);
+  /** Visible table title, also used as its accessible name. */
+  caption?: React.ReactNode;
+  /** Current sort when controlled. Pass `null` for unsorted. */
+  sort?: TableSort | null;
+  defaultSort?: TableSort | null;
+  /** Receives `null` when sorting is cleared. */
+  onSortChange?: (sort: TableSort | null) => void;
+  /** Leaves row order to the caller, for server-side sorting. */
+  isManualSort?: boolean;
+  size?: ComponentSize;
+  isStriped?: boolean;
+  isLoading?: boolean;
+  /** Number of placeholder rows while loading. Defaults to `5`. */
+  loadingRows?: number;
+  emptyMessage?: React.ReactNode;
+  /** Maximum CSS height. The body scrolls under a fixed header when set. */
+  maxHeight?: string;
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
+  isDark?: boolean;
+}
+
+export declare function Table<Row = any>(props: TableProps<Row>): React.ReactElement;
+
+// ---------------------------------------------------------------------------
+// Design tokens  (meticulous-ui/tokens)
+// ---------------------------------------------------------------------------
+
+export declare const spacing: Record<
+  'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl',
+  string
+>;
+export declare const radii: Record<'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full', string>;
+export declare const shadows: Record<'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl', string>;
+export declare const typography: {
+  fontFamily: Record<'sans' | 'mono', string>;
+  fontSize: Record<'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl', string>;
+  fontWeight: Record<'regular' | 'medium' | 'semibold' | 'bold', number>;
+  lineHeight: Record<'tight' | 'normal' | 'relaxed', number>;
+  letterSpacing: Record<'tight' | 'normal' | 'wide', string>;
+};
+
+export type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+/** Minimum viewport widths in pixels. */
+export declare const breakpoints: Record<Breakpoint, number>;
+/** Media query strings, without the `@media` keyword. */
+export declare const media: {
+  up: (value: Breakpoint | number) => string;
+  down: (value: Breakpoint | number) => string;
+  between: (min: Breakpoint | number, max: Breakpoint | number) => string;
+};
+
+export declare const zIndex: Record<
+  'base' | 'sticky' | 'dropdown' | 'overlay' | 'modal' | 'popover' | 'toast' | 'tooltip',
+  number
+>;
+export declare const motion: {
+  duration: Record<'fast' | 'normal' | 'slow', string>;
+  easing: Record<'standard' | 'decelerate' | 'accelerate' | 'spring', string>;
+};
+
+export interface Theme {
+  background: string;
+  surface: string;
+  surfaceMuted: string;
+  surfaceInverse: string;
+  textPrimary: string;
+  textSecondary: string;
+  textDisabled: string;
+  textInverse: string;
+  border: string;
+  borderStrong: string;
+  primary: string;
+  /** Derived from `primary` unless overridden. */
+  primaryHover: string;
+  /** Derived from `primary` unless overridden. */
+  primaryActive: string;
+  onPrimary: string;
+  danger: string;
+  success: string;
+  warning: string;
+  info: string;
+  focusRing: string;
+  overlay: string;
+}
+
+export declare const lightTheme: Theme;
+export declare const darkTheme: Theme;
+/** CSS `var()` references that follow the active ThemeProvider mode. */
+export declare const themeVars: Theme;
+/** Turns a theme object into CSS custom property declarations. */
+export declare function themeToCss(theme: Partial<Theme>): string;
+
+// ---------------------------------------------------------------------------
+// ThemeProvider
+// ---------------------------------------------------------------------------
+
+export type ThemeMode = 'light' | 'dark' | 'system';
+
+export interface ThemeProviderProps {
+  /** Controls the mode with a boolean. Takes precedence over `mode`. */
+  isDark?: boolean;
+  /** Active mode when controlled. */
+  mode?: ThemeMode;
+  /** Initial mode when uncontrolled. Defaults to `'system'`. */
+  defaultMode?: ThemeMode;
+  onModeChange?: (mode: ThemeMode) => void;
+  /** Overrides for individual light theme tokens. */
+  light?: Partial<Theme>;
+  /** Overrides for individual dark theme tokens. */
+  dark?: Partial<Theme>;
+  children?: React.ReactNode;
+}
+
+export declare const ThemeProvider: React.FC<ThemeProviderProps>;
+
+export declare function useTheme(): {
+  mode: ThemeMode;
+  /** Whether dark mode is active, including through `'system'`. */
+  isDark: boolean;
+  resolvedMode: 'light' | 'dark';
+  theme: Theme;
+  setMode: (mode: ThemeMode) => void;
+  toggleMode: () => void;
 };
 
 // ---------------------------------------------------------------------------
@@ -1562,6 +1821,25 @@ export declare function useCopyToClipboard(): {
   copied: boolean;
   copy: (text: string) => Promise<void>;
 };
+/** State that is controlled when `value` is defined and internal otherwise. */
+export declare function useControlledState<T>(
+  value: T | undefined,
+  defaultValue: T,
+  onChange?: (value: T) => void
+): [T, (next: T | ((prev: T) => T)) => void];
+export declare function useDisclosure(options?: {
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  onChange?: (isOpen: boolean) => void;
+}): { isOpen: boolean; open: () => void; close: () => void; toggle: () => void };
+/** Keeps Tab focus inside `ref` while active, and restores focus afterwards. */
+export declare function useFocusTrap(
+  ref: React.RefObject<HTMLElement | null>,
+  isActive?: boolean,
+  options?: { initialFocusRef?: React.RefObject<HTMLElement | null>; restoreFocus?: boolean }
+): void;
+/** Prevents the page from scrolling. Safe to use in nested overlays. */
+export declare function useScrollLock(isLocked?: boolean): void;
 
 // ---------------------------------------------------------------------------
 // Color palettes  (meticulous-ui/colors  or  meticulous-ui/colors/<name>)

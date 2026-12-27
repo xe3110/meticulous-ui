@@ -78,14 +78,14 @@ npm install react@^18 react-dom@^18 styled-components@^6
 ## Quick Start
 
 ```tsx
-import { Button, Input, Toast, Shimmer, useLocalStorage, validateEmail } from 'meticulous-ui';
+import { Button, Input, Toast, Shimmer, useLocalStorage, isEmail } from 'meticulous-ui';
 import blue from 'meticulous-ui/colors/blue';
 
 function App() {
   const [email, setEmail] = useLocalStorage<string>('email', '');
 
   const handleSubmit = () => {
-    if (!validateEmail(email)) {
+    if (!isEmail(email)) {
       Toast.error('Invalid email');
       return;
     }
@@ -95,7 +95,7 @@ function App() {
   return (
     <>
       <Shimmer width={200} height={20} />
-      <Input label='Email' color='blue' value={email} onChange={(e) => setEmail(e.target.value)} />
+      <Input label='Email' theme='blue' value={email} onChange={(e) => setEmail(e.target.value)} />
       <Button theme={blue} onClick={handleSubmit}>
         Submit
       </Button>
@@ -146,10 +146,10 @@ meticulous-ui is organized into layered abstractions. Higher layers build on low
 │              Grid · RootComponent               │
 ├──────────────────┬──────────────────────────────┤
 │      Hooks       │       Utilities              │  Reusable logic, framework-agnostic
-│  useLocalStorage │  validateEmail · formatDate  │
+│  useLocalStorage │  isEmail · formatDate        │
 ├──────────────────┴──────────────────────────────┤
 │                   Tokens                        │  Design primitives
-│       23 color palettes · 100+ SVG icons        │
+│       23 color palettes · 240+ SVG icons        │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -167,11 +167,11 @@ Toast · ToastContainer · Spinner · Loader · PageLoader · Shimmer
 
 ### Overlays & Navigation
 
-Modal · Pagination · Carousel
+Modal · Tooltip · Sidebar · Tabs · Accordion · Pagination · Carousel
 
 ### Forms & Productivity
 
-OtpInput · FileUploader · DatePicker
+Form · OtpInput · FileUploader · DatePicker
 
 ### Media
 
@@ -181,9 +181,17 @@ Image · VideoPlayer
 
 H1–H6 · P
 
+### Data Display
+
+Table
+
+### Layout
+
+Grid · GridItem
+
 ### Utility
 
-Timer · RootComponent
+Timer · RootComponent · ThemeProvider
 
 ---
 
@@ -194,9 +202,88 @@ Timer · RootComponent
 23 production-ready palettes (blue, red, green, amber, grey, cider, and more) with multiple shades each.  
 → [Explore colors](https://meticulous-ui.vercel.app/?path=/story/tokens-colors--default)
 
+### Theme prop
+
+Themeable components take a `theme` prop: a palette name or a palette object.
+
+```tsx
+import teal from 'meticulous-ui/colors/teal';
+
+<Input theme='teal' label='Name' />
+<Modal theme={teal} title='Edit' isOpen={isOpen} onClose={close} />
+```
+
+### Dark mode
+
+One boolean, `isDark`, switches between light and dark. Set it on `RootComponent` for the whole app:
+
+```tsx
+import RootComponent from 'meticulous-ui/components/RootComponent';
+import Switch from 'meticulous-ui/components/Switch';
+
+const App = () => {
+  const [isDark, setIsDark] = useState(false);
+
+  return (
+    <RootComponent isDark={isDark}>
+      <Switch checked={isDark} onChange={setIsDark} label='Dark mode' />
+      <Page />
+    </RootComponent>
+  );
+};
+```
+
+Components with their own background, such as `DatePicker`, `Modal` and `Table`, also take `isDark`, which overrides the app. Components inside them follow:
+
+```tsx
+<DatePicker isDark />
+
+<Modal isDark title='Edit' isOpen={isOpen} onClose={close}>
+  <Input name='title' label='Title' />
+</Modal>
+```
+
+`Button`, `Checkbox`, `RadioGroup`, `Link`, `Form`, `Pagination`, loaders and text have no background, so they have no `isDark` prop. They follow the component or app around them.
+
+`theme` works in both modes. Components are light when `isDark` is not set anywhere.
+
+Use `ThemeProvider` instead of the `isDark` prop on `RootComponent` to follow the operating system or to change the colors:
+
+```tsx
+import ThemeProvider, { useTheme } from 'meticulous-ui/components/ThemeProvider';
+
+<ThemeProvider defaultMode='system' dark={{ primary: teal.m200 }}>
+  <RootComponent>
+    <Page />
+  </RootComponent>
+</ThemeProvider>;
+
+// In any component inside it
+const { isDark, toggleMode } = useTheme();
+```
+
+### Design tokens
+
+Spacing, radii, shadows, typography, breakpoints, z-index and motion scales, plus semantic light and dark colors.
+
+```tsx
+import { spacing, media, themeVars } from 'meticulous-ui/tokens';
+
+const Card = styled.div`
+  padding: ${spacing.lg};
+  background: ${themeVars.surface};
+
+  @media ${media.up('md')} {
+    padding: ${spacing.xl};
+  }
+`;
+```
+
+`themeVars` follow `isDark`, so your own components can switch with the rest of the app.
+
 ### Icons
 
-100+ modern SVG icons across categories: arrows, commerce, social, media, security, UI controls.  
+240+ SVG icons across categories: arrows, commerce, social, media, security, UI controls.  
 → [Explore icons](https://meticulous-ui.vercel.app/?path=/story/tokens-icons--default)
 
 ---
@@ -207,10 +294,11 @@ Custom hooks organized by purpose:
 
 | Category    | Examples                               |
 | ----------- | -------------------------------------- |
-| State       | `useToggle`, `useCounter`              |
-| Lifecycle   | `useMountEffect`, `usePrevious`        |
+| State       | `useToggle`, `useDisclosure`           |
+| Lifecycle   | `useFirstRender`, `useUnmount`         |
 | Storage     | `useLocalStorage`, `useSessionStorage` |
-| DOM/Browser | `useMediaQuery`, `useClickOutside`     |
+| DOM/Browser | `useMediaQuery`, `useOutsideClick`     |
+| Overlays    | `useFocusTrap`, `useScrollLock`        |
 | Utility     | `useDebounce`, `useThrottle`           |
 
 ---
@@ -219,19 +307,19 @@ Custom hooks organized by purpose:
 
 Production-focused utility functions organized by domain:
 
-| Category       | Examples                       |
-| -------------- | ------------------------------ |
-| Validation     | `validateEmail`, `validateUrl` |
-| String         | `truncate`, `slugify`          |
-| Number         | `clamp`, `formatCurrency`      |
-| Date-time      | `formatDate`, `timeAgo`        |
-| API            | `retry`, `debounceAsync`       |
-| Auth           | token helpers                  |
-| Feature flags  | `isFeatureEnabled`             |
-| Accessibility  | `getFocusableElements`         |
-| Performance    | `memoize`, `measureTime`       |
-| Error handling | `tryCatch`, `safeJSON`         |
-| Storage        | `safeGet`, `safeSet`           |
+| Category       | Examples                             |
+| -------------- | ------------------------------------ |
+| Validation     | `isEmail`, `isURL`                   |
+| String         | `truncate`, `slugify`                |
+| Number         | `clamp`, `formatCurrency`            |
+| Date-time      | `formatDate`, `timeAgo`              |
+| Async          | `retry`, `withTimeout`               |
+| Auth           | token helpers                        |
+| Feature flags  | `isFeatureEnabled`                   |
+| Accessibility  | `trapFocus`, `generateAriaId`        |
+| Performance    | `memoize`, `measurePerformance`      |
+| Error handling | `safeAsync`, `safeJSONParse`         |
+| Storage        | `getLocalStorage`, `setLocalStorage` |
 
 ---
 
@@ -253,7 +341,7 @@ meticulous-ui is built to have zero performance cost at the bundler level.
 - ⚡ **Fully tree-shakeable** — unused code is eliminated at build time
 - 🪶 **Side-effect free** — safe for aggressive dead code elimination
 - 📦 **Import only what you use** — one component, one hook, or the whole library
-- 🔀 **ESM + CJS** — works with every modern bundler and runtime
+- 🔀 **ESM** — native ES modules, consumed by any modern bundler
 - 🚀 **Optimized for Vite, Webpack, Rollup, and Next.js** — no config needed
 
 ```ts
@@ -295,14 +383,14 @@ Contributions, bug reports, and feature requests are welcome.
 **Adding a component**
 
 1. Create the component under `src/components/<ComponentName>/`
-2. Export it from the component's `index.ts` and from the root `src/index.ts`
-3. Add a Storybook story under `src/stories/`
+2. Export it from the component's `index.js` and from the root `src/index.js`, and add its types to `index.d.ts`
+3. Add a Storybook story under `stories/`
 4. Use color tokens from `src/colors/` — never hardcode hex values
 
 **Adding a hook or utility**
 
 1. Add the function to the appropriate file under `src/hooks/` or `src/utils/`
-2. Export it from the root `src/index.ts`
+2. Export it from `src/hooks/index.js` or `src/utils/index.js`, and add its types to `index.d.ts`
 3. Add a Storybook story or docs entry if it has non-obvious usage
 
 **General guidelines**

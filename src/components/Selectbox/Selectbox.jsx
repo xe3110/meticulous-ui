@@ -1,7 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useMemo, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import grey from '../../colors/grey';
-import colors from '../../colors/colorMap';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 import blue from '../../colors/blue';
 import CheckboxInput from '../Input/Checkbox/Checkbox';
 import Spinner from '../Spinner/Spinner';
@@ -11,7 +13,9 @@ import ChevronDown from '../Icons/ChevronDown';
 import Search from '../Icons/Search';
 import white from '../../colors/white';
 
-const DEFAULT_BORDER = grey.m500;
+const DEFAULT_BORDER = themeVar('borderStrong', grey.m500);
+const TEXT = themeVar('textPrimary', grey.m700);
+const MUTED = themeVar('textSecondary', grey.m500);
 
 const rotate = keyframes`
   from { transform: rotate(0deg); }
@@ -24,7 +28,12 @@ const reverse = keyframes`
 `;
 
 const SelectBoxWrapper = styled.div`
-  max-width: ${({ $width }) => $width};
+  ${({ $scope }) => $scope}
+  /* width plus the box's padding and border, so neighbours never overlap it */
+  width: calc(${({ $width }) => $width} + 1.92rem + 2px);
+  max-width: 100%;
+  flex-shrink: ${({ $width }) => (String($width).includes('%') ? 1 : 0)};
+  box-sizing: border-box;
   position: relative;
   outline: none;
 
@@ -44,8 +53,9 @@ const SelectBoxWrapper = styled.div`
 `;
 
 const Box = styled.div`
-  height: 3.2rem;
-  width: ${({ $width }) => $width};
+  box-sizing: border-box;
+  height: calc(4.48rem + 2px);
+  width: 100%;
   border-radius: 0.96rem;
   outline: none;
   border: ${({ $isOpen, $isFocused, $border }) =>
@@ -61,7 +71,7 @@ const PWrapper = styled(P)`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  max-width: calc(${({ $width }) => $width} - 3.2rem);
+  max-width: calc(100% - 3.2rem);
   pointer-events: none;
 `;
 
@@ -71,13 +81,14 @@ const ChevronDownWrapper = styled(ChevronDown)`
 `;
 
 const OptionWrapper = styled.div`
-  border: 1px solid ${grey.m700};
-  width: calc(${({ $width }) => $width} + 1.6rem);
+  border: 1px solid ${themeVar('border', grey.m700)};
+  box-sizing: border-box;
+  width: calc(100% - 0.32rem);
   display: flex;
   flex-direction: column;
   position: absolute;
   z-index: 1000;
-  background-color: ${white};
+  background-color: ${themeVar('surface', white)};
   left: 0.24rem;
   max-height: 0;
   transition: max-height 0.15s ease-out;
@@ -114,8 +125,6 @@ const OptionsList = styled.div`
 `;
 
 const CheckboxItem = styled.div`
-  width: ${({ $width }) => $width};
-  box-sizing: border-box;
   background-color: ${({ $isHighlighted, $hoverColor }) =>
     $isHighlighted ? $hoverColor : 'transparent'};
   cursor: ${({ $isDisabled }) => ($isDisabled ? 'not-allowed' : 'pointer')};
@@ -135,11 +144,11 @@ const SearchContainer = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid ${grey.m300};
-  background: ${white};
+  border-bottom: 1px solid ${themeVar('border', grey.m300)};
+  background: ${themeVar('surface', white)};
 
   &:focus-within {
-    border-bottom-color: ${grey.m500};
+    border-bottom-color: ${themeVar('borderStrong', grey.m500)};
   }
 `;
 
@@ -149,12 +158,12 @@ const SearchInput = styled.input`
   border: none;
   padding: 0.8rem 1.2rem 0.8rem 0;
   font-size: 1.92rem;
-  color: ${grey.m700};
+  color: ${themeVar('textPrimary', grey.m700)};
   background: transparent;
   outline: none;
 
   &::placeholder {
-    color: ${grey.m400};
+    color: ${themeVar('textSecondary', grey.m400)};
   }
 `;
 
@@ -207,8 +216,10 @@ const Selectbox = ({
   hasMore = false,
   isLoadingMore = false,
   loaderColor,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [isOpen, setOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [position, setPosition] = useState('bottom');
@@ -358,9 +369,10 @@ const Selectbox = ({
   const {
     m50: hoverColor,
     m100: activeColor,
-    m500: border,
-    m800: cbOuterShade,
-  } = colors[theme] ?? blue;
+    accent: border,
+    m500: cbInnerShade,
+    m800,
+  } = getShades(theme, isDark) ?? getShades(blue, isDark);
 
   const mouseHighlight = (disabled, index) => () => !disabled && setActiveIndex(index);
 
@@ -377,7 +389,6 @@ const Selectbox = ({
         role='option'
         aria-selected={isChecked}
         aria-disabled={disabled || undefined}
-        $width={`calc(${width} + 1.6rem)`}
         $isHighlighted={index === activeIndex}
         $isDisabled={disabled}
         $hoverColor={hoverColor}
@@ -393,8 +404,8 @@ const Selectbox = ({
             onChange={() => handleToggleOption(val)}
             label={label}
             disabled={disabled}
-            innerShade={border}
-            outerShade={cbOuterShade}
+            innerShade={cbInnerShade}
+            outerShade={isDark ? border : m800}
             tabIndex={-1}
           />
         </div>
@@ -410,80 +421,84 @@ const Selectbox = ({
   };
 
   return (
-    <SelectBoxWrapper
-      ref={containerRef}
-      $width={width}
-      $isDisabled={isDisabled}
-      $isLoading={isLoading}
-      onKeyDown={handleKeyDown}
-      onBlur={handleBlur}
-      onFocus={() => setIsFocused(true)}
-      {...rest}
-    >
-      <Box
-        id={triggerId}
-        role='button'
+    <DarkModeScope value={isDark}>
+      <SelectBoxWrapper
+        $scope={scope}
+        ref={containerRef}
         $width={width}
-        onClick={toggle}
-        $isOpen={isOpen}
-        $border={border}
-        $isFocused={isFocused && !isOpen}
-        tabIndex={isDisabled ? -1 : 0}
-        aria-haspopup='listbox'
-        aria-expanded={isOpen}
-        aria-controls={listboxId}
-        aria-disabled={isDisabled || undefined}
-        aria-activedescendant={activeIndex !== -1 ? getOptionId(activeIndex) : undefined}
+        $isDisabled={isDisabled}
+        $isLoading={isLoading}
+        onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
+        onFocus={() => setIsFocused(true)}
+        {...rest}
       >
-        <PWrapper $width={width} color={value.length > 0 ? grey.m700 : grey.m500} size='1.92rem'>
-          {displayLabel}
-        </PWrapper>
-        <ChevronDownWrapper color={grey.m500} size={22} $isOpen={isOpen} aria-hidden />
-      </Box>
-      <OptionWrapper $isOpen={isOpen} $width={width} $height={menuHeight} $top={position === 'top'}>
-        {searchable && (
-          <SearchContainer onClick={(e) => e.stopPropagation()}>
-            <SearchIcon size={20} color={grey.m600} aria-hidden />
-            <SearchInput
-              ref={searchInputRef}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={searchPh}
-              aria-label={searchPh}
-              aria-controls={listboxId}
-              aria-autocomplete='list'
-              aria-expanded={isOpen}
-              role='combobox'
-              tabIndex={isOpen ? 0 : -1}
-            />
-          </SearchContainer>
-        )}
-        <OptionsList
-          ref={menuRef}
-          role='listbox'
-          id={listboxId}
-          tabIndex={-1}
-          aria-multiselectable={true}
-          aria-labelledby={triggerId}
+        <Box
+          id={triggerId}
+          role='button'
+          onClick={toggle}
+          $isOpen={isOpen}
+          $border={border}
+          $isFocused={isFocused && !isOpen}
+          tabIndex={isDisabled ? -1 : 0}
+          aria-haspopup='listbox'
+          aria-expanded={isOpen}
+          aria-controls={listboxId}
+          aria-disabled={isDisabled || undefined}
+          aria-activedescendant={activeIndex !== -1 ? getOptionId(activeIndex) : undefined}
         >
-          {filteredOptions.map(renderOption)}
-          {onLoadMore && (
-            <LoadMoreSentinel ref={sentinelRef}>
-              {isLoadingMore && <Spinner size='small' color={loaderColor} />}
-            </LoadMoreSentinel>
+          <PWrapper color={value.length > 0 ? TEXT : MUTED} size='1.92rem'>
+            {displayLabel}
+          </PWrapper>
+          <ChevronDownWrapper color={MUTED} size={22} $isOpen={isOpen} aria-hidden />
+        </Box>
+        <OptionWrapper $isOpen={isOpen} $height={menuHeight} $top={position === 'top'}>
+          {searchable && (
+            <SearchContainer onClick={(e) => e.stopPropagation()}>
+              <SearchIcon size={20} color={themeVar('textSecondary', grey.m600)} aria-hidden />
+              <SearchInput
+                ref={searchInputRef}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={searchPh}
+                aria-label={searchPh}
+                aria-controls={listboxId}
+                aria-autocomplete='list'
+                aria-expanded={isOpen}
+                role='combobox'
+                tabIndex={isOpen ? 0 : -1}
+              />
+            </SearchContainer>
           )}
-        </OptionsList>
-      </OptionWrapper>
-      {isLoading && (
-        <SpinnerWrapper>
-          <Spinner size='small' color={loaderColor} />
-        </SpinnerWrapper>
-      )}
-    </SelectBoxWrapper>
+          <OptionsList
+            ref={menuRef}
+            role='listbox'
+            id={listboxId}
+            tabIndex={-1}
+            aria-multiselectable={true}
+            aria-labelledby={triggerId}
+          >
+            {filteredOptions.map(renderOption)}
+            {onLoadMore && (
+              <LoadMoreSentinel ref={sentinelRef}>
+                {isLoadingMore && <Spinner size='small' color={loaderColor} />}
+              </LoadMoreSentinel>
+            )}
+          </OptionsList>
+        </OptionWrapper>
+        {isLoading && (
+          <SpinnerWrapper>
+            <Spinner size='small' color={loaderColor} />
+          </SpinnerWrapper>
+        )}
+      </SelectBoxWrapper>
+    </DarkModeScope>
   );
 };
 
 Selectbox.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Array of option objects: `{ value, label, disabled? }` */
   options: PropTypes.arrayOf(
     PropTypes.shape({
@@ -502,8 +517,8 @@ Selectbox.propTypes = {
   menuHeight: PropTypes.string,
   /** Placeholder text shown when nothing is selected */
   placeholder: PropTypes.string,
-  /** Color theme key. Defaults to `'blue'` */
-  theme: PropTypes.string,
+  /** Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Disables the selectbox */
   isDisabled: PropTypes.bool,
   /** Shows a spinner inside the trigger and disables interaction */

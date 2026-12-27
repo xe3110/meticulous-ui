@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as TooltipStories from '../Tooltip.stories';
+
+<Meta title='Atoms/Tooltip' of={TooltipStories} />
+
+# Tooltip
+
+A Tooltip describes the element it wraps. Import from `meticulous-ui/components/Tooltip`.
+
+<Canvas of={TooltipStories.Default} />
+
+<Controls of={TooltipStories.Default} />
+
+## Placement
+
+The tooltip flips to the opposite side when there is not enough room, and stays inside the viewport.
+
+<Canvas of={TooltipStories.Placements} />
+
+## Long Content
+
+<Canvas of={TooltipStories.LongContent} />
+
+## Dark
+
+Tooltips contrast with the page: the bubble is light when `isDark` is true.
+
+<Canvas of={TooltipStories.Dark} />
+
+## Accessibility
+
+- The child must be focusable and must pass `aria-describedby` to its DOM element
+- Opens on hover after `openDelay`, and immediately on keyboard focus
+- `Escape` closes it, and it stays open while the pointer is over it
+- It does not open on touch, so never put essential information in a tooltip
+- It describes an element but does not name it: icon-only buttons still need an `aria-label`

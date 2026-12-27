@@ -1,24 +1,27 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import purple from '../src/colors/purple';
-import indigo from '../src/colors/indigo';
-import teal from '../src/colors/teal';
-import green from '../src/colors/green';
-import blue from '../src/colors/blue';
-import amber from '../src/colors/amber';
-import deepOrange from '../src/colors/deepOrange';
-import cyan from '../src/colors/cyan';
-import red from '../src/colors/red';
-import pink from '../src/colors/pink';
-import lime from '../src/colors/lime';
-import lightBlue from '../src/colors/lightBlue';
-import orange from '../src/colors/orange';
-import lightGreen from '../src/colors/lightGreen';
-import brown from '../src/colors/brown';
-import deepPurple from '../src/colors/deepPurple';
-import violet from '../src/colors/violet';
+import {
+  amber,
+  blue,
+  blueGray,
+  brown,
+  cyan,
+  deepOrange,
+  deepPurple,
+  green,
+  indigo,
+  lightBlue,
+  lightGreen,
+  lime,
+  orange,
+  pink,
+  purple,
+  red,
+  surface,
+  teal,
+  violet,
+} from './palettes';
 import white from '../src/colors/white';
 
 import usePrevious from '../src/hooks/usePrevious';
@@ -39,6 +42,10 @@ import useTimeout from '../src/hooks/useTimeout';
 import useInterval from '../src/hooks/useInterval';
 import useUnmount from '../src/hooks/useUnmount';
 import useFirstRender from '../src/hooks/useFirstRender';
+import useControlledState from '../src/hooks/useControlledState';
+import useDisclosure from '../src/hooks/useDisclosure';
+import useFocusTrap from '../src/hooks/useFocusTrap';
+import useScrollLock from '../src/hooks/useScrollLock';
 
 // ─── Layout ───────────────────────────────────────────────────────────────────
 
@@ -58,7 +65,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -118,8 +125,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -178,7 +185,7 @@ const UsePreviousDemo = () => {
   return (
     <DemoBox $bg={purple.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <Btn $bg={purple.m600} onClick={() => setCount((c) => c - 1)}>
+        <Btn $bg={purple.fill.m600} onClick={() => setCount((c) => c - 1)}>
           −
         </Btn>
         <span
@@ -192,7 +199,7 @@ const UsePreviousDemo = () => {
         >
           {count}
         </span>
-        <Btn $bg={purple.m600} onClick={() => setCount((c) => c + 1)}>
+        <Btn $bg={purple.fill.m600} onClick={() => setCount((c) => c + 1)}>
           +
         </Btn>
       </div>
@@ -208,7 +215,7 @@ const UsePreviousPage = () => (
   <StoryPage $bg={purple.m50}>
     <MaxWidth>
       <Card $accent={purple.m500}>
-        <CardHeader $bg={white} $border={purple.m100}>
+        <CardHeader $bg={surface} $border={purple.m100}>
           <div>
             <HookName $color={purple.m900} $bg={purple.m100}>
               usePrevious
@@ -277,7 +284,7 @@ const UseDebouncePage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <HookName $color={indigo.m900} $bg={indigo.m100}>
               useDebounce
@@ -355,7 +362,7 @@ const UseThrottlePage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <HookName $color={teal.m900} $bg={teal.m100}>
               useThrottle
@@ -436,7 +443,7 @@ const UseIsMountedDemo = () => {
     <DemoBox $bg={green.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         <Btn
-          $bg={green.m600}
+          $bg={green.fill.m600}
           onClick={() => {
             setShow((v) => !v);
             setLog('');
@@ -455,7 +462,7 @@ const UseIsMountedPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <HookName $color={green.m900} $bg={green.m100}>
               useIsMounted
@@ -525,7 +532,7 @@ const UseEventListenerPage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <HookName $color={blue.m900} $bg={blue.m100}>
               useEventListener
@@ -627,7 +634,7 @@ const UseIntersectionObserverPage = () => (
   <StoryPage $bg={amber.m50}>
     <MaxWidth>
       <Card $accent={amber.m700}>
-        <CardHeader $bg={white} $border={amber.m200}>
+        <CardHeader $bg={surface} $border={amber.m200}>
           <div>
             <HookName $color={amber.m900} $bg={amber.m200}>
               useIntersectionObserver
@@ -721,7 +728,7 @@ const UseMediaQueryPage = () => (
   <StoryPage $bg={deepOrange.m50}>
     <MaxWidth>
       <Card $accent={deepOrange.m500}>
-        <CardHeader $bg={white} $border={deepOrange.m100}>
+        <CardHeader $bg={surface} $border={deepOrange.m100}>
           <div>
             <HookName $color={deepOrange.m900} $bg={deepOrange.m100}>
               useMediaQuery
@@ -781,7 +788,7 @@ const UseLocalStorageDemo = () => {
           onChange={(e) => setName(e.target.value)}
           placeholder='Enter a name…'
         />
-        <Btn $bg={cyan.m600} onClick={() => removeName()}>
+        <Btn $bg={cyan.fill.m600} onClick={() => removeName()}>
           Clear
         </Btn>
       </div>
@@ -797,7 +804,7 @@ const UseLocalStoragePage = () => (
   <StoryPage $bg={cyan.m50}>
     <MaxWidth>
       <Card $accent={cyan.m500}>
-        <CardHeader $bg={white} $border={cyan.m100}>
+        <CardHeader $bg={surface} $border={cyan.m100}>
           <div>
             <HookName $color={cyan.m900} $bg={cyan.m100}>
               useLocalStorage
@@ -876,7 +883,7 @@ const UseSessionStorageDemo = () => {
           onChange={(e) => setToken(e.target.value)}
           placeholder='Enter a token…'
         />
-        <Btn $bg={lightBlue.m600} onClick={() => removeToken()}>
+        <Btn $bg={lightBlue.fill.m600} onClick={() => removeToken()}>
           Clear
         </Btn>
       </div>
@@ -892,7 +899,7 @@ const UseSessionStoragePage = () => (
   <StoryPage $bg={lightBlue.m50}>
     <MaxWidth>
       <Card $accent={lightBlue.m500}>
-        <CardHeader $bg={white} $border={lightBlue.m100}>
+        <CardHeader $bg={surface} $border={lightBlue.m100}>
           <div>
             <HookName $color={lightBlue.m900} $bg={lightBlue.m100}>
               useSessionStorage
@@ -948,14 +955,14 @@ const UseOutsideClickDemo = () => {
   useOutsideClick(ref, () => setOpen(false));
   return (
     <DemoBox $bg={red.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-      <Btn $bg={red.m500} onClick={() => setOpen(true)}>
+      <Btn $bg={red.fill.m500} onClick={() => setOpen(true)}>
         Open dropdown
       </Btn>
       {open && (
         <div
           ref={ref}
           style={{
-            background: white,
+            background: surface,
             border: `2px solid ${red.m200}`,
             borderRadius: 8,
             padding: '1.2rem 2rem',
@@ -975,7 +982,7 @@ const UseOutsideClickPage = () => (
   <StoryPage $bg={red.m50}>
     <MaxWidth>
       <Card $accent={red.m500}>
-        <CardHeader $bg={white} $border={red.m100}>
+        <CardHeader $bg={surface} $border={red.m100}>
           <div>
             <HookName $color={red.m900} $bg={red.m100}>
               useOutsideClick
@@ -1046,7 +1053,7 @@ const UseWindowSizePage = () => (
   <StoryPage $bg={pink.m50}>
     <MaxWidth>
       <Card $accent={pink.m500}>
-        <CardHeader $bg={white} $border={pink.m100}>
+        <CardHeader $bg={surface} $border={pink.m100}>
           <div>
             <HookName $color={pink.m900} $bg={pink.m100}>
               useWindowSize
@@ -1120,7 +1127,7 @@ const UseOnlineStatusPage = () => (
   <StoryPage $bg={lime.m50}>
     <MaxWidth>
       <Card $accent={lime.m700}>
-        <CardHeader $bg={white} $border={lime.m200}>
+        <CardHeader $bg={surface} $border={lime.m200}>
           <div>
             <HookName $color={lime.m900} $bg={lime.m200}>
               useOnlineStatus
@@ -1178,7 +1185,10 @@ const UseCopyToClipboardDemo = () => {
   const [copied, copy] = useCopyToClipboard();
   return (
     <DemoBox $bg={orange.m50}>
-      <Btn $bg={copied ? orange.m700 : orange.m500} onClick={() => copy('meticulous-ui rocks!')}>
+      <Btn
+        $bg={copied ? orange.fill.m700 : orange.fill.m500}
+        onClick={() => copy('meticulous-ui rocks!')}
+      >
         {copied ? 'Copied ✓' : 'Copy text'}
       </Btn>
       <p style={{ margin: 0, fontSize: '1.25rem', color: blueGray.m500 }}>
@@ -1192,7 +1202,7 @@ const UseCopyToClipboardPage = () => (
   <StoryPage $bg={orange.m50}>
     <MaxWidth>
       <Card $accent={orange.m600}>
-        <CardHeader $bg={white} $border={orange.m100}>
+        <CardHeader $bg={surface} $border={orange.m100}>
           <div>
             <HookName $color={orange.m900} $bg={orange.m100}>
               useCopyToClipboard
@@ -1253,13 +1263,13 @@ const UseToggleDemo = () => {
   const [on, toggle] = useToggle(false);
   return (
     <DemoBox $bg={lightGreen.m50} style={{ gap: '1.2rem' }}>
-      <Btn $bg={on ? lightGreen.m700 : blueGray.m400} onClick={() => toggle()}>
+      <Btn $bg={on ? lightGreen.fill.m700 : blueGray.fill.m400} onClick={() => toggle()}>
         Toggle
       </Btn>
-      <Btn $bg={lightGreen.m500} onClick={() => toggle(true)}>
+      <Btn $bg={lightGreen.fill.m500} onClick={() => toggle(true)}>
         Force ON
       </Btn>
-      <Btn $bg={red.m400} onClick={() => toggle(false)}>
+      <Btn $bg={red.fill.m400} onClick={() => toggle(false)}>
         Force OFF
       </Btn>
       <Tag $bg={on ? lightGreen.m100 : blueGray.m100} $color={on ? lightGreen.m800 : blueGray.m500}>
@@ -1273,7 +1283,7 @@ const UseTogglePage = () => (
   <StoryPage $bg={lightGreen.m50}>
     <MaxWidth>
       <Card $accent={lightGreen.m600}>
-        <CardHeader $bg={white} $border={lightGreen.m100}>
+        <CardHeader $bg={surface} $border={lightGreen.m100}>
           <div>
             <HookName $color={lightGreen.m900} $bg={lightGreen.m100}>
               useToggle
@@ -1340,7 +1350,7 @@ const UseTimeoutDemo = () => {
 
   return (
     <DemoBox $bg={brown.m50}>
-      <Btn $bg={brown.m600} onClick={start}>
+      <Btn $bg={brown.fill.m600} onClick={start}>
         Start 2 s timeout
       </Btn>
       <Tag $bg={brown.m100} $color={brown.m800}>
@@ -1354,7 +1364,7 @@ const UseTimeoutPage = () => (
   <StoryPage $bg={brown.m50}>
     <MaxWidth>
       <Card $accent={brown.m500}>
-        <CardHeader $bg={white} $border={brown.m100}>
+        <CardHeader $bg={surface} $border={brown.m100}>
           <div>
             <HookName $color={brown.m900} $bg={brown.m100}>
               useTimeout
@@ -1409,10 +1419,13 @@ const UseIntervalDemo = () => {
   useInterval(() => setCount((c) => c + 1), running ? 500 : null);
   return (
     <DemoBox $bg={deepPurple.m50} style={{ gap: '1.2rem' }}>
-      <Btn $bg={running ? red.m500 : deepPurple.m600} onClick={() => setRunning((r) => !r)}>
+      <Btn
+        $bg={running ? red.fill.m500 : deepPurple.fill.m600}
+        onClick={() => setRunning((r) => !r)}
+      >
         {running ? 'Stop' : 'Start'}
       </Btn>
-      <Btn $bg={blueGray.m400} onClick={() => setCount(0)}>
+      <Btn $bg={blueGray.fill.m400} onClick={() => setCount(0)}>
         Reset
       </Btn>
       <Tag
@@ -1430,7 +1443,7 @@ const UseIntervalPage = () => (
   <StoryPage $bg={deepPurple.m50}>
     <MaxWidth>
       <Card $accent={deepPurple.m500}>
-        <CardHeader $bg={white} $border={deepPurple.m100}>
+        <CardHeader $bg={surface} $border={deepPurple.m100}>
           <div>
             <HookName $color={deepPurple.m900} $bg={deepPurple.m100}>
               useInterval
@@ -1496,7 +1509,7 @@ const UseUnmountDemo = () => {
     <DemoBox $bg={violet.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         <Btn
-          $bg={violet.m600}
+          $bg={violet.fill.m600}
           onClick={() => {
             setShow((v) => !v);
             if (show) setLog('');
@@ -1515,7 +1528,7 @@ const UseUnmountPage = () => (
   <StoryPage $bg={violet.m50}>
     <MaxWidth>
       <Card $accent={violet.m500}>
-        <CardHeader $bg={white} $border={violet.m100}>
+        <CardHeader $bg={surface} $border={violet.m100}>
           <div>
             <HookName $color={violet.m900} $bg={violet.m100}>
               useUnmount
@@ -1576,7 +1589,7 @@ const UseFirstRenderDemo = () => {
   return (
     <DemoBox $bg={blueGray.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <Btn $bg={blueGray.m600} onClick={() => setCount((c) => c + 1)}>
+        <Btn $bg={blueGray.fill.m600} onClick={() => setCount((c) => c + 1)}>
           Force re-render
         </Btn>
         <Inner />
@@ -1589,7 +1602,7 @@ const UseFirstRenderPage = () => (
   <StoryPage $bg={blueGray.m50}>
     <MaxWidth>
       <Card $accent={blueGray.m500}>
-        <CardHeader $bg={white} $border={blueGray.m100}>
+        <CardHeader $bg={surface} $border={blueGray.m100}>
           <div>
             <HookName $color={blueGray.m900} $bg={blueGray.m100}>
               useFirstRender
@@ -1626,6 +1639,243 @@ function Form({ values }) {
   useEffect(() => { isFirst.current = false; }, []);
   return isFirst.current;
 };`}</Pre>
+          </div>
+        </CardBody>
+      </Card>
+    </MaxWidth>
+  </StoryPage>
+);
+
+// ═════════════════════════════════════════════════════════════════════════════
+// useControlledState — purple
+// ═════════════════════════════════════════════════════════════════════════════
+
+const Counter = ({ value, defaultValue = 0, onChange }) => {
+  const [count, setCount] = useControlledState(value, defaultValue, onChange);
+  return (
+    <Btn $bg={purple.fill.m600} onClick={() => setCount((prev) => prev + 1)}>
+      {count}
+    </Btn>
+  );
+};
+
+const UseControlledStateDemo = () => {
+  const [count, setCount] = useState(10);
+  return (
+    <DemoBox $bg={purple.m50}>
+      Uncontrolled <Counter />
+      Controlled <Counter value={count} onChange={setCount} />
+    </DemoBox>
+  );
+};
+
+const UseControlledStatePage = () => (
+  <StoryPage $bg={purple.m50}>
+    <MaxWidth>
+      <Card $accent={purple.m500}>
+        <CardHeader $bg={surface} $border={purple.m100}>
+          <div>
+            <HookName $color={purple.m900} $bg={purple.m100}>
+              useControlledState
+            </HookName>
+            <Signature>{'(value, defaultValue, onChange?) → [value, setValue]'}</Signature>
+          </div>
+          <Description>
+            Lets a component support both controlled and uncontrolled use. The parent owns the state
+            when <Code>value</Code> is defined; otherwise the hook does.
+          </Description>
+        </CardHeader>
+        <CardBody>
+          <div>
+            <SectionLabel $color={purple.m700}>Demo</SectionLabel>
+            <UseControlledStateDemo />
+          </div>
+          <div>
+            <SectionLabel $color={purple.m700}>Usage</SectionLabel>
+            <Pre>{`import useControlledState from 'meticulous-ui/hooks/useControlledState';
+
+function Counter({ value, defaultValue = 0, onChange }) {
+  const [count, setCount] = useControlledState(value, defaultValue, onChange);
+  return <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>;
+}`}</Pre>
+          </div>
+        </CardBody>
+      </Card>
+    </MaxWidth>
+  </StoryPage>
+);
+
+// ═════════════════════════════════════════════════════════════════════════════
+// useDisclosure — indigo
+// ═════════════════════════════════════════════════════════════════════════════
+
+const UseDisclosureDemo = () => {
+  const { isOpen, open, close, toggle } = useDisclosure();
+  return (
+    <DemoBox $bg={indigo.m50}>
+      <Btn $bg={indigo.fill.m600} onClick={open}>
+        Open
+      </Btn>
+      <Btn $bg={indigo.fill.m600} onClick={close}>
+        Close
+      </Btn>
+      <Btn $bg={indigo.fill.m600} onClick={toggle}>
+        Toggle
+      </Btn>
+      <Tag $bg={indigo.m100} $color={indigo.m900}>
+        {isOpen ? 'Open' : 'Closed'}
+      </Tag>
+    </DemoBox>
+  );
+};
+
+const UseDisclosurePage = () => (
+  <StoryPage $bg={indigo.m50}>
+    <MaxWidth>
+      <Card $accent={indigo.m500}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
+          <div>
+            <HookName $color={indigo.m900} $bg={indigo.m100}>
+              useDisclosure
+            </HookName>
+            <Signature>{'(options?) → { isOpen, open, close, toggle }'}</Signature>
+          </div>
+          <Description>
+            Open and close state for modals, menus and drawers. The callbacks are stable while{' '}
+            <Code>isOpen</Code> is unchanged.
+          </Description>
+        </CardHeader>
+        <CardBody>
+          <div>
+            <SectionLabel $color={indigo.m700}>Demo</SectionLabel>
+            <UseDisclosureDemo />
+          </div>
+          <div>
+            <SectionLabel $color={indigo.m700}>Usage</SectionLabel>
+            <Pre>{`import useDisclosure from 'meticulous-ui/hooks/useDisclosure';
+
+function Example() {
+  const { isOpen, open, close } = useDisclosure();
+  return (
+    <>
+      <Button onClick={open}>Edit</Button>
+      <Modal isOpen={isOpen} onClose={close} title='Edit' />
+    </>
+  );
+}`}</Pre>
+          </div>
+        </CardBody>
+      </Card>
+    </MaxWidth>
+  </StoryPage>
+);
+
+// ═════════════════════════════════════════════════════════════════════════════
+// useFocusTrap — teal
+// ═════════════════════════════════════════════════════════════════════════════
+
+const UseFocusTrapDemo = () => {
+  const ref = useRef(null);
+  const { isOpen, open, close } = useDisclosure();
+  useFocusTrap(ref, isOpen);
+  return (
+    <DemoBox $bg={teal.m50}>
+      <Btn $bg={teal.fill.m800} onClick={open}>
+        Trap focus
+      </Btn>
+      {isOpen && (
+        <div ref={ref} role='group' aria-label='Trapped'>
+          <Input $border={teal.m300} aria-label='Name' placeholder='Press Tab' />{' '}
+          <Btn $bg={teal.fill.m800} onClick={close}>
+            Release
+          </Btn>
+        </div>
+      )}
+    </DemoBox>
+  );
+};
+
+const UseFocusTrapPage = () => (
+  <StoryPage $bg={teal.m50}>
+    <MaxWidth>
+      <Card $accent={teal.m500}>
+        <CardHeader $bg={surface} $border={teal.m100}>
+          <div>
+            <HookName $color={teal.m900} $bg={teal.m100}>
+              useFocusTrap
+            </HookName>
+            <Signature>{'(ref, isActive?, { initialFocusRef, restoreFocus }?) → void'}</Signature>
+          </div>
+          <Description>
+            Moves focus into <Code>ref</Code>, keeps Tab inside it while active, and returns focus
+            to the previous element afterwards.
+          </Description>
+        </CardHeader>
+        <CardBody>
+          <div>
+            <SectionLabel $color={teal.m700}>Demo</SectionLabel>
+            <UseFocusTrapDemo />
+          </div>
+          <div>
+            <SectionLabel $color={teal.m700}>Usage</SectionLabel>
+            <Pre>{`import useFocusTrap from 'meticulous-ui/hooks/useFocusTrap';
+
+function Drawer({ isOpen, children }) {
+  const ref = useRef(null);
+  useFocusTrap(ref, isOpen);
+  return isOpen && <div ref={ref} role='dialog' aria-modal='true'>{children}</div>;
+}`}</Pre>
+          </div>
+        </CardBody>
+      </Card>
+    </MaxWidth>
+  </StoryPage>
+);
+
+// ═════════════════════════════════════════════════════════════════════════════
+// useScrollLock — deepOrange
+// ═════════════════════════════════════════════════════════════════════════════
+
+const UseScrollLockDemo = () => {
+  const { isOpen: isLocked, toggle } = useDisclosure();
+  useScrollLock(isLocked);
+  return (
+    <DemoBox $bg={deepOrange.m50}>
+      <Btn $bg={deepOrange.fill.m900} onClick={toggle}>
+        {isLocked ? 'Unlock' : 'Lock'} page scroll
+      </Btn>
+    </DemoBox>
+  );
+};
+
+const UseScrollLockPage = () => (
+  <StoryPage $bg={deepOrange.m50}>
+    <MaxWidth>
+      <Card $accent={deepOrange.m500}>
+        <CardHeader $bg={surface} $border={deepOrange.m100}>
+          <div>
+            <HookName $color={deepOrange.m900} $bg={deepOrange.m100}>
+              useScrollLock
+            </HookName>
+            <Signature>{'(isLocked?: boolean) → void'}</Signature>
+          </div>
+          <Description>
+            Stops the page from scrolling without shifting its layout. Locks are counted, so nested
+            overlays release the page only when the last one closes.
+          </Description>
+        </CardHeader>
+        <CardBody>
+          <div>
+            <SectionLabel $color={deepOrange.m700}>Demo</SectionLabel>
+            <UseScrollLockDemo />
+          </div>
+          <div>
+            <SectionLabel $color={deepOrange.m700}>Usage</SectionLabel>
+            <Pre>{`import useScrollLock from 'meticulous-ui/hooks/useScrollLock';
+
+function Drawer({ isOpen }) {
+  useScrollLock(isOpen);
+}`}</Pre>
           </div>
         </CardBody>
       </Card>
@@ -1699,3 +1949,15 @@ UseUnmount.storyName = 'useUnmount';
 
 export const UseFirstRender = () => <UseFirstRenderPage />;
 UseFirstRender.storyName = 'useFirstRender';
+
+export const UseControlledState = () => <UseControlledStatePage />;
+UseControlledState.storyName = 'useControlledState';
+
+export const UseDisclosure = () => <UseDisclosurePage />;
+UseDisclosure.storyName = 'useDisclosure';
+
+export const UseFocusTrap = () => <UseFocusTrapPage />;
+UseFocusTrap.storyName = 'useFocusTrap';
+
+export const UseScrollLock = () => <UseScrollLockPage />;
+UseScrollLock.storyName = 'useScrollLock';

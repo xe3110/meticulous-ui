@@ -11,7 +11,9 @@ import Ripple from '../Ripple';
 import noop from '../../utils/noop';
 
 // colors
-import colors from '../../colors/colorMap';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 import teal from '../../colors/teal';
 import grey from '../../colors/grey';
 import white from '../../colors/white';
@@ -92,7 +94,7 @@ const Page = styled.button`
         `
       : css`
           cursor: pointer;
-          color: ${grey.m500};
+          color: ${themeVar('textSecondary', grey.m500)};
           background-color: transparent;
 
           &:hover {
@@ -105,13 +107,13 @@ const Page = styled.button`
           }
 
           &:focus-visible {
-            outline: 1px solid ${getShade(NOT_SELECTED_BG)};
+            outline: 1px solid ${({ $shades }) => $shades.pageFocus};
           }
         `}
 `;
 
 const Ellipsis = styled.span`
-  color: ${grey.m700};
+  color: ${themeVar('textSecondary', grey.m700)};
   font-size: 1.4rem;
   user-select: none;
 `;
@@ -119,6 +121,7 @@ const Ellipsis = styled.span`
 const ArrowButton = styled.button`
   border: none;
   background: none;
+  color: ${themeVar('textPrimary', 'buttontext')};
   padding: 0;
   cursor: pointer;
   display: flex;
@@ -128,7 +131,7 @@ const ArrowButton = styled.button`
   outline-offset: 2px;
 
   &:focus-visible {
-    outline: 1px solid ${({ $shades }) => $shades?.['m600']};
+    outline: 1px solid ${({ $shades }) => $shades.arrowFocus};
   }
 `;
 
@@ -214,6 +217,7 @@ const Pagination = ({
   isDisabled = false,
   ...rest
 }) => {
+  const { isDark } = useDarkMode();
   const navRef = useRef(null);
   const focusActiveRef = useRef(false);
 
@@ -254,7 +258,15 @@ const Pagination = ({
     }
   };
 
-  const shades = colors[theme] ?? teal;
+  const palette = getShades(theme, isDark) ?? getShades(teal, isDark);
+  const shades =
+    typeof palette === 'object'
+      ? {
+          ...palette,
+          pageFocus: isDark ? palette.accent : palette.m50,
+          arrowFocus: isDark ? palette.accent : palette.m600,
+        }
+      : palette;
   const individualRemSize = SIZE_REM_MAPPING[size];
   const iconSize = ICON_SIZE_MAPPING[size];
 
@@ -310,6 +322,7 @@ const Pagination = ({
       onKeyDown={handleKeyDown}
       aria-label='Pagination'
       $isDisabled={isDisabled}
+      {...rest}
     >
       <PrevArrow {...{ iconSize, shades, setPrevPage }} />
       <MiddleLayer size={`${9 * individualRemSize}rem`}>

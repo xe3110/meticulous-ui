@@ -1,11 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import violet from '../src/colors/violet';
-import teal from '../src/colors/teal';
-import green from '../src/colors/green';
-import red from '../src/colors/red';
+import { blueGray, green, red, surface, teal, violet } from './palettes';
 import white from '../src/colors/white';
 
 import getJsonContentAsQr from '../src/utils/getJsonContentAsQr';
@@ -29,7 +25,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${violet.m500};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -37,7 +33,7 @@ const Card = styled.div`
 `;
 
 const CardHeader = styled.div`
-  background: ${white};
+  background: ${surface};
   border-bottom: 2px solid ${violet.m100};
   padding: 2.8rem 3.2rem;
 `;
@@ -89,8 +85,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -204,7 +200,7 @@ const Select = styled.select`
   padding: 0.55rem 1rem;
   border-radius: 6px;
   border: 1.5px solid ${blueGray.m200};
-  background: ${white};
+  background: ${surface};
   color: ${blueGray.m800};
 
   &:focus {
@@ -218,7 +214,7 @@ const NumberInput = styled.input`
   padding: 0.55rem 1rem;
   border-radius: 6px;
   border: 1.5px solid ${blueGray.m200};
-  background: ${white};
+  background: ${surface};
   color: ${blueGray.m800};
   width: 8rem;
 
@@ -246,7 +242,7 @@ const GeneratorMaxWidth = styled.div`
 `;
 
 const GeneratorCard = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 16px;
   box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -407,7 +403,7 @@ const GenHexInput = styled.input`
   padding: 0.55rem 1rem;
   border-radius: 6px;
   border: 1.5px solid ${blueGray.m200};
-  background: ${white};
+  background: ${surface};
   color: ${blueGray.m800};
   font-family: monospace;
   width: 100%;
@@ -887,7 +883,7 @@ const TealSectionLabel = styled(SectionLabel)`
 `;
 
 const TealDemoButton = styled(DemoButton)`
-  background: ${teal.m500};
+  background: ${teal.fill.m500};
 `;
 
 const FileInputLabel = styled.label`

@@ -15,6 +15,8 @@ export const ORANGE = 'orange';
 export const PINK = 'pink';
 
 export const THEME_SHADE = ['m200', 'm300', 'm400', 'm600', 'm800'];
+// Lighter, so that every dot shows on a dark background.
+export const THEME_SHADE_DARK = ['m100', 'm200', 'm300', 'm400', 'm500'];
 
 // Delays evenly distributed across the 0.85s cycle (0.85s / 5 dots = 0.17s apart)
 export const ANIMATION_DELAYS = [0, 0.17, 0.34, 0.51, 0.68];

@@ -1,0 +1,46 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as TabsStories from '../Tabs.stories';
+
+<Meta title='Navigation/Tabs' of={TabsStories} />
+
+# Tabs
+
+Tabs switch between panels of related content. Import from `meticulous-ui/components/Tabs`.
+
+<Canvas of={TabsStories.Default} />
+
+<Controls of={TabsStories.Default} />
+
+## Pill
+
+<Canvas of={TabsStories.Pill} />
+
+## With Icons
+
+Set `theme` to a palette name or object to change the color of the selected tab.
+
+<Canvas of={TabsStories.WithIcons} />
+
+## Vertical
+
+<Canvas of={TabsStories.Vertical} />
+
+## Controlled
+
+Pass `value` and `onChange` to manage the selected tab yourself. Without `value`, set the initial tab with `defaultValue`.
+
+<Canvas of={TabsStories.Controlled} />
+
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={TabsStories.Dark} />
+
+## Accessibility
+
+- Always name the tab list with `aria-label` or `aria-labelledby`
+- Only one tab is in the page's tab order; arrow keys, `Home` and `End` move between tabs and skip disabled ones
+- Use `activationMode='manual'` when showing a panel is slow, so arrow keys move focus without selecting
+- Inactive panels are unmounted unless `keepMounted` is set

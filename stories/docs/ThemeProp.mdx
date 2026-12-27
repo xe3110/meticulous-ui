@@ -1,0 +1,34 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as ThemePropStories from '../ThemeProp.stories';
+
+<Meta title='Foundation/Theme Prop' of={ThemePropStories} />
+
+# Theme Prop
+
+Themeable components take the same `theme` prop. Pass a palette name, or a palette object from `meticulous-ui/colors` or your own.
+
+```jsx
+import teal from 'meticulous-ui/colors/teal';
+
+<Input theme='teal' label='Name' />
+<Button theme={teal}>Save</Button>
+```
+
+<Canvas of={ThemePropStories.Default} />
+
+<Controls of={ThemePropStories.Default} />
+
+## Dark
+
+<Canvas of={ThemePropStories.Dark} />
+
+## Custom palettes
+
+A palette object uses the same shade keys as the built-in ones, `m50` to `m900`. Include all of them, because components use different shades.
+
+## Notes
+
+- `color` still works on `Input`, `Textarea`, `Checkbox`, `RadioGroup` and `Timer`; `theme` takes precedence
+- `theme` works in both modes. In dark mode, light tints become dark ones and accents become lighter
+- For light and dark mode, see Dark Mode

@@ -1,35 +1,13 @@
 import PropTypes from 'prop-types';
+import getShades from '../../../tokens/getShades';
+import { themeVar } from '../../../tokens/theme';
+import { useDarkMode } from '../../ThemeProvider/darkMode';
 import Radio from '../Radio/Radio';
 import { styled, css } from 'styled-components';
 import blue from '../../../colors/blue';
-import green from '../../../colors/green';
-import red from '../../../colors/red';
-import yellow from '../../../colors/yellow';
-import orange from '../../../colors/orange';
-import black from '../../../colors/black';
-import grey from '../../../colors/grey';
-import violet from '../../../colors/violet';
-import teal from '../../../colors/teal';
-import purple from '../../../colors/purple';
-import pink from '../../../colors/pink';
-
-const COLOR_SHADE_MAP = {
-  blue,
-  green,
-  red,
-  yellow,
-  orange,
-  black,
-  grey,
-  violet,
-  teal,
-  purple,
-  pink,
-};
-
-const getColor = (clr) => COLOR_SHADE_MAP[clr] ?? blue.m500;
 
 const Wrapper = styled.fieldset`
+  color: ${themeVar('textPrimary', 'inherit')};
   border: none;
   padding: 0;
   margin: 0;
@@ -51,6 +29,7 @@ const EMPTY_LIST = [];
 
 const RadioGroup = ({
   options = EMPTY_LIST,
+  theme,
   color = 'blue',
   value,
   onChange,
@@ -60,7 +39,9 @@ const RadioGroup = ({
   name,
   ...rest
 }) => {
-  const shade = getColor(color);
+  const { isDark } = useDarkMode();
+  const shades = getShades(theme ?? color, isDark) ?? getShades(blue, isDark);
+  const shade = isDark ? { m500: shades.accent, m800: shades.accent } : shades;
 
   const clickHandler = (val) => {
     if (val !== value) {
@@ -105,7 +86,9 @@ RadioGroup.propTypes = {
   value: PropTypes.any,
   /** Called with the selected value when a radio is clicked */
   onChange: PropTypes.func,
-  /** Color theme key for the radio accent. Defaults to 'blue' */
+  /** Accent color: a palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  /** Alias of `theme`, which takes precedence */
   color: PropTypes.string,
   /** Renders options in a row when true */
   isHorizonatal: PropTypes.bool,

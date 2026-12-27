@@ -1,19 +1,6 @@
 import Loader from '../src/components/Loader/Loader';
 import { H6 } from '../src/components/Typography/Headings';
-
-const THEMES = [
-  'blue',
-  'green',
-  'red',
-  'yellow',
-  'orange',
-  'black',
-  'grey',
-  'violet',
-  'teal',
-  'purple',
-  'pink',
-];
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 const SIZES = [
   { size: 'small', label: 'Small' },
@@ -48,11 +35,7 @@ const Example = () => {
       control: 'select',
       options: ['small', 'medium', 'large'],
     },
-    theme: {
-      description: 'Color theme key',
-      control: 'select',
-      options: THEMES,
-    },
+    theme: themeArgType,
     isBounce: {
       description: 'Switches dots to a bounce animation instead of fade',
       control: 'boolean',
@@ -134,13 +117,13 @@ export const Themes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const Themes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} />
       </div>
     ))}
@@ -154,7 +137,7 @@ const Themes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} />
         </div>
       ))}
@@ -218,13 +201,13 @@ export const BounceThemes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const BounceThemes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} isBounce />
       </div>
     ))}
@@ -238,7 +221,7 @@ const BounceThemes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} isBounce />
         </div>
       ))}
@@ -302,13 +285,13 @@ export const MiniThemes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const MiniThemes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} isMini />
       </div>
     ))}
@@ -322,7 +305,7 @@ const MiniThemes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} isMini />
         </div>
       ))}
@@ -386,13 +369,13 @@ export const MiniBounceThemes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const MiniBounceThemes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} isMini isBounce />
       </div>
     ))}
@@ -406,7 +389,7 @@ const MiniBounceThemes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} isMini isBounce />
         </div>
       ))}
@@ -470,13 +453,13 @@ export const MiniDarkThemes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const MiniDarkThemes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} isMiniDark />
       </div>
     ))}
@@ -490,7 +473,7 @@ const MiniDarkThemes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} isMiniDark />
         </div>
       ))}
@@ -554,13 +537,13 @@ export const MiniDarkBounceThemes = {
 import Loader from 'meticulous-ui/components/Loader';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const THEMES = ${THEMES_SOURCE};
 
 const MiniDarkBounceThemes = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
     {THEMES.map((theme) => (
       <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-        <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+        <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
         <Loader theme={theme} isMiniDark isBounce />
       </div>
     ))}
@@ -574,7 +557,7 @@ const MiniDarkBounceThemes = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '1rem 2rem' }}>
       {THEMES.map((theme) => (
         <div key={theme} style={{ display: 'flex', alignItems: 'center', gap: '5rem' }}>
-          <H6 style={{ width: '5rem', textTransform: 'capitalize' }}>{theme}:</H6>
+          <H6 style={{ width: '12rem', textTransform: 'capitalize' }}>{theme}:</H6>
           <Loader theme={theme} isMiniDark isBounce />
         </div>
       ))}

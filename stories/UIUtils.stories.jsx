@@ -1,15 +1,18 @@
 import { useState, useRef, useEffect } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import blue from '../src/colors/blue';
-import teal from '../src/colors/teal';
-import deepPurple from '../src/colors/deepPurple';
-import green from '../src/colors/green';
-import indigo from '../src/colors/indigo';
-import orange from '../src/colors/orange';
-import red from '../src/colors/red';
-import cyan from '../src/colors/cyan';
+import {
+  blue,
+  blueGray,
+  cyan,
+  deepPurple,
+  green,
+  indigo,
+  orange,
+  red,
+  surface,
+  teal,
+} from './palettes';
 import white from '../src/colors/white';
 
 import scrollToTop from '../src/utils/scrollToTop';
@@ -39,7 +42,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -99,8 +102,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -182,7 +185,7 @@ const ScrollToTopPage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <FnName $color={blue.m900} $bg={blue.m100}>
               scrollToTop
@@ -219,10 +222,10 @@ const ScrollToTopPage = () => (
               </div>
             ))}
             <DemoRow style={{ marginTop: '1.6rem' }}>
-              <DemoButton $bg={blue.m500} onClick={() => scrollToTop()}>
+              <DemoButton $bg={blue.fill.m500} onClick={() => scrollToTop()}>
                 scrollToTop() — smooth
               </DemoButton>
-              <DemoButton $bg={blueGray.m500} onClick={() => scrollToTop('instant')}>
+              <DemoButton $bg={blueGray.fill.m500} onClick={() => scrollToTop('instant')}>
                 scrollToTop(&apos;instant&apos;)
               </DemoButton>
             </DemoRow>
@@ -265,7 +268,7 @@ const ScrollToElementPage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               scrollToElement
@@ -282,7 +285,7 @@ const ScrollToElementPage = () => (
             <SectionLabel $color={teal.m700}>Demo — jump to a section</SectionLabel>
             <DemoRow style={{ flexWrap: 'wrap' }}>
               {sections.map(({ id, label }) => (
-                <DemoButton key={id} $bg={teal.m500} onClick={() => scrollToElement(id)}>
+                <DemoButton key={id} $bg={teal.fill.m500} onClick={() => scrollToElement(id)}>
                   → {label}
                 </DemoButton>
               ))}
@@ -353,7 +356,7 @@ const LockBodyScrollPage = () => {
     <StoryPage $bg={deepPurple.m50}>
       <MaxWidth>
         <Card $accent={deepPurple.m500}>
-          <CardHeader $bg={white} $border={deepPurple.m100}>
+          <CardHeader $bg={surface} $border={deepPurple.m100}>
             <div>
               <FnName $color={deepPurple.m900} $bg={deepPurple.m100}>
                 lockBodyScroll
@@ -370,10 +373,10 @@ const LockBodyScrollPage = () => {
             <div>
               <SectionLabel $color={deepPurple.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={deepPurple.m500} onClick={handleLock} disabled={locked}>
+                <DemoButton $bg={deepPurple.fill.m500} onClick={handleLock} disabled={locked}>
                   Lock body scroll
                 </DemoButton>
-                <DemoButton $bg={blueGray.m500} onClick={handleUnlock} disabled={!locked}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={handleUnlock} disabled={!locked}>
                   Unlock body scroll
                 </DemoButton>
                 <Badge
@@ -452,7 +455,7 @@ const UnlockBodyScrollPage = () => {
     <StoryPage $bg={green.m50}>
       <MaxWidth>
         <Card $accent={green.m500}>
-          <CardHeader $bg={white} $border={green.m100}>
+          <CardHeader $bg={surface} $border={green.m100}>
             <div>
               <FnName $color={green.m900} $bg={green.m100}>
                 unlockBodyScroll
@@ -469,10 +472,10 @@ const UnlockBodyScrollPage = () => {
             <div>
               <SectionLabel $color={green.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={blueGray.m500} onClick={handleLock} disabled={locked}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={handleLock} disabled={locked}>
                   Lock first
                 </DemoButton>
-                <DemoButton $bg={green.m500} onClick={handleUnlock} disabled={!locked}>
+                <DemoButton $bg={green.fill.m500} onClick={handleUnlock} disabled={!locked}>
                   unlockBodyScroll()
                 </DemoButton>
                 <Badge $bg={locked ? red.m50 : green.m100} $color={locked ? red.m700 : green.m800}>
@@ -535,7 +538,7 @@ const ToggleFullscreenPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 toggleFullscreen
@@ -555,7 +558,7 @@ const ToggleFullscreenPage = () => {
               <div
                 ref={targetRef}
                 style={{
-                  background: isFullscreen ? indigo.m900 : indigo.m50,
+                  background: isFullscreen ? indigo.fill.m900 : indigo.m50,
                   border: `2px solid ${indigo.m200}`,
                   borderRadius: 10,
                   padding: '3rem',
@@ -567,17 +570,20 @@ const ToggleFullscreenPage = () => {
                 }}
               >
                 <Badge
-                  $bg={isFullscreen ? indigo.m500 : blueGray.m100}
+                  $bg={isFullscreen ? indigo.fill.m500 : blueGray.m100}
                   $color={isFullscreen ? white : blueGray.m500}
                   style={{ fontSize: '1.4rem' }}
                 >
                   {isFullscreen ? 'FULLSCREEN' : 'windowed'}
                 </Badge>
                 <DemoRow>
-                  <DemoButton $bg={indigo.m500} onClick={() => toggleFullscreen()}>
+                  <DemoButton $bg={indigo.fill.m500} onClick={() => toggleFullscreen()}>
                     {isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen (document)'}
                   </DemoButton>
-                  <DemoButton $bg={indigo.m700} onClick={() => toggleFullscreen(targetRef.current)}>
+                  <DemoButton
+                    $bg={indigo.fill.m700}
+                    onClick={() => toggleFullscreen(targetRef.current)}
+                  >
                     {isFullscreen ? 'Exit' : 'Fullscreen this box'}
                   </DemoButton>
                 </DemoRow>
@@ -629,7 +635,7 @@ const FocusElementPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 focusElement
@@ -688,7 +694,7 @@ const FocusElementPage = () => {
                     fontSize: '1.4rem',
                     border: `2px solid ${orange.m200}`,
                     borderRadius: 8,
-                    background: white,
+                    background: surface,
                     cursor: 'pointer',
                     textAlign: 'left',
                   }}
@@ -698,13 +704,13 @@ const FocusElementPage = () => {
                 </button>
               </div>
               <DemoRow>
-                <DemoButton $bg={orange.m500} onClick={() => focus(inputRef, 'Input')}>
+                <DemoButton $bg={orange.fill.m500} onClick={() => focus(inputRef, 'Input')}>
                   Focus input
                 </DemoButton>
-                <DemoButton $bg={orange.m600} onClick={() => focus(textareaRef, 'Textarea')}>
+                <DemoButton $bg={orange.fill.m600} onClick={() => focus(textareaRef, 'Textarea')}>
                   Focus textarea
                 </DemoButton>
-                <DemoButton $bg={orange.m700} onClick={() => focus(buttonRef, 'Button')}>
+                <DemoButton $bg={orange.fill.m700} onClick={() => focus(buttonRef, 'Button')}>
                   Focus button
                 </DemoButton>
               </DemoRow>
@@ -768,7 +774,7 @@ const DetectOutsideClickPage = () => {
     <StoryPage $bg={red.m50}>
       <MaxWidth>
         <Card $accent={red.m500}>
-          <CardHeader $bg={white} $border={red.m100}>
+          <CardHeader $bg={surface} $border={red.m100}>
             <div>
               <FnName $color={red.m900} $bg={red.m100}>
                 detectOutsideClick
@@ -786,10 +792,10 @@ const DetectOutsideClickPage = () => {
             <div>
               <SectionLabel $color={red.m700}>Demo — click outside the red box</SectionLabel>
               <DemoRow style={{ marginBottom: '1.6rem' }}>
-                <DemoButton $bg={red.m500} onClick={startDetecting} disabled={active}>
+                <DemoButton $bg={red.fill.m500} onClick={startDetecting} disabled={active}>
                   Start detecting
                 </DemoButton>
-                <DemoButton $bg={blueGray.m500} onClick={stopDetecting} disabled={!active}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={stopDetecting} disabled={!active}>
                   Stop
                 </DemoButton>
                 <Badge
@@ -809,7 +815,7 @@ const DetectOutsideClickPage = () => {
                   color: active ? red.m700 : blueGray.m400,
                   fontSize: '1.4rem',
                   transition: 'border-color 0.2s, color 0.2s',
-                  background: active ? red.m50 : white,
+                  background: active ? red.m50 : surface,
                 }}
               >
                 {active ? 'Click outside this box →' : 'Press "Start detecting" first'}
@@ -881,7 +887,7 @@ const MeasureElementPage = () => {
     <StoryPage $bg={cyan.m50}>
       <MaxWidth>
         <Card $accent={cyan.m500}>
-          <CardHeader $bg={white} $border={cyan.m100}>
+          <CardHeader $bg={surface} $border={cyan.m100}>
             <div>
               <FnName $color={cyan.m900} $bg={cyan.m100}>
                 measureElement
@@ -919,7 +925,7 @@ const MeasureElementPage = () => {
                 Resize me (drag corner) then click Measure
               </div>
               <DemoRow style={{ marginTop: '1.2rem' }}>
-                <DemoButton $bg={cyan.m600} onClick={measure}>
+                <DemoButton $bg={cyan.fill.m600} onClick={measure}>
                   Measure element
                 </DemoButton>
               </DemoRow>

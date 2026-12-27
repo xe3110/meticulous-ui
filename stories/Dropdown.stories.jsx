@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Dropdown from '../src/components/Dropdown/Dropdown';
 import { H6 } from '../src/components/Typography/Headings';
 import blue from '../src/colors/blue';
+import { themeArgType, THEMES, THEMES_SOURCE, isDarkArgType, darkStory } from './themes';
 
 const OPTIONS = [
   { label: 'New York', value: 'New York' },
@@ -60,63 +61,12 @@ export default {
     },
   },
   argTypes: {
-    theme: {
-      description: 'Color theme key',
-      control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
-    },
+    isDark: isDarkArgType,
+    theme: themeArgType,
     loaderColor: {
       description: 'Color key for the loading spinner',
       control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
+      options: THEMES,
     },
     isLoading: {
       description: 'Shows a spinner inside the trigger and disables interaction',
@@ -474,9 +424,7 @@ import { useState } from 'react';
 import Dropdown from 'meticulous-ui/components/Dropdown';
 import { H6 } from 'meticulous-ui/components/Typography/Headings';
 
-const THEMES = ['amber', 'blue', 'brown', 'cyan', 'deepPurple', 'grey', 'indigo',
-  'lightGreen', 'orange', 'purple', 'teal', 'black', 'blueGray', 'cider',
-  'deepOrange', 'green', 'lightBlue', 'lime', 'pink', 'red', 'violet', 'yellow'];
+const THEMES = ${THEMES_SOURCE};
 
 const ThemeDropdown = ({ theme }) => {
   const [value, setValue] = useState(null);
@@ -501,30 +449,7 @@ const Themes = () => (
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {[
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ].map((clr) => (
+      {THEMES.map((clr) => (
         <div key={clr} style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
           <H6>{clr}</H6>
           <DropdownThemeWrapper theme={clr} />
@@ -547,3 +472,14 @@ Default.args = {
   isLoadingMore: false,
   searchPh: 'Search...',
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Dropdown from 'meticulous-ui/components/Dropdown';
+
+const App = () => (
+  <Dropdown isDark options={options} value={value} onChange={setValue} />
+);
+`
+);

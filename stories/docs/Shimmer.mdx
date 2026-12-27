@@ -20,6 +20,12 @@ Use the `borderRadius` prop to match the shimmer shape to your content — squar
 
 <Canvas of={ShimmerStories.CustomBorderRadius} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={ShimmerStories.Dark} />
+
 ## Props
 
 <table>
@@ -81,6 +87,19 @@ Use the `borderRadius` prop to match the shimmer shape to your content — squar
       <td>
         Accessible label announced by screen readers. Override with context-specific text (e.g.{' '}
         <code>'Loading user profile'</code>).
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

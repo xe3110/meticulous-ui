@@ -16,3 +16,7 @@ export { default as useTimeout } from './useTimeout';
 export { default as useInterval } from './useInterval';
 export { default as useUnmount } from './useUnmount';
 export { default as useFirstRender } from './useFirstRender';
+export { default as useControlledState } from './useControlledState';
+export { default as useDisclosure } from './useDisclosure';
+export { default as useFocusTrap } from './useFocusTrap';
+export { default as useScrollLock } from './useScrollLock';

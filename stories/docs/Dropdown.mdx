@@ -40,6 +40,12 @@ Options are passed as an array of `{ label, value, disabled? }` objects.
 
 <Canvas of={DropdownStories.Themes} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={DropdownStories.Dark} />
+
 ## Props
 
 <table>
@@ -89,7 +95,7 @@ Options are passed as an array of `{ label, value, disabled? }` objects.
         <code>theme</code>
       </td>
       <td>
-        <code>string</code>
+        <code>string | object</code>
       </td>
       <td>
         <code>'blue'</code>
@@ -225,6 +231,19 @@ Options are passed as an array of `{ label, value, disabled? }` objects.
         <code>'20rem'</code>
       </td>
       <td>Max height of the open menu</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

@@ -5,7 +5,8 @@ import white from '../../../colors/white';
 import blue from '../../../colors/blue';
 import grey from '../../../colors/grey';
 import Link from '../../Icons/Link';
-import colors from '../../../colors/colorMap';
+import getPalette from '../../../tokens/getPalette';
+import { themeVar } from '../../../tokens/theme';
 import Ripple from '../../Ripple';
 import { MEDIUM, SIZE } from './constants';
 import { styled, css } from 'styled-components';
@@ -45,7 +46,7 @@ const Wrapper = styled.label`
   outline: none;
   position: relative;
   overflow: hidden;
-  background-color: ${({ $selectedColor, disabled }) => (disabled ? grey.m500 : $selectedColor)};
+  background-color: ${({ $selectedColor, disabled }) => (disabled ? themeVar('border', grey.m500) : $selectedColor)};
   cursor: ${({ disabled, $isLoading }) =>
     disabled ? 'not-allowed' : $isLoading ? 'auto' : 'pointer'};
 
@@ -140,9 +141,10 @@ const FileUploader = ({
   ...rest
 }) => {
   const inputRef = useRef(null);
-  const { m400: $selectedColor, m500: $hoverColor, m600: $activeColor } = colors[theme] ?? blue;
+  const { m400: $selectedColor, m500: $hoverColor, m600: $activeColor } = getPalette(theme) ?? blue;
   const { height: $height, width: $width, font: $font } = SIZE[size] || {};
-  const txtClr = labelColor || ['white', 'yellow'].includes(theme) ? grey.m600 : white;
+  const enabledTxtClr = labelColor || ['white', 'yellow'].includes(theme) ? grey.m600 : white;
+  const txtClr = disabled ? themeVar('textSecondary', enabledTxtClr) : enabledTxtClr;
 
   const lastKeyPressRef = useRef(0);
 
@@ -215,8 +217,8 @@ FileUploader.propTypes = {
   label: PropTypes.string,
   /** Override the label text color */
   labelColor: PropTypes.string,
-  /** Color theme key. Defaults to 'blue' */
-  theme: PropTypes.string,
+  /** Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Button size variant: 'small', 'medium', 'large', or 'ex-large'. Defaults to 'medium' */
   size: PropTypes.string,
   /** Override the button width */

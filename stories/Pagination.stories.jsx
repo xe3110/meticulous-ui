@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Pagination from '../src/components/Pagination'; // adjust path as needed
 import { styled } from 'styled-components';
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 export default {
   title: 'Organisms/Pagination',
@@ -33,34 +34,7 @@ export default {
     },
   },
   argTypes: {
-    theme: {
-      control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
-    },
+    theme: themeArgType,
     size: {
       control: 'select',
       options: ['small', 'medium', 'large'],
@@ -144,7 +118,7 @@ export const DifferentColors = {
 import { useState } from 'react';
 import Pagination from 'meticulous-ui/components/Pagination';
 
-const THEMES = ['red', 'blue', 'green', 'purple', 'grey', 'black'];
+const THEMES = ${THEMES_SOURCE};
 
 const ThemePagination = ({ theme }) => {
   const [pageNumber, setPageNumber] = useState(1);
@@ -166,70 +140,21 @@ const DifferentColors = () => (
     },
   },
   render: () => {
-    const [rPageNumber, setRPageNumber] = useState(1);
-    const [bPageNumber, setBPageNumber] = useState(1);
-    const [greenPageNumber, setGreenPageNumber] = useState(1);
-    const [pPageNumber, setPPageNumber] = useState(1);
-    const [greyPageNumber, setGreyPageNumber] = useState(1);
-    const [blackPageNumber, setBlackPageNumber] = useState(1);
-    const totalPages = 50;
+    const [pages, setPages] = useState({});
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.8rem' }}>
-        <div>
-          <P>RED</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={rPageNumber}
-            setPageNumber={setRPageNumber}
-            theme='red'
-          />
-        </div>
-        <div>
-          <P>BLUE</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={bPageNumber}
-            setPageNumber={setBPageNumber}
-            theme='blue'
-          />
-        </div>
-        <div>
-          <P>GREEN</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={greenPageNumber}
-            setPageNumber={setGreenPageNumber}
-            theme='green'
-          />
-        </div>
-        <div>
-          <P>PURPLE</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={pPageNumber}
-            setPageNumber={setPPageNumber}
-            theme='purple'
-          />
-        </div>
-        <div>
-          <P>GREY</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={greyPageNumber}
-            setPageNumber={setGreyPageNumber}
-            theme='grey'
-          />
-        </div>
-        <div>
-          <P>BLACK</P>
-          <Pagination
-            {...{ totalPages }}
-            pageNumber={blackPageNumber}
-            setPageNumber={setBlackPageNumber}
-            theme='black'
-          />
-        </div>
+        {THEMES.map((theme) => (
+          <div key={theme}>
+            <P>{theme}</P>
+            <Pagination
+              totalPages={50}
+              pageNumber={pages[theme] ?? 1}
+              setPageNumber={(page) => setPages((prev) => ({ ...prev, [theme]: page }))}
+              theme={theme}
+            />
+          </div>
+        ))}
       </div>
     );
   },

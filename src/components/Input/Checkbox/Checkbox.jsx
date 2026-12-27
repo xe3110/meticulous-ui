@@ -1,36 +1,14 @@
 import { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
+import getShades from '../../../tokens/getShades';
+import { themeVar } from '../../../tokens/theme';
+import { useDarkMode } from '../../ThemeProvider/darkMode';
 import grey from '../../../colors/grey';
 import P from '../../Typography/P';
 import white from '../../../colors/white';
 import blue from '../../../colors/blue';
-import green from '../../../colors/green';
-import red from '../../../colors/red';
-import yellow from '../../../colors/yellow';
-import orange from '../../../colors/orange';
-import black from '../../../colors/black';
-import violet from '../../../colors/violet';
-import teal from '../../../colors/teal';
-import purple from '../../../colors/purple';
-import pink from '../../../colors/pink';
 import { styled, css } from 'styled-components';
 import Check from '../../Icons/Check';
-
-const COLOR_SHADE_MAP = {
-  blue,
-  green,
-  red,
-  yellow,
-  orange,
-  black,
-  grey,
-  violet,
-  teal,
-  purple,
-  pink,
-};
-
-const getColor = (clr) => COLOR_SHADE_MAP[clr] ?? blue.m500;
 
 const Wrapper = styled.div`
   cursor: pointer;
@@ -51,7 +29,8 @@ const Wrapper = styled.div`
 const Box = styled(Check)`
   width: 1.92rem;
   height: 1.92rem;
-  border: 1px solid ${({ $value, $outerShade }) => ($value ? $outerShade : grey.m800)};
+  border: 1px solid
+    ${({ $value, $outerShade }) => ($value ? $outerShade : themeVar('borderStrong', grey.m800))};
   border-radius: 0.32rem;
   background-color: ${({ $value, $innerShade }) => ($value ? $innerShade : 'transparent')};
   transition:
@@ -84,8 +63,9 @@ const CbInput = styled.input`
 const Checkbox = ({
   label,
   value,
+  theme,
   color = 'blue',
-  textColor = grey.m700,
+  textColor = themeVar('textPrimary', grey.m700),
   disabled,
   onChange,
   tabIndex,
@@ -95,9 +75,10 @@ const Checkbox = ({
 }) => {
   const [focused, setFocused] = useState(false);
 
-  const shade = getColor(color);
+  const { isDark } = useDarkMode();
+  const shade = getShades(theme ?? color, isDark) ?? getShades(blue, isDark);
   const innerShade = innerShadeOverride ?? shade?.m500 ?? blue.m500;
-  const outerShade = outerShadeOverride ?? shade?.m600 ?? blue.m600;
+  const outerShade = outerShadeOverride ?? (isDark ? shade.accent : shade.m600) ?? blue.m600;
   const lastKeyPressRef = useRef(0);
 
   const changeHandler = (e) => onChange?.(e.target.checked);
@@ -155,7 +136,9 @@ Checkbox.propTypes = {
   label: PropTypes.string,
   /** Controlled checked state */
   value: PropTypes.bool,
-  /** Color theme key for the checkbox accent. Defaults to 'blue' */
+  /** Accent color: a palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  /** Alias of `theme`, which takes precedence */
   color: PropTypes.string,
   /** Color of the label text */
   textColor: PropTypes.string,

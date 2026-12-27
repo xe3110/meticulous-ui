@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import violet from '../src/colors/violet';
-import cider from '../src/colors/cider';
-import deepOrange from '../src/colors/deepOrange';
-import yellow from '../src/colors/yellow';
-import black from '../src/colors/black';
+import { black, blueGray, cider, deepOrange, surface, violet, yellow } from './palettes';
 import white from '../src/colors/white';
 
 import setLocalStorage from '../src/utils/setLocalStorage';
@@ -34,7 +29,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -94,8 +89,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -234,7 +229,7 @@ const SetLocalStoragePage = () => {
     <StoryPage $bg={violet.m50}>
       <MaxWidth>
         <Card $accent={violet.m500}>
-          <CardHeader $bg={white} $border={violet.m100}>
+          <CardHeader $bg={surface} $border={violet.m100}>
             <div>
               <FnName $color={violet.m900} $bg={violet.m100}>
                 setLocalStorage
@@ -252,7 +247,7 @@ const SetLocalStoragePage = () => {
               <SectionLabel $color={violet.m700}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={violet.m200}
+                  $color={violet.fill.m200}
                   $focusColor={violet.m500}
                   placeholder='key'
                   value={key}
@@ -260,13 +255,13 @@ const SetLocalStoragePage = () => {
                   style={{ maxWidth: '14rem' }}
                 />
                 <DemoInput
-                  $color={violet.m200}
+                  $color={violet.fill.m200}
                   $focusColor={violet.m500}
                   placeholder='value (JSON or string)'
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                 />
-                <DemoButton $bg={violet.m500} onClick={handleSet} disabled={!key}>
+                <DemoButton $bg={violet.fill.m500} onClick={handleSet} disabled={!key}>
                   Set
                 </DemoButton>
               </DemoRow>
@@ -350,7 +345,7 @@ const GetLocalStoragePage = () => {
     <StoryPage $bg={cider.m50}>
       <MaxWidth>
         <Card $accent={cider.m500}>
-          <CardHeader $bg={white} $border={cider.m100}>
+          <CardHeader $bg={surface} $border={cider.m100}>
             <div>
               <FnName $color={cider.m900} $bg={cider.m100}>
                 getLocalStorage
@@ -368,7 +363,7 @@ const GetLocalStoragePage = () => {
               <SectionLabel $color={cider.m700}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={cider.m200}
+                  $color={cider.fill.m200}
                   $focusColor={cider.m500}
                   placeholder='Enter a localStorage key…'
                   value={key}
@@ -377,7 +372,7 @@ const GetLocalStoragePage = () => {
                     setFetched(false);
                   }}
                 />
-                <DemoButton $bg={cider.m500} onClick={handleGet} disabled={!key}>
+                <DemoButton $bg={cider.fill.m500} onClick={handleGet} disabled={!key}>
                   Get
                 </DemoButton>
               </DemoRow>
@@ -445,7 +440,7 @@ const RemoveLocalStoragePage = () => {
     <StoryPage $bg={deepOrange.m50}>
       <MaxWidth>
         <Card $accent={deepOrange.m500}>
-          <CardHeader $bg={white} $border={deepOrange.m100}>
+          <CardHeader $bg={surface} $border={deepOrange.m100}>
             <div>
               <FnName $color={deepOrange.m900} $bg={deepOrange.m100}>
                 removeLocalStorage
@@ -482,13 +477,13 @@ const RemoveLocalStoragePage = () => {
                   </StorageTable>
                   <DemoRow>
                     <DemoInput
-                      $color={deepOrange.m200}
+                      $color={deepOrange.fill.m200}
                       $focusColor={deepOrange.m500}
                       placeholder='Key to remove…'
                       value={key}
                       onChange={(e) => setKey(e.target.value)}
                     />
-                    <DemoButton $bg={deepOrange.m500} onClick={handleRemove} disabled={!key}>
+                    <DemoButton $bg={deepOrange.fill.m500} onClick={handleRemove} disabled={!key}>
                       Remove
                     </DemoButton>
                   </DemoRow>
@@ -552,7 +547,7 @@ const SetSessionStoragePage = () => {
     <StoryPage $bg={yellow.m50}>
       <MaxWidth>
         <Card $accent={yellow.m700}>
-          <CardHeader $bg={white} $border={yellow.m100}>
+          <CardHeader $bg={surface} $border={yellow.m100}>
             <div>
               <FnName $color={yellow.m900} $bg={yellow.m100}>
                 setSessionStorage
@@ -570,7 +565,7 @@ const SetSessionStoragePage = () => {
               <SectionLabel $color={yellow.m800}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={yellow.m300}
+                  $color={yellow.fill.m300}
                   $focusColor={yellow.m700}
                   placeholder='key'
                   value={key}
@@ -578,13 +573,13 @@ const SetSessionStoragePage = () => {
                   style={{ maxWidth: '14rem' }}
                 />
                 <DemoInput
-                  $color={yellow.m300}
+                  $color={yellow.fill.m300}
                   $focusColor={yellow.m700}
                   placeholder='value (JSON or string)'
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                 />
-                <DemoButton $bg={yellow.m700} onClick={handleSet} disabled={!key}>
+                <DemoButton $bg={yellow.fill.m700} onClick={handleSet} disabled={!key}>
                   Set
                 </DemoButton>
               </DemoRow>
@@ -667,7 +662,7 @@ const GetSessionStoragePage = () => {
     <StoryPage $bg={black.m50}>
       <MaxWidth>
         <Card $accent={black.m600}>
-          <CardHeader $bg={white} $border={black.m100}>
+          <CardHeader $bg={surface} $border={black.m100}>
             <div>
               <FnName $color={black.m800} $bg={black.m100}>
                 getSessionStorage
@@ -685,7 +680,7 @@ const GetSessionStoragePage = () => {
               <SectionLabel $color={black.m600}>Demo</SectionLabel>
               <DemoRow>
                 <DemoInput
-                  $color={black.m200}
+                  $color={black.fill.m200}
                   $focusColor={black.m500}
                   placeholder='Enter a sessionStorage key…'
                   value={key}
@@ -694,7 +689,7 @@ const GetSessionStoragePage = () => {
                     setFetched(false);
                   }}
                 />
-                <DemoButton $bg={black.m600} onClick={handleGet} disabled={!key}>
+                <DemoButton $bg={black.fill.m600} onClick={handleGet} disabled={!key}>
                   Get
                 </DemoButton>
               </DemoRow>
@@ -774,7 +769,7 @@ const ClearStoragePage = () => {
     <StoryPage $bg={blueGray.m50}>
       <MaxWidth>
         <Card $accent={blueGray.m500}>
-          <CardHeader $bg={white} $border={blueGray.m100}>
+          <CardHeader $bg={surface} $border={blueGray.m100}>
             <div>
               <FnName $color={blueGray.m900} $bg={blueGray.m100}>
                 clearStorage
@@ -791,10 +786,10 @@ const ClearStoragePage = () => {
             <div>
               <SectionLabel $color={blueGray.m700}>Demo</SectionLabel>
               <DemoRow style={{ marginBottom: '1.6rem' }}>
-                <DemoButton $bg={blueGray.m400} onClick={seed}>
+                <DemoButton $bg={blueGray.fill.m400} onClick={seed}>
                   Seed sample data
                 </DemoButton>
-                <DemoButton $bg={blueGray.m700} onClick={handleClear} disabled={total === 0}>
+                <DemoButton $bg={blueGray.fill.m700} onClick={handleClear} disabled={total === 0}>
                   Clear all storage
                 </DemoButton>
               </DemoRow>

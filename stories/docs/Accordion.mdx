@@ -56,6 +56,12 @@ Set `allowMultiple` to `true` to let more than one panel be open at the same tim
 
 <Canvas of={AccordionStories.SingleItem} />
 
+## Dark
+
+`activeBackground` and `itemBackground` are used as given in both modes, so pass dark colors along with `isDark`.
+
+<Canvas of={AccordionStories.Dark} />
+
 ## Props
 
 <table>
@@ -210,7 +216,7 @@ Set `allowMultiple` to `true` to let more than one panel be open at the same tim
       </td>
       <td>
         Background of every resting (closed) item. Defaults to <code>'#fff'</code> — pass any
-        palette token e.g. <code>indigo.m50</code> or <code>blueGray.m800</code> for dark mode
+        palette token e.g. <code>indigo.m50</code>
       </td>
     </tr>
     <tr>
@@ -225,6 +231,19 @@ Set `allowMultiple` to `true` to let more than one panel be open at the same tim
       </td>
       <td>
         Border color for all items — use a dark palette token e.g. <code>blueGray.m600</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

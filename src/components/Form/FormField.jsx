@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { styled, keyframes } from 'styled-components';
 import red from '../../colors/red';
+import { themeVar } from '../../tokens/theme';
 
 const shake = keyframes`
   0%   { transform: translateX(0); }
@@ -37,13 +38,13 @@ const Label = styled.label`
 `;
 
 const Required = styled.span`
-  color: ${red.m600};
+  color: ${themeVar('danger', red.m600)};
   vertical-align: super;
 `;
 
 const ErrorText = styled.span`
   font-size: 1.4rem;
-  color: red;
+  color: ${themeVar('danger', 'red')};
 `;
 
 const FormFieldInner = forwardRef(

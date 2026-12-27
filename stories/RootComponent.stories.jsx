@@ -2,6 +2,7 @@ import RootComponent from '../src/components/RootComponent/RootComponent';
 import Button from '../src/components/Button/Button';
 import { H4 } from '../src/components/Typography/Headings';
 import P from '../src/components/Typography/P';
+import { isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Foundation/RootComponent',
@@ -26,6 +27,7 @@ const App = () => (
       },
     },
   },
+  argTypes: { isDark: isDarkArgType },
 };
 
 export const Default = {
@@ -69,3 +71,14 @@ const App = () => (
     </RootComponent>
   ),
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import RootComponent from 'meticulous-ui/components/RootComponent';
+
+const App = () => (
+  <RootComponent isDark>{/* every component in here is dark */}</RootComponent>
+);
+`
+);

@@ -6,7 +6,7 @@ import * as SidebarStories from '../Sidebar.stories';
 
 # Sidebar
 
-A minimal sidebar navigation component. Supports light and dark themes, collapsible icon-only mode, nested nav sections with badges, and pinned bottom actions. Can be imported as `meticulous-ui/components/Sidebar`.
+A minimal sidebar navigation component. Supports palette themes, light and dark modes, collapsible icon-only mode, nested nav sections with badges, and pinned bottom actions. Can be imported as `meticulous-ui/components/Sidebar`.
 
 ## Light – Expanded
 
@@ -26,11 +26,23 @@ Icon-only mode. Pass `collapsed={true}` to render a narrow sidebar showing only 
 
 <Canvas of={SidebarStories.DarkCollapsed} />
 
-## Interactive (toggle theme + collapse)
+## Themes
+
+`theme` takes the same palettes as every other component. It colors the active item, badges and dividers, and works in both modes.
+
+<Canvas of={SidebarStories.Themes} />
+
+<Canvas of={SidebarStories.DarkThemes} />
+
+## Interactive (toggle mode + collapse)
 
 <Canvas of={SidebarStories.Toggleable} />
 
 <Controls of={SidebarStories.Toggleable} />
+
+## Migrating from `theme='dark'`
+
+`theme` used to be `'light'` or `'dark'`. Those values still work, but use `isDark` instead.
 
 ## Props
 
@@ -177,12 +189,26 @@ Icon-only mode. Pass `collapsed={true}` to render a narrow sidebar showing only 
         <code>theme</code>
       </td>
       <td>
-        <code>'light' | 'dark'</code>
+        <code>string | object</code>
+      </td>
+      <td>—</td>
+      <td>
+        Accent for active items, badges and dividers: a palette name or palette object. Neutral grey
+        when omitted
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
       </td>
       <td>
-        <code>'light'</code>
+        <code>boolean</code>
       </td>
-      <td>Color scheme for the entire sidebar</td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

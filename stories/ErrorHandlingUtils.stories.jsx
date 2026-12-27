@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import red from '../src/colors/red';
-import orange from '../src/colors/orange';
-import teal from '../src/colors/teal';
-import indigo from '../src/colors/indigo';
-import green from '../src/colors/green';
+import { blueGray, green, indigo, orange, red, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 import logError from '../src/utils/logError';
@@ -33,7 +28,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -93,8 +88,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -204,7 +199,7 @@ const LogErrorPage = () => {
     <StoryPage $bg={red.m50}>
       <MaxWidth>
         <Card $accent={red.m500}>
-          <CardHeader $bg={white} $border={red.m100}>
+          <CardHeader $bg={surface} $border={red.m100}>
             <div>
               <FnName $color={red.m900} $bg={red.m100}>
                 logError
@@ -223,10 +218,10 @@ const LogErrorPage = () => {
                 Demo — check the browser console after clicking
               </SectionLabel>
               <DemoRow>
-                <DemoButton $bg={red.m500} onClick={() => trigger('error')}>
+                <DemoButton $bg={red.fill.m500} onClick={() => trigger('error')}>
                   Log Error object
                 </DemoButton>
-                <DemoButton $bg={red.m700} onClick={() => trigger('string')}>
+                <DemoButton $bg={red.fill.m700} onClick={() => trigger('string')}>
                   Log string error
                 </DemoButton>
               </DemoRow>
@@ -283,7 +278,7 @@ const CaptureExceptionPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 captureException
@@ -301,10 +296,10 @@ const CaptureExceptionPage = () => {
             <div>
               <SectionLabel $color={orange.m700}>Demo — captured entries appear below</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={orange.m500} onClick={() => trigger('error')}>
+                <DemoButton $bg={orange.fill.m500} onClick={() => trigger('error')}>
                   Capture Error object
                 </DemoButton>
-                <DemoButton $bg={orange.m700} onClick={() => trigger('string')}>
+                <DemoButton $bg={orange.fill.m700} onClick={() => trigger('string')}>
                   Capture string error
                 </DemoButton>
               </DemoRow>
@@ -381,7 +376,7 @@ const SafeJSONParsePage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div>
               <FnName $color={teal.m900} $bg={teal.m100}>
                 safeJSONParse
@@ -430,7 +425,7 @@ const SafeJSONParsePage = () => {
               </div>
               <DemoRow style={{ marginBottom: '1rem', flexWrap: 'wrap' }}>
                 {PARSE_EXAMPLES.map(({ label, input: ex }) => (
-                  <DemoButton key={label} $bg={teal.m500} onClick={() => setInput(ex)}>
+                  <DemoButton key={label} $bg={teal.fill.m500} onClick={() => setInput(ex)}>
                     {label}
                   </DemoButton>
                 ))}
@@ -496,7 +491,7 @@ const SafeJSONStringifyPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 safeJSONStringify
@@ -513,13 +508,13 @@ const SafeJSONStringifyPage = () => {
             <div>
               <SectionLabel $color={indigo.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={indigo.m500} onClick={() => run('valid')}>
+                <DemoButton $bg={indigo.fill.m500} onClick={() => run('valid')}>
                   Valid object
                 </DemoButton>
-                <DemoButton $bg={indigo.m700} onClick={() => run('circular')}>
+                <DemoButton $bg={indigo.fill.m700} onClick={() => run('circular')}>
                   Circular reference
                 </DemoButton>
-                <DemoButton $bg={blueGray.m500} onClick={() => run('undefined')}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={() => run('undefined')}>
                   undefined value
                 </DemoButton>
               </DemoRow>
@@ -590,7 +585,7 @@ const FallbackPage = () => {
     <StoryPage $bg={green.m50}>
       <MaxWidth>
         <Card $accent={green.m500}>
-          <CardHeader $bg={white} $border={green.m100}>
+          <CardHeader $bg={surface} $border={green.m100}>
             <div>
               <FnName $color={green.m900} $bg={green.m100}>
                 fallback
@@ -626,7 +621,7 @@ const FallbackPage = () => {
                         padding: '1rem 1.4rem',
                         borderRadius: 8,
                         cursor: 'pointer',
-                        background: isSelected ? green.m100 : white,
+                        background: isSelected ? green.m100 : surface,
                         border: `2px solid ${isSelected ? green.m400 : green.m100}`,
                         transition: 'background 0.15s, border-color 0.15s',
                       }}

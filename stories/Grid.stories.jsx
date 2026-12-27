@@ -1,5 +1,6 @@
 import Grid, { GridItem } from '../src/components/Grid/Grid';
 import { blue, green, purple, orange, pink, teal, grey } from '../src/colors';
+import { themeVar } from '../src/tokens/theme';
 
 const Cell = ({ children, style }) => (
   <div
@@ -119,7 +120,13 @@ export const FixedColumns = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.4rem', padding: '1rem' }}>
       {[2, 3, 4].map((cols) => (
         <div key={cols}>
-          <p style={{ fontSize: '1.2rem', color: grey.m600, marginBottom: '0.6rem' }}>
+          <p
+            style={{
+              fontSize: '1.2rem',
+              color: themeVar('textSecondary', grey.m600),
+              marginBottom: '0.6rem',
+            }}
+          >
             columns={cols}
           </p>
           <Grid columns={cols} gap='0.75rem'>
@@ -344,13 +351,21 @@ export const Alignment = {
         { label: 'justifyItems: center', props: { justifyItems: 'center' } },
       ].map(({ label, props }) => (
         <div key={label}>
-          <p style={{ fontSize: '1.2rem', color: grey.m600, marginBottom: '0.6rem' }}>{label}</p>
+          <p
+            style={{
+              fontSize: '1.2rem',
+              color: themeVar('textSecondary', grey.m600),
+              marginBottom: '0.6rem',
+            }}
+          >
+            {label}
+          </p>
           <Grid
             columns={3}
             gap='0.75rem'
             {...props}
             style={{
-              backgroundColor: grey.m100,
+              backgroundColor: themeVar('surfaceMuted', grey.m100),
               borderRadius: '0.5rem',
               padding: '0.75rem',
               minHeight: '6rem',

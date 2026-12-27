@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import indigo from '../src/colors/indigo';
-import blue from '../src/colors/blue';
-import teal from '../src/colors/teal';
-import amber from '../src/colors/amber';
-import green from '../src/colors/green';
-import deepOrange from '../src/colors/deepOrange';
-import lightBlue from '../src/colors/lightBlue';
-import orange from '../src/colors/orange';
-import red from '../src/colors/red';
+import {
+  amber,
+  blue,
+  blueGray,
+  deepOrange,
+  green,
+  indigo,
+  lightBlue,
+  orange,
+  red,
+  surface,
+  teal,
+} from './palettes';
 import white from '../src/colors/white';
 
 import trackEvent from '../src/utils/trackEvent';
@@ -41,7 +44,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -101,8 +104,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -181,17 +184,20 @@ const TrackEventDemo = () => {
     <DemoBox $bg={indigo.m50}>
       <Row>
         <Btn
-          $bg={indigo.m600}
+          $bg={indigo.fill.m600}
           onClick={() => fire('button_click', { id: 'cta', label: 'Sign Up' })}
         >
           Track button_click
         </Btn>
-        <Btn $bg={indigo.m400} onClick={() => fire('purchase', { item: 'Pro Plan', amount: 49 })}>
+        <Btn
+          $bg={indigo.fill.m400}
+          onClick={() => fire('purchase', { item: 'Pro Plan', amount: 49 })}
+        >
           Track purchase
         </Btn>
       </Row>
       {result && (
-        <JsonOut $bg={white} $border={indigo.m100} $color={indigo.m800}>
+        <JsonOut $bg={surface} $border={indigo.m100} $color={indigo.m800}>
           {JSON.stringify(result, null, 2)}
         </JsonOut>
       )}
@@ -203,7 +209,7 @@ const TrackEventPage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <FnName $color={indigo.m900} $bg={indigo.m100}>
               trackEvent
@@ -261,13 +267,13 @@ const TrackPageViewDemo = () => {
     <DemoBox $bg={blue.m50}>
       <Row>
         {paths.map((p) => (
-          <Btn key={p} $bg={blue.m600} onClick={() => setResult(trackPageView(p))}>
+          <Btn key={p} $bg={blue.fill.m600} onClick={() => setResult(trackPageView(p))}>
             {p}
           </Btn>
         ))}
       </Row>
       {result && (
-        <JsonOut $bg={white} $border={blue.m100} $color={blue.m800}>
+        <JsonOut $bg={surface} $border={blue.m100} $color={blue.m800}>
           {JSON.stringify(result, null, 2)}
         </JsonOut>
       )}
@@ -279,7 +285,7 @@ const TrackPageViewPage = () => (
   <StoryPage $bg={blue.m50}>
     <MaxWidth>
       <Card $accent={blue.m500}>
-        <CardHeader $bg={white} $border={blue.m100}>
+        <CardHeader $bg={surface} $border={blue.m100}>
           <div>
             <FnName $color={blue.m900} $bg={blue.m100}>
               trackPageView
@@ -348,13 +354,13 @@ const MeasurePerformanceDemo = () => {
     <DemoBox $bg={teal.m50}>
       <Row>
         {['first-paint', 'api-call', 'render'].map((m) => (
-          <Btn key={m} $bg={teal.m600} onClick={() => run(m)}>
+          <Btn key={m} $bg={teal.fill.m600} onClick={() => run(m)}>
             Measure "{m}"
           </Btn>
         ))}
       </Row>
       {result && (
-        <JsonOut $bg={white} $border={teal.m100} $color={teal.m800}>
+        <JsonOut $bg={surface} $border={teal.m100} $color={teal.m800}>
           {JSON.stringify(result, null, 2)}
         </JsonOut>
       )}
@@ -366,7 +372,7 @@ const MeasurePerformancePage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               measurePerformance
@@ -446,7 +452,7 @@ const FeatureGateDemo = () => {
       <Row style={{ flexWrap: 'wrap' }}>
         {Object.entries(flags).map(([flag, enabled]) => (
           <div key={flag} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-            <Btn $bg={enabled ? amber.m700 : blueGray.m400} onClick={() => toggle(flag)}>
+            <Btn $bg={enabled ? amber.fill.m700 : blueGray.fill.m400} onClick={() => toggle(flag)}>
               {flag}
             </Btn>
             <Tag
@@ -466,7 +472,7 @@ const FeatureGatePage = () => (
   <StoryPage $bg={amber.m50}>
     <MaxWidth>
       <Card $accent={amber.m700}>
-        <CardHeader $bg={white} $border={amber.m200}>
+        <CardHeader $bg={surface} $border={amber.m200}>
           <div>
             <FnName $color={amber.m900} $bg={amber.m200}>
               featureGate
@@ -533,7 +539,7 @@ const PermissionGuardDemo = () => {
         {allRoles.map((r) => (
           <Btn
             key={r}
-            $bg={activeRoles.includes(r) ? green.m600 : blueGray.m300}
+            $bg={activeRoles.includes(r) ? green.fill.m600 : blueGray.m300}
             onClick={() => toggle(r)}
           >
             {r}
@@ -561,7 +567,7 @@ const PermissionGuardPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <FnName $color={green.m900} $bg={green.m100}>
               permissionGuard
@@ -624,26 +630,26 @@ const AuditLogDemo = () => {
     <DemoBox $bg={deepOrange.m50}>
       <Row>
         <Btn
-          $bg={deepOrange.m600}
+          $bg={deepOrange.fill.m600}
           onClick={() => fire('user.login', { userId: 'u_42', ip: '192.168.1.1' })}
         >
           user.login
         </Btn>
         <Btn
-          $bg={deepOrange.m400}
+          $bg={deepOrange.fill.m400}
           onClick={() => fire('record.delete', { recordId: 'r_7', table: 'orders' })}
         >
           record.delete
         </Btn>
         <Btn
-          $bg={deepOrange.m800}
+          $bg={deepOrange.fill.m800}
           onClick={() => fire('settings.update', { field: 'email', before: 'a@b.com' })}
         >
           settings.update
         </Btn>
       </Row>
       {entries.map((e, i) => (
-        <JsonOut key={i} $bg={white} $border={deepOrange.m100} $color={deepOrange.m800}>
+        <JsonOut key={i} $bg={surface} $border={deepOrange.m100} $color={deepOrange.m800}>
           {JSON.stringify(e, null, 2)}
         </JsonOut>
       ))}
@@ -655,7 +661,7 @@ const AuditLogPage = () => (
   <StoryPage $bg={deepOrange.m50}>
     <MaxWidth>
       <Card $accent={deepOrange.m500}>
-        <CardHeader $bg={white} $border={deepOrange.m100}>
+        <CardHeader $bg={surface} $border={deepOrange.m100}>
           <div>
             <FnName $color={deepOrange.m900} $bg={deepOrange.m100}>
               auditLog
@@ -720,20 +726,20 @@ const LogInfoDemo = () => {
     <DemoBox $bg={lightBlue.m50}>
       <Row>
         <Btn
-          $bg={lightBlue.m600}
+          $bg={lightBlue.fill.m600}
           onClick={() => fire('User signed in', { userId: 'u_1', method: 'oauth' })}
         >
           User signed in
         </Btn>
         <Btn
-          $bg={lightBlue.m400}
+          $bg={lightBlue.fill.m400}
           onClick={() => fire('Cache hit', { key: 'products:list', age: 42 })}
         >
           Cache hit
         </Btn>
       </Row>
       {entries.map((e, i) => (
-        <JsonOut key={i} $bg={white} $border={lightBlue.m100} $color={lightBlue.m800}>
+        <JsonOut key={i} $bg={surface} $border={lightBlue.m100} $color={lightBlue.m800}>
           {JSON.stringify(e, null, 2)}
         </JsonOut>
       ))}
@@ -745,7 +751,7 @@ const LogInfoPage = () => (
   <StoryPage $bg={lightBlue.m50}>
     <MaxWidth>
       <Card $accent={lightBlue.m500}>
-        <CardHeader $bg={white} $border={lightBlue.m100}>
+        <CardHeader $bg={surface} $border={lightBlue.m100}>
           <div>
             <FnName $color={lightBlue.m900} $bg={lightBlue.m100}>
               logInfo
@@ -803,20 +809,20 @@ const LogWarnDemo = () => {
     <DemoBox $bg={orange.m50}>
       <Row>
         <Btn
-          $bg={orange.m600}
+          $bg={orange.fill.m600}
           onClick={() => fire('Slow query detected', { duration: 2300, table: 'events' })}
         >
           Slow query
         </Btn>
         <Btn
-          $bg={orange.m400}
+          $bg={orange.fill.m400}
           onClick={() => fire('Deprecation: use v2 API', { endpoint: '/api/v1/users' })}
         >
           Deprecation
         </Btn>
       </Row>
       {entries.map((e, i) => (
-        <JsonOut key={i} $bg={white} $border={orange.m100} $color={orange.m800}>
+        <JsonOut key={i} $bg={surface} $border={orange.m100} $color={orange.m800}>
           {JSON.stringify(e, null, 2)}
         </JsonOut>
       ))}
@@ -828,7 +834,7 @@ const LogWarnPage = () => (
   <StoryPage $bg={orange.m50}>
     <MaxWidth>
       <Card $accent={orange.m600}>
-        <CardHeader $bg={white} $border={orange.m100}>
+        <CardHeader $bg={surface} $border={orange.m100}>
           <div>
             <FnName $color={orange.m900} $bg={orange.m100}>
               logWarn
@@ -882,7 +888,7 @@ const CaptureExceptionDemo = () => {
   return (
     <DemoBox $bg={red.m50}>
       <Row>
-        <Btn $bg={red.m500} onClick={() => fire(new Error('Network timeout after 5000ms'))}>
+        <Btn $bg={red.fill.m500} onClick={() => fire(new Error('Network timeout after 5000ms'))}>
           Error object
         </Btn>
         <Btn $bg={red.m300} onClick={() => fire('Unexpected null reference')}>
@@ -890,7 +896,7 @@ const CaptureExceptionDemo = () => {
         </Btn>
       </Row>
       {entries.map((e, i) => (
-        <JsonOut key={i} $bg={white} $border={red.m100} $color={red.m800}>
+        <JsonOut key={i} $bg={surface} $border={red.m100} $color={red.m800}>
           {JSON.stringify(e, null, 2)}
         </JsonOut>
       ))}
@@ -902,7 +908,7 @@ const CaptureExceptionPage = () => (
   <StoryPage $bg={red.m50}>
     <MaxWidth>
       <Card $accent={red.m500}>
-        <CardHeader $bg={white} $border={red.m100}>
+        <CardHeader $bg={surface} $border={red.m100}>
           <div>
             <FnName $color={red.m900} $bg={red.m100}>
               captureException

@@ -5,7 +5,7 @@ const trapFocus = (element) => {
   const el = element?.current ?? element;
   if (!el) return () => {};
 
-  const focusable = () => [...el.querySelectorAll(FOCUSABLE)];
+  const focusable = () => [...el.querySelectorAll(FOCUSABLE)].filter((item) => item.tabIndex >= 0);
 
   const handler = (e) => {
     if (e.key !== 'Tab') return;

@@ -4,6 +4,8 @@ import Carousel from '../src/components/Carousel';
 import Image from '../src/components/Image';
 import grey from '../src/colors/grey';
 import white from '../src/colors/white';
+import { themeVar } from '../src/tokens/theme';
+import { isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Molecules/Carousel',
@@ -41,6 +43,7 @@ const Example = () => (
     },
   },
   argTypes: {
+    isDark: isDarkArgType,
     data: {
       description: 'Array of items to render in the carousel.',
     },
@@ -222,13 +225,21 @@ export const CardCarousel = () => (
             style={{
               padding: '20px 24px',
               borderRadius: 12,
-              background: white,
+              background: themeVar('surface', white),
               boxShadow: '0 2px 12px rgba(0,0,0,0.10)',
               height: 120,
             }}
           >
             <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>{card.title}</p>
-            <p style={{ margin: '8px 0 0', fontSize: 13, color: grey.m700 }}>{card.description}</p>
+            <p
+              style={{
+                margin: '8px 0 0',
+                fontSize: 13,
+                color: themeVar('textSecondary', grey.m700),
+              }}
+            >
+              {card.description}
+            </p>
           </div>
         </div>
       )}
@@ -298,11 +309,31 @@ export const TestimonialCarousel = () => (
       visibleSlides={1}
       renderCarousel={(item) => (
         <div key={item.id} style={{ padding: '0 8px' }}>
-          <div style={{ padding: '24px 28px', borderRadius: 16, background: grey.m100 }}>
-            <p style={{ margin: 0, fontStyle: 'italic', fontSize: 15, color: grey.m800 }}>
+          <div
+            style={{
+              padding: '24px 28px',
+              borderRadius: 16,
+              background: themeVar('surfaceMuted', grey.m100),
+            }}
+          >
+            <p
+              style={{
+                margin: 0,
+                fontStyle: 'italic',
+                fontSize: 15,
+                color: themeVar('textPrimary', grey.m800),
+              }}
+            >
               "{item.quote}"
             </p>
-            <p style={{ margin: '12px 0 0', fontSize: 12, fontWeight: 600, color: grey.m500 }}>
+            <p
+              style={{
+                margin: '12px 0 0',
+                fontSize: 12,
+                fontWeight: 600,
+                color: themeVar('textSecondary', grey.m500),
+              }}
+            >
               — {item.author}
             </p>
           </div>
@@ -617,7 +648,14 @@ Loop.parameters = {
 
 export const DragToSlide = () => (
   <div style={{ maxWidth: 560, width: '100%', margin: '0 auto' }}>
-    <p style={{ textAlign: 'center', fontSize: 13, color: grey.m500, marginBottom: 12 }}>
+    <p
+      style={{
+        textAlign: 'center',
+        fontSize: 13,
+        color: themeVar('textSecondary', grey.m500),
+        marginBottom: 12,
+      }}
+    >
       Click and drag the image left or right to navigate
     </p>
     <Carousel
@@ -672,7 +710,14 @@ DragToSlide.parameters = {
 
 export const LiveDrag = () => (
   <div style={{ maxWidth: 560, width: '100%', margin: '0 auto' }}>
-    <p style={{ textAlign: 'center', fontSize: 13, color: grey.m500, marginBottom: 12 }}>
+    <p
+      style={{
+        textAlign: 'center',
+        fontSize: 13,
+        color: themeVar('textSecondary', grey.m500),
+        marginBottom: 12,
+      }}
+    >
       Drag or swipe — the slide follows your pointer in real-time
     </p>
     <Carousel
@@ -740,15 +785,15 @@ export const ExternalControl = () => {
           marginBottom: 12,
           padding: '8px 12px',
           borderRadius: 8,
-          background: grey.m100,
+          background: themeVar('surfaceMuted', grey.m100),
           fontSize: 13,
-          color: grey.m700,
+          color: themeVar('textSecondary', grey.m700),
         }}
       >
         <span>
           Slide <strong>{currentSlide + 1}</strong> of {images.length}
         </span>
-        <span style={{ color: grey.m400 }}>onSlideChange is firing</span>
+        <span style={{ color: themeVar('textSecondary', grey.m400) }}>onSlideChange is firing</span>
       </div>
       <Carousel
         defaultIndex={1}
@@ -805,3 +850,14 @@ const ExternalControl = () => {
     },
   },
 };
+
+export const Dark = darkStory(
+  CardCarousel,
+  `
+import Carousel from 'meticulous-ui/components/Carousel';
+
+const App = () => (
+  <Carousel isDark data={slides} renderCarousel={renderSlide} />
+);
+`
+);

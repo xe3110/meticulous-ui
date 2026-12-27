@@ -58,6 +58,12 @@ When `isFullOnMobile` is set, the modal fills the screen width on viewports ≤ 
 
 <Canvas of={ModalStories.FullOnMobile} />
 
+## Dark
+
+Components inside a dark modal are dark too.
+
+<Canvas of={ModalStories.Dark} />
+
 ## Props
 
 <table>
@@ -190,6 +196,29 @@ When `isFullOnMobile` is set, the modal fills the screen width on viewports ≤ 
         On viewports ≤ 640 px the modal fills the screen width and slides up from the bottom with a
         spring animation. Closing slides it back down before unmounting. Desktop behaviour is
         unchanged.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>theme</code>
+      </td>
+      <td>
+        <code>string | object</code>
+      </td>
+      <td>—</td>
+      <td>Accent for the header line and close button focus ring</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

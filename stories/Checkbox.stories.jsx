@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Checkbox from '../src/components/Input/Checkbox';
 import grey from '../src/colors/grey';
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 export default {
   title: 'Atoms/Checkbox',
@@ -22,30 +23,14 @@ export default {
               setVal(val);
             };
 
-            return <Checkbox value={val} color='blue' textColor={grey.m700} label='Click Please' onChange={onChange} />;
+            return <Checkbox value={val} theme='blue' textColor={grey.m700} label='Click Please' onChange={onChange} />;
           };
         `,
       },
     },
   },
   argTypes: {
-    color: {
-      description: 'Color theme key for the checkbox accent',
-      control: 'select',
-      options: [
-        'blue',
-        'green',
-        'red',
-        'yellow',
-        'orange',
-        'black',
-        'grey',
-        'violet',
-        'teal',
-        'purple',
-        'pink',
-      ],
-    },
+    theme: themeArgType,
     label: {
       description: 'Text label rendered next to the checkbox',
       control: 'text',
@@ -83,7 +68,7 @@ const CbWrapper = ({ clr, params = {} }) => {
   };
 
   return (
-    <Checkbox color={clr} value={val} label={`${clr} color`} {...params} onChange={onChange} />
+    <Checkbox theme={clr} value={val} label={`${clr} color`} {...params} onChange={onChange} />
   );
 };
 
@@ -99,12 +84,12 @@ export const MultipleColors = {
 import { useState } from 'react';
 import Checkbox from 'meticulous-ui/components/Input/Checkbox';
 
-const COLORS = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const COLORS = ${THEMES_SOURCE};
 
 const ColorCheckbox = ({ color }) => {
   const [val, setVal] = useState(false);
   return (
-    <Checkbox color={color} value={val} label={\`\${color} color\`} onChange={setVal} />
+    <Checkbox theme={color} value={val} label={\`\${color} color\`} onChange={setVal} />
   );
 };
 
@@ -122,19 +107,7 @@ const MultipleColors = () => (
   render: () => {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-        {[
-          'blue',
-          'green',
-          'red',
-          'yellow',
-          'orange',
-          'black',
-          'grey',
-          'violet',
-          'teal',
-          'purple',
-          'pink',
-        ].map((clr) => (
+        {THEMES.map((clr) => (
           <CbWrapper key={clr} {...{ clr }} />
         ))}
       </div>
@@ -200,6 +173,5 @@ Default.storyName = 'Checkbox';
 Default.args = {
   value: false,
   label: 'Click me',
-  color: 'blue',
-  textColor: grey.m700,
+  theme: 'blue',
 };

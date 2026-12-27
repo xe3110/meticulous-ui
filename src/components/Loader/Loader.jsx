@@ -1,33 +1,14 @@
-import { MEDIUM, BLUE, SIZE, THEME_SHADE, ANIMATION_DELAYS } from './constants';
+import { MEDIUM, BLUE, SIZE, THEME_SHADE, THEME_SHADE_DARK, ANIMATION_DELAYS } from './constants';
 import PropTypes from 'prop-types';
 import { styled, keyframes, css } from 'styled-components';
 import blue from '../../colors/blue';
-import green from '../../colors/green';
-import red from '../../colors/red';
-import yellow from '../../colors/yellow';
-import orange from '../../colors/orange';
-import black from '../../colors/black';
-import grey from '../../colors/grey';
-import violet from '../../colors/violet';
-import teal from '../../colors/teal';
-import purple from '../../colors/purple';
-import pink from '../../colors/pink';
+import getPalette from '../../tokens/getPalette';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 
-const COLOR_SHADE_MAP = {
-  blue,
-  green,
-  red,
-  yellow,
-  orange,
-  black,
-  grey,
-  violet,
-  teal,
-  purple,
-  pink,
+const getTheme = (theme) => {
+  const palette = getPalette(theme);
+  return palette?.m500 ? palette : blue;
 };
-
-const getTheme = (clr) => COLOR_SHADE_MAP[clr] ?? blue;
 
 const pulse = keyframes`
   0% {
@@ -91,14 +72,16 @@ const Dot = styled.span`
 `;
 
 const Loader = ({ size = MEDIUM, theme = BLUE, isBounce, isMini, isMiniDark, ...rest }) => {
+  const { isDark } = useDarkMode();
+  const themeShades = isDark ? THEME_SHADE_DARK : THEME_SHADE;
   const { dot, gap } = SIZE[size] || SIZE[MEDIUM];
   const colorPallette = getTheme(theme);
   const delays = ANIMATION_DELAYS;
   const shades = isMiniDark
-    ? THEME_SHADE.slice(2, 6)
+    ? themeShades.slice(2, 6)
     : isMini
-      ? THEME_SHADE.slice(0, 3)
-      : THEME_SHADE;
+      ? themeShades.slice(0, 3)
+      : themeShades;
   const colors = shades.map((shade) => colorPallette[shade] ?? colorPallette.m500);
   const dots = delays.map(() => dot);
 
@@ -131,8 +114,8 @@ const Loader = ({ size = MEDIUM, theme = BLUE, isBounce, isMini, isMiniDark, ...
 Loader.propTypes = {
   /** Loader size: `'small'`, `'medium'`, or `'large'`. Defaults to `'medium'` */
   size: PropTypes.string,
-  /** Color theme key. Defaults to `'blue'` */
-  theme: PropTypes.string,
+  /** Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Switches dots to a bounce animation instead of fade */
   isBounce: PropTypes.bool,
   /** Renders a compact 3-dot variant */

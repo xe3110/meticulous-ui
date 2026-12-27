@@ -2,7 +2,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useMemo, useCallba
 import PropTypes from 'prop-types';
 import grey from '../../colors/grey';
 import MenuItem from '../MenuItem/MenuItem';
-import colors from '../../colors/colorMap';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 import blue from '../../colors/blue';
 import Spinner from '../Spinner/Spinner';
 import { styled, css, keyframes } from 'styled-components';
@@ -11,6 +13,9 @@ import ChevronDown from '../Icons/ChevronDown';
 import Search from '../Icons/Search';
 import { DEFAULT_BORDER } from './constants';
 import white from '../../colors/white';
+
+const TEXT = themeVar('textPrimary', grey.m700);
+const MUTED = themeVar('textSecondary', grey.m500);
 
 const rotate = keyframes`
   from {
@@ -31,7 +36,12 @@ const reverse = keyframes`
 `;
 
 const DropdownWrapper = styled.div`
-  max-width: ${({ $width }) => $width};
+  ${({ $scope }) => $scope}
+  /* width plus the box's padding and border, so neighbours never overlap it */
+  width: calc(${({ $width }) => $width} + 1.92rem + 2px);
+  max-width: 100%;
+  flex-shrink: ${({ $width }) => (String($width).includes('%') ? 1 : 0)};
+  box-sizing: border-box;
   position: relative;
   outline: none;
 
@@ -51,8 +61,9 @@ const DropdownWrapper = styled.div`
 `;
 
 const Box = styled.div`
-  height: 3.2rem;
-  width: ${({ $width }) => $width};
+  box-sizing: border-box;
+  height: calc(4.48rem + 2px);
+  width: 100%;
   border-radius: 0.96rem;
   border: ${({ $isOpen, $isFocused, $border }) =>
     $isOpen || $isFocused ? `2px solid ${$border}` : `1px solid ${DEFAULT_BORDER}`};
@@ -67,7 +78,7 @@ const PWrapper = styled(P)`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  max-width: calc(${({ $width }) => $width} - 3.2rem);
+  max-width: calc(100% - 3.2rem);
   pointer-events: none;
 `;
 
@@ -77,14 +88,15 @@ const ChevronDownWrapper = styled(ChevronDown)`
 `;
 
 const OptionWrapper = styled.div`
-  border: 1px solid ${grey.m700};
-  width: calc(${({ $width }) => $width} + 1.6rem);
+  border: 1px solid ${themeVar('border', grey.m700)};
+  box-sizing: border-box;
+  width: calc(100% - 0.32rem);
   /* Remove overflow: auto from here */
   display: flex;
   flex-direction: column;
   position: absolute;
   z-index: 1000;
-  background-color: ${white};
+  background-color: ${themeVar('surface', white)};
   left: 0.24rem;
   max-height: 0;
   transition: max-height 0.15s ease-out;
@@ -131,11 +143,11 @@ const SearchContainer = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid ${grey.m300};
-  background: ${white};
+  border-bottom: 1px solid ${themeVar('border', grey.m300)};
+  background: ${themeVar('surface', white)};
 
   &:focus-within {
-    border-bottom-color: ${grey.m500};
+    border-bottom-color: ${themeVar('borderStrong', grey.m500)};
   }
 `;
 
@@ -146,12 +158,12 @@ const SearchInput = styled.input`
   /* Add left padding to make room for the icon */
   padding: 0.8rem 1.2rem 0.8rem 0;
   font-size: 1.92rem;
-  color: ${grey.m700};
+  color: ${themeVar('textPrimary', grey.m700)};
   background: transparent;
   outline: none;
 
   &::placeholder {
-    color: ${grey.m400};
+    color: ${themeVar('textSecondary', grey.m400)};
   }
 `;
 
@@ -198,8 +210,10 @@ const Dropdown = ({
   hasMore = false,
   isLoadingMore = false,
   searchPh = 'Search...',
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [isOpen, setOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [position, setPosition] = useState('bottom');
@@ -380,8 +394,8 @@ const Dropdown = ({
     m50: hoverColor,
     m100: activeColor,
     m200: selectedColor,
-    m500: border,
-  } = colors[theme] ?? blue;
+    accent: border,
+  } = getShades(theme, isDark) ?? getShades(blue, isDark);
 
   const mouseHighlight = (disabled, index) => () => !disabled && setActiveIndex(index);
 
@@ -396,7 +410,8 @@ const Dropdown = ({
       isHighlighted={index === activeIndex}
       key={val}
       id={getOptionId(index)}
-      width={width}
+      width='100%'
+      style={{ boxSizing: 'border-box' }}
       {...{ selectedColor, hoverColor, activeColor }}
     />
   );
@@ -421,72 +436,71 @@ const Dropdown = ({
   };
 
   return (
-    <DropdownWrapper
-      ref={containerRef}
-      $width={width}
-      {...rest}
-      tabIndex={isDisabled || isLoading ? -1 : 0}
-      onKeyDown={handleKeyDown}
-      $isLoading={isLoading}
-      $isDisabled={isDisabled}
-      role='combobox'
-      aria-expanded={isOpen}
-      aria-haspopup='listbox'
-      aria-controls={listboxId}
-      aria-disabled={isDisabled || undefined}
-      aria-activedescendant={activeIndex !== -1 ? getOptionId(activeIndex) : undefined}
-      onFocus={changeFocus(true)}
-      onBlur={handleBlur}
-    >
-      <Box
+    <DarkModeScope value={isDark}>
+      <DropdownWrapper
+        $scope={scope}
+        ref={containerRef}
         $width={width}
-        onClick={toggle}
-        $isOpen={isOpen}
-        $border={border}
-        $isFocused={isFocused && !isOpen}
+        {...rest}
+        tabIndex={isDisabled || isLoading ? -1 : 0}
+        onKeyDown={handleKeyDown}
+        $isLoading={isLoading}
+        $isDisabled={isDisabled}
+        role='combobox'
+        aria-expanded={isOpen}
+        aria-haspopup='listbox'
+        aria-controls={listboxId}
+        aria-disabled={isDisabled || undefined}
+        aria-activedescendant={activeIndex !== -1 ? getOptionId(activeIndex) : undefined}
+        onFocus={changeFocus(true)}
+        onBlur={handleBlur}
       >
-        <PWrapper $width={width} color={!!value ? grey.m700 : grey.m500} size='1.92rem'>
-          {value ? options.find(({ value: opt }) => value === opt)?.label : placeholder}
-        </PWrapper>
-        <ChevronDownWrapper color={grey.m500} size={22} $isOpen={isOpen} aria-hidden />
-      </Box>
-      <OptionWrapper $isOpen={isOpen} $width={width} $height={menuHeight} $top={position === 'top'}>
-        {searchable && (
-          <SearchContainer onClick={onSearchClick}>
-            <SearchIcon size={20} color={grey.m600} aria-hidden />
-            <SearchInput
-              ref={searchInputRef}
-              value={searchQuery}
-              onChange={handleSearch}
-              placeholder={searchPh}
-              aria-label={searchPh}
-              aria-controls={listboxId}
-              aria-autocomplete='list'
-              aria-expanded={isOpen}
-              role='combobox'
-              tabIndex={isOpen ? 0 : -1}
-            />
-          </SearchContainer>
-        )}
-        <OptionsList ref={menuRef} role='listbox' id={listboxId} tabIndex={-1}>
-          {filteredOptions.map(renderOption)}
-          {onLoadMore && (
-            <LoadMoreSentinel ref={sentinelRef}>
-              {isLoadingMore && <Spinner size='small' color={loaderColor} />}
-            </LoadMoreSentinel>
+        <Box onClick={toggle} $isOpen={isOpen} $border={border} $isFocused={isFocused && !isOpen}>
+          <PWrapper color={!!value ? TEXT : MUTED} size='1.92rem'>
+            {value ? options.find(({ value: opt }) => value === opt)?.label : placeholder}
+          </PWrapper>
+          <ChevronDownWrapper color={MUTED} size={22} $isOpen={isOpen} aria-hidden />
+        </Box>
+        <OptionWrapper $isOpen={isOpen} $height={menuHeight} $top={position === 'top'}>
+          {searchable && (
+            <SearchContainer onClick={onSearchClick}>
+              <SearchIcon size={20} color={themeVar('textSecondary', grey.m600)} aria-hidden />
+              <SearchInput
+                ref={searchInputRef}
+                value={searchQuery}
+                onChange={handleSearch}
+                placeholder={searchPh}
+                aria-label={searchPh}
+                aria-controls={listboxId}
+                aria-autocomplete='list'
+                aria-expanded={isOpen}
+                role='combobox'
+                tabIndex={isOpen ? 0 : -1}
+              />
+            </SearchContainer>
           )}
-        </OptionsList>
-      </OptionWrapper>
-      {isLoading && (
-        <SpinnerWrapper>
-          <Spinner size='small' color={loaderColor} />
-        </SpinnerWrapper>
-      )}
-    </DropdownWrapper>
+          <OptionsList ref={menuRef} role='listbox' id={listboxId} tabIndex={-1}>
+            {filteredOptions.map(renderOption)}
+            {onLoadMore && (
+              <LoadMoreSentinel ref={sentinelRef}>
+                {isLoadingMore && <Spinner size='small' color={loaderColor} />}
+              </LoadMoreSentinel>
+            )}
+          </OptionsList>
+        </OptionWrapper>
+        {isLoading && (
+          <SpinnerWrapper>
+            <Spinner size='small' color={loaderColor} />
+          </SpinnerWrapper>
+        )}
+      </DropdownWrapper>
+    </DarkModeScope>
   );
 };
 
 Dropdown.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Array of option objects: `{ value, label, disabled? }` */
   options: PropTypes.arrayOf(
     PropTypes.shape({
@@ -505,8 +519,8 @@ Dropdown.propTypes = {
   menuHeight: PropTypes.string,
   /** Placeholder text shown when no value is selected */
   placeholder: PropTypes.string,
-  /** Color theme key. Defaults to `'blue'` */
-  theme: PropTypes.string,
+  /** Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Shows a spinner inside the trigger and disables interaction */
   isLoading: PropTypes.bool,
   /** Disables the dropdown */

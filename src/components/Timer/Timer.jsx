@@ -13,7 +13,8 @@ import MediaStopFilled from '../Icons/MediaStopFilled';
 import MediaPauseFilled from '../Icons/MediaPauseFilled';
 import MediaPlayFilled from '../Icons/MediaPlayFilled';
 
-import { COLOR_MAPPING } from './constants';
+import getPalette from '../../tokens/getPalette';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 
 const getSize =
   (ratio) =>
@@ -26,7 +27,7 @@ const WRAPPER_BR_RATIO = 16.67;
 const DIMMER_RATIO = 1.67;
 const TRANSFORM_ORIGIN_RATIO = 3.404;
 
-const getColor = ({ $color }) => COLOR_MAPPING[$color];
+const getColor = ({ $theme, $isDark }) => getPalette($theme)?.[$isDark ? 'm800' : 'm500'];
 
 const HAND_CSS = css`
   position: absolute;
@@ -378,6 +379,7 @@ const getHandRotations = (timeZone) => () => {
 };
 
 const Timer = ({
+  theme,
   color = 'green',
   showTime = true,
   showTimeWithSec = true,
@@ -390,8 +392,10 @@ const Timer = ({
   onTimerPause = noop,
   onTimerPlay = noop,
   size = 30,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark } = useDarkMode(isDarkProp);
   const [time, setTime] = useState(new Date());
   const [timerSec, setTimerSec] = useState(0);
   const [isPaused, setPaused] = useState(false);
@@ -485,7 +489,14 @@ const Timer = ({
   const timeLabel = `${showTimeWithSec ? currentTimeWithoutAmPm : withoutSec} ${amPm}`;
 
   return (
-    <Wrapper $color={color} role='region' aria-label='Clock' {...{ $size }} {...rest}>
+    <Wrapper
+      $theme={theme ?? color}
+      $isDark={isDark}
+      role='region'
+      aria-label='Clock'
+      {...{ $size }}
+      {...rest}
+    >
       <Glass borderRadius={`${getSize(16.67)({ $size })}rem`} aria-hidden='true' />
       {(!hasNoTimer || isDismissing) && (
         <>
@@ -623,7 +634,11 @@ const Timer = ({
 };
 
 Timer.propTypes = {
-  /** Color theme key for the clock and accent elements. Defaults to `'green'` */
+  /** Uses a darker clock face. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
+  /** Clock color: a palette name (e.g. `'teal'`) or palette object. Defaults to `'green'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  /** Alias of `theme`, which takes precedence */
   color: PropTypes.string,
   /** Diameter of the clock in pixels. Defaults to `30` */
   size: PropTypes.number,

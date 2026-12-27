@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import RadioGroup from '../src/components/Input/RadioGroup';
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 const OPTIONS = [
   { label: 'New York', value: 'New York' },
@@ -55,23 +56,7 @@ export default {
     label: { description: 'Visible legend text for the radio group' },
     ariaLabel: { description: 'Accessible label when no visible label is provided' },
     name: { description: 'HTML name attribute shared by all radio inputs in the group' },
-    color: {
-      description: 'Color theme key for the radio accent',
-      control: 'select',
-      options: [
-        'blue',
-        'green',
-        'red',
-        'yellow',
-        'orange',
-        'black',
-        'grey',
-        'violet',
-        'teal',
-        'purple',
-        'pink',
-      ],
-    },
+    theme: themeArgType,
   },
 };
 
@@ -152,7 +137,7 @@ const HorizontalRadioGrp = ({ clr }) => {
       <RadioGroup
         value={val}
         options={OPTIONS.filter((opt) => !opt.disabled)}
-        color={clr}
+        theme={clr}
         onChange={onChange}
       />
     </div>
@@ -177,13 +162,13 @@ const OPTIONS = [
   { label: 'Delhi', value: 'Delhi' },
 ];
 
-const COLORS = ['blue', 'green', 'red', 'yellow', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const COLORS = ${THEMES_SOURCE};
 
 const ColorGroup = ({ color }) => {
   const [val, setVal] = useState('');
   return (
     <div style={{ maxWidth: '40rem', width: '100%' }}>
-      <RadioGroup value={val} options={OPTIONS} color={color} onChange={setVal} />
+      <RadioGroup value={val} options={OPTIONS} theme={color} onChange={setVal} />
     </div>
   );
 };
@@ -205,19 +190,7 @@ const DifferentColors = () => (
   render: () => {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-        {[
-          'blue',
-          'green',
-          'red',
-          'yellow',
-          'orange',
-          'black',
-          'grey',
-          'violet',
-          'teal',
-          'purple',
-          'pink',
-        ].map((clr) => (
+        {THEMES.map((clr) => (
           <div key={clr}>
             <h2>{clr}</h2>
             <HorizontalRadioGrp key={clr} {...{ clr }} />
@@ -233,5 +206,5 @@ Default.storyName = 'Default';
 Default.args = {
   value: '',
   isHorizonatal: false,
-  color: 'blue',
+  theme: 'blue',
 };

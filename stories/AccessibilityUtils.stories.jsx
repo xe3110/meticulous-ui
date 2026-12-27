@@ -1,11 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import violet from '../src/colors/deepPurple';
-import teal from '../src/colors/teal';
-import green from '../src/colors/green';
-import orange from '../src/colors/orange';
+import { blueGray, deepPurple as violet, green, orange, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 import announceToScreenReader from '../src/utils/announceToScreenReader';
@@ -31,7 +27,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -91,8 +87,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -156,7 +152,7 @@ const AnnounceToScreenReaderPage = () => {
     <StoryPage $bg={violet.m50}>
       <MaxWidth>
         <Card $accent={violet.m500}>
-          <CardHeader $bg={white} $border={violet.m100}>
+          <CardHeader $bg={surface} $border={violet.m100}>
             <div>
               <FnName $color={violet.m900} $bg={violet.m100}>
                 announceToScreenReader
@@ -177,13 +173,13 @@ const AnnounceToScreenReaderPage = () => {
               </SectionLabel>
               <DemoRow style={{ marginBottom: '1.6rem' }}>
                 <DemoButton
-                  $bg={violet.m500}
+                  $bg={violet.fill.m500}
                   onClick={() => announce('Item saved successfully!', 'polite')}
                 >
                   Polite — &quot;Item saved&quot;
                 </DemoButton>
                 <DemoButton
-                  $bg={violet.m800}
+                  $bg={violet.fill.m800}
                   onClick={() => announce('Error: form submission failed.', 'assertive')}
                 >
                   Assertive — &quot;Error&quot;
@@ -206,7 +202,7 @@ const AnnounceToScreenReaderPage = () => {
                   {log.map(({ msg, politeness, ts }) => (
                     <div key={ts} style={{ marginBottom: '0.4rem' }}>
                       <Badge
-                        $bg={politeness === 'assertive' ? violet.m800 : violet.m200}
+                        $bg={politeness === 'assertive' ? violet.fill.m800 : violet.m200}
                         $color={politeness === 'assertive' ? white : violet.m800}
                         style={{ marginRight: '0.8rem', fontSize: '1.1rem' }}
                       >
@@ -277,7 +273,7 @@ const TrapFocusPage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div>
               <FnName $color={teal.m900} $bg={teal.m100}>
                 trapFocus
@@ -296,7 +292,7 @@ const TrapFocusPage = () => {
                 Demo — open the dialog and Tab through its elements
               </SectionLabel>
               <DemoRow>
-                <DemoButton $bg={teal.m500} onClick={() => setOpen(true)}>
+                <DemoButton $bg={teal.fill.m500} onClick={() => setOpen(true)}>
                   Open dialog
                 </DemoButton>
                 <Badge
@@ -315,7 +311,7 @@ const TrapFocusPage = () => {
                   style={{
                     marginTop: '1.6rem',
                     padding: '2.4rem',
-                    background: white,
+                    background: surface,
                     border: `2px solid ${teal.m400}`,
                     borderRadius: 12,
                     boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
@@ -348,7 +344,7 @@ const TrapFocusPage = () => {
                       outline: 'none',
                     }}
                   />
-                  <DemoButton $bg={blueGray.m500} onClick={() => setOpen(false)}>
+                  <DemoButton $bg={blueGray.fill.m500} onClick={() => setOpen(false)}>
                     Close (last focusable)
                   </DemoButton>
                 </div>
@@ -414,7 +410,7 @@ const GenerateAriaIdPage = () => {
     <StoryPage $bg={green.m50}>
       <MaxWidth>
         <Card $accent={green.m500}>
-          <CardHeader $bg={white} $border={green.m100}>
+          <CardHeader $bg={surface} $border={green.m100}>
             <div>
               <FnName $color={green.m900} $bg={green.m100}>
                 generateAriaId
@@ -434,13 +430,13 @@ const GenerateAriaIdPage = () => {
                 Demo — generate IDs and see them used in label/input pairs
               </SectionLabel>
               <DemoRow style={{ marginBottom: '1.6rem' }}>
-                <DemoButton $bg={green.m500} onClick={() => addId('aria')}>
+                <DemoButton $bg={green.fill.m500} onClick={() => addId('aria')}>
                   generateAriaId()
                 </DemoButton>
-                <DemoButton $bg={green.m700} onClick={() => addId('tooltip')}>
+                <DemoButton $bg={green.fill.m700} onClick={() => addId('tooltip')}>
                   generateAriaId(&apos;tooltip&apos;)
                 </DemoButton>
-                <DemoButton $bg={blueGray.m500} onClick={() => setIds([])}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={() => setIds([])}>
                   Clear
                 </DemoButton>
               </DemoRow>
@@ -544,7 +540,7 @@ const HandleKeyboardNavigationPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 handleKeyboardNavigation
@@ -566,13 +562,13 @@ const HandleKeyboardNavigationPage = () => {
               <DemoRow style={{ marginBottom: '1.6rem' }}>
                 <span style={{ fontSize: '1.3rem', color: blueGray.m600 }}>Orientation:</span>
                 <DemoButton
-                  $bg={orientation === 'vertical' ? orange.m500 : blueGray.m300}
+                  $bg={orientation === 'vertical' ? orange.fill.m500 : blueGray.m300}
                   onClick={() => setOrientation('vertical')}
                 >
                   Vertical (↑↓)
                 </DemoButton>
                 <DemoButton
-                  $bg={orientation === 'horizontal' ? orange.m500 : blueGray.m300}
+                  $bg={orientation === 'horizontal' ? orange.fill.m500 : blueGray.m300}
                   onClick={() => setOrientation('horizontal')}
                 >
                   Horizontal (←→)
@@ -593,7 +589,7 @@ const HandleKeyboardNavigationPage = () => {
                   padding: '1.2rem',
                   border: `2px solid ${orange.m200}`,
                   borderRadius: 10,
-                  background: white,
+                  background: surface,
                 }}
               >
                 {fruits.map((fruit, i) => (
@@ -607,7 +603,7 @@ const HandleKeyboardNavigationPage = () => {
                       borderRadius: 8,
                       fontSize: '1.4rem',
                       cursor: 'pointer',
-                      background: i === activeIndex ? orange.m500 : orange.m50,
+                      background: i === activeIndex ? orange.fill.m500 : orange.m50,
                       color: i === activeIndex ? white : orange.m800,
                       fontWeight: i === activeIndex ? 700 : 400,
                       transition: 'background 0.15s, color 0.15s',

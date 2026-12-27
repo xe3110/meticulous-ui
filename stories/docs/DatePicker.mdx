@@ -60,6 +60,12 @@ Use `minDate` and `maxDate` to restrict which dates are selectable. Dates outsid
 
 <Canvas of={DatePickerStories.SideBySide} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={DatePickerStories.Dark} />
+
 ## Props
 
 <table>
@@ -77,7 +83,7 @@ Use `minDate` and `maxDate` to restrict which dates are selectable. Dates outsid
         <code>theme</code>
       </td>
       <td>
-        <code>string</code>
+        <code>string | object</code>
       </td>
       <td>
         <code>'blue'</code>
@@ -184,6 +190,19 @@ Use `minDate` and `maxDate` to restrict which dates are selectable. Dates outsid
       <td>
         Shows or hides the Clear / Apply footer. When false, <code>onChange</code> is called
         immediately on selection
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

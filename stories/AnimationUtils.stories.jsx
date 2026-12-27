@@ -1,11 +1,7 @@
 import { useRef } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import green from '../src/colors/green';
-import red from '../src/colors/red';
-import indigo from '../src/colors/indigo';
-import amber from '../src/colors/amber';
+import { amber, blueGray, green, indigo, red, surface } from './palettes';
 import white from '../src/colors/white';
 
 // ─── Page wrapper ─────────────────────────────────────────────────────────────
@@ -28,7 +24,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -139,8 +135,8 @@ const ParamsTable = ({ rows }) => (
 // ─── Source block ─────────────────────────────────────────────────────────────
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -206,10 +202,10 @@ const FadeInDemo = () => {
 
   return (
     <DemoBox $bg={green.m50}>
-      <DemoTarget ref={ref} $bg={green.m500}>
+      <DemoTarget ref={ref} $bg={green.fill.m500}>
         Box
       </DemoTarget>
-      <DemoBtn $bg={green.m600} onClick={run}>
+      <DemoBtn $bg={green.fill.m600} onClick={run}>
         Fade In
       </DemoBtn>
     </DemoBox>
@@ -220,7 +216,7 @@ const FadeInPage = () => (
   <StoryPage $bg={green.m50}>
     <MaxWidth>
       <Card $accent={green.m500}>
-        <CardHeader $bg={white} $border={green.m100}>
+        <CardHeader $bg={surface} $border={green.m100}>
           <div>
             <FnName $color={green.m900} $bg={green.m100}>
               fadeIn
@@ -303,13 +299,13 @@ const FadeOutDemo = () => {
 
   return (
     <DemoBox $bg={red.m50}>
-      <DemoTarget ref={ref} $bg={red.m400}>
+      <DemoTarget ref={ref} $bg={red.fill.m400}>
         Box
       </DemoTarget>
-      <DemoBtn $bg={red.m500} onClick={fadeOutEl}>
+      <DemoBtn $bg={red.fill.m500} onClick={fadeOutEl}>
         Fade Out
       </DemoBtn>
-      <DemoBtn $bg={blueGray.m500} onClick={reset}>
+      <DemoBtn $bg={blueGray.fill.m500} onClick={reset}>
         Reset
       </DemoBtn>
     </DemoBox>
@@ -320,7 +316,7 @@ const FadeOutPage = () => (
   <StoryPage $bg={red.m50}>
     <MaxWidth>
       <Card $accent={red.m500}>
-        <CardHeader $bg={white} $border={red.m100}>
+        <CardHeader $bg={surface} $border={red.m100}>
           <div>
             <FnName $color={red.m900} $bg={red.m100}>
               fadeOut
@@ -388,7 +384,7 @@ const SmoothScrollPage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <FnName $color={indigo.m900} $bg={indigo.m100}>
               smoothScroll
@@ -495,10 +491,10 @@ const WaitForTransitionEndDemo = () => {
   return (
     <DemoBox $bg={amber.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.6rem' }}>
-        <DemoTarget ref={ref} $bg={amber.m600}>
+        <DemoTarget ref={ref} $bg={amber.fill.m600}>
           Box
         </DemoTarget>
-        <DemoBtn $bg={amber.m700} onClick={run}>
+        <DemoBtn $bg={amber.fill.m700} onClick={run}>
           Run
         </DemoBtn>
       </div>
@@ -511,7 +507,7 @@ const WaitForTransitionEndPage = () => (
   <StoryPage $bg={amber.m50}>
     <MaxWidth>
       <Card $accent={amber.m700}>
-        <CardHeader $bg={white} $border={amber.m200}>
+        <CardHeader $bg={surface} $border={amber.m200}>
           <div>
             <FnName $color={amber.m900} $bg={amber.m200}>
               waitForTransitionEnd

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Sidebar from '../src/components/Sidebar/Sidebar';
 import { grey } from '../src/colors';
+import { themeVar } from '../src/tokens/theme';
+import { isDarkArgType, themeArgType, THEMES } from './themes';
 
 const LogoIcon = () => (
   <svg width='36' height='36' viewBox='0 0 36 36' fill='none'>
@@ -69,6 +71,11 @@ const NAV_ITEMS = [
   { id: 'customize', label: 'Customize', icon: ICONS.customize },
 ];
 
+const THEME_ITEMS = [
+  { id: 'products', label: 'Products', icon: ICONS.products },
+  { id: 'orders', label: 'Orders', icon: ICONS.orders, badge: 4 },
+];
+
 const BOTTOM_ITEMS = [
   { id: 'bell', label: 'Notifications', icon: ICONS.bell },
   { id: 'settings', label: 'Settings', icon: ICONS.settings },
@@ -82,7 +89,7 @@ export default {
     docs: {
       description: {
         component:
-          'Minimal sidebar navigation inspired by Untitled UI. Supports collapsed mode, dark theme, collapsible nav sections, badges, and icon-only bottom actions.',
+          'Minimal sidebar navigation inspired by Untitled UI. Supports palette themes, light and dark modes, a collapsed state, collapsible nav sections, badges, and icon-only bottom actions.',
       },
     },
   },
@@ -109,16 +116,19 @@ export default {
         'Shows logo, store name, store URL and small hamburger in the header. When false (default), shows a large hamburger beside the logo only.',
     },
     onCollapseToggle: { table: { disable: true } },
-    theme: {
-      control: 'radio',
-      options: ['light', 'dark'],
-      description: 'Color scheme for the sidebar',
-    },
+    theme: themeArgType,
+    isDark: isDarkArgType,
   },
 };
 
 const Wrapper = ({ children, bg }) => (
-  <div style={{ display: 'flex', minHeight: '100vh', background: bg || grey.m100 }}>
+  <div
+    style={{
+      display: 'flex',
+      minHeight: '100vh',
+      background: bg || themeVar('background', grey.m100),
+    }}
+  >
     {children}
     <div style={{ flex: 1, padding: 32, color: grey.m600, fontSize: 14 }}>Main content area</div>
   </div>
@@ -129,6 +139,7 @@ export const Default = ({
   storeUrl,
   collapsed: initialCollapsed,
   theme,
+  isDark,
   activeId: initialActiveId,
   navItems,
   bottomItems,
@@ -136,7 +147,7 @@ export const Default = ({
   const [collapsed, setCollapsed] = useState(initialCollapsed);
   const [activeId, setActiveId] = useState(initialActiveId);
   return (
-    <Wrapper bg={theme === 'dark' ? grey.m900 : grey.m100}>
+    <Wrapper>
       <Sidebar
         logo={<LogoIcon />}
         storeName={storeName}
@@ -148,6 +159,7 @@ export const Default = ({
         collapsed={collapsed}
         onCollapseToggle={() => setCollapsed((c) => !c)}
         theme={theme}
+        isDark={isDark}
       />
     </Wrapper>
   );
@@ -157,7 +169,7 @@ Default.args = {
   storeUrl: 'store.untitleui.com',
   activeId: 'analytics',
   collapsed: false,
-  theme: 'light',
+  theme: 'blue',
   navItems: NAV_ITEMS,
   bottomItems: BOTTOM_ITEMS,
 };
@@ -175,7 +187,7 @@ export const LightExpanded = () => {
         activeId={active}
         onNavChange={setActive}
         bottomItems={BOTTOM_ITEMS}
-        theme='light'
+        isDark={false}
       />
     </Wrapper>
   );
@@ -196,7 +208,7 @@ export const DarkExpanded = () => {
         activeId={active}
         onNavChange={setActive}
         bottomItems={BOTTOM_ITEMS}
-        theme='dark'
+        isDark
       />
     </Wrapper>
   );
@@ -215,7 +227,7 @@ export const LightCollapsed = () => {
         onNavChange={setActive}
         bottomItems={BOTTOM_ITEMS}
         collapsed
-        theme='light'
+        isDark={false}
       />
     </Wrapper>
   );
@@ -234,7 +246,7 @@ export const DarkCollapsed = () => {
         onNavChange={setActive}
         bottomItems={BOTTOM_ITEMS}
         collapsed
-        theme='dark'
+        isDark
       />
     </Wrapper>
   );
@@ -245,9 +257,9 @@ DarkCollapsed.parameters = { controls: { disable: true }, actions: { disable: tr
 export const Toggleable = () => {
   const [active, setActive] = useState('analytics');
   const [collapsed, setCollapsed] = useState(false);
-  const [theme, setTheme] = useState('light');
+  const [isDark, setIsDark] = useState(false);
   return (
-    <Wrapper bg={theme === 'dark' ? grey.m900 : grey.m100}>
+    <Wrapper bg={isDark ? grey.m900 : grey.m100}>
       <Sidebar
         logo={<LogoIcon />}
         storeName='Untitled UI'
@@ -259,27 +271,28 @@ export const Toggleable = () => {
         bottomItems={BOTTOM_ITEMS}
         collapsed={collapsed}
         onCollapseToggle={() => setCollapsed((c) => !c)}
-        theme={theme}
+        isDark={isDark}
       />
       <div style={{ flex: 1, padding: 32 }}>
         <button
-          onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          onClick={() => setIsDark((prev) => !prev)}
           style={{
             padding: '8px 16px',
             borderRadius: 6,
             border: `1px solid ${grey.m300}`,
-            background: theme === 'dark' ? grey.m800 : grey.m50,
-            color: theme === 'dark' ? grey.m100 : grey.m900,
+            background: isDark ? grey.m800 : grey.m50,
+            color: isDark ? grey.m100 : grey.m900,
             cursor: 'pointer',
             fontSize: 13,
           }}
         >
-          Toggle {theme === 'light' ? 'dark' : 'light'} theme
+          Toggle {isDark ? 'light' : 'dark'} mode
         </button>
         <p style={{ color: grey.m500, fontSize: 13, marginTop: 16 }}>
           Active: <strong style={{ color: grey.m700 }}>{active}</strong>
           {' · '}
-          Mode: <strong style={{ color: grey.m700 }}>{collapsed ? 'collapsed' : 'expanded'}</strong>
+          State:{' '}
+          <strong style={{ color: grey.m700 }}>{collapsed ? 'collapsed' : 'expanded'}</strong>
         </p>
       </div>
     </Wrapper>
@@ -300,10 +313,34 @@ export const HoverExpand = () => {
         onNavChange={setActive}
         bottomItems={BOTTOM_ITEMS}
         hoverExpand
-        theme='light'
       />
     </Wrapper>
   );
 };
 HoverExpand.storyName = 'Hover Expand';
 HoverExpand.parameters = { controls: { disable: true }, actions: { disable: true } };
+
+const NOOP = () => {};
+
+export const Themes = ({ isDark }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, padding: 24 }}>
+    {THEMES.map((theme) => (
+      <Sidebar
+        key={theme}
+        aria-label={theme}
+        style={{ minHeight: 0 }}
+        storeName={theme}
+        navItems={THEME_ITEMS}
+        activeId='orders'
+        onNavChange={NOOP}
+        theme={theme}
+        isDark={isDark}
+      />
+    ))}
+  </div>
+);
+Themes.parameters = { controls: { include: ['isDark'] } };
+
+export const DarkThemes = () => <Themes isDark />;
+DarkThemes.storyName = 'Themes – Dark';
+DarkThemes.parameters = { controls: { disable: true }, actions: { disable: true } };

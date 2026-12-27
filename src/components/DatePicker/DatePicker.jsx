@@ -1,6 +1,8 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import colors from '../../colors/colorMap';
+import getShades from '../../tokens/getShades';
+import { themeVar } from '../../tokens/theme';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 import blue from '../../colors/blue';
 import { DAYS_SHORT, MONTHS, MODE } from './constants';
 import {
@@ -14,15 +16,20 @@ import {
 } from './utils';
 import { styled, css, keyframes } from 'styled-components';
 
+const MUTED_BG = themeVar('surfaceMuted', '#f1f3f4');
+const TEXT = themeVar('textPrimary', '#202124');
+const TEXT_SECONDARY = themeVar('textSecondary', '#5f6368');
+
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 `;
 
 const Wrapper = styled.div`
+  ${({ $scope }) => $scope}
   display: inline-flex;
   flex-direction: column;
-  background: #ffffff;
+  background: ${themeVar('surface', '#ffffff')};
   border-radius: 20px;
   box-shadow:
     0 8px 40px rgba(0, 0, 0, 0.12),
@@ -43,9 +50,10 @@ const SelectedDisplay = styled.div`
 `;
 
 const DateChip = styled.div`
+  box-sizing: border-box;
   flex: 1;
-  background: ${({ $active, $primary }) => ($active ? $primary : '#f1f3f4')};
-  color: ${({ $active }) => ($active ? '#fff' : '#5f6368')};
+  background: ${({ $active, $primary }) => ($active ? $primary : MUTED_BG)};
+  color: ${({ $active }) => ($active ? '#fff' : TEXT_SECONDARY)};
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 13px;
@@ -66,7 +74,7 @@ const DateChip = styled.div`
 `;
 
 const RangeArrow = styled.div`
-  color: #bdc1c6;
+  color: ${themeVar('textSecondary', '#bdc1c6')};
   font-size: 16px;
   flex-shrink: 0;
 `;
@@ -74,7 +82,7 @@ const RangeArrow = styled.div`
 /* ── Mode toggle ── */
 const ModeToggle = styled.div`
   display: flex;
-  background: #f1f3f4;
+  background: ${MUTED_BG};
   border-radius: 10px;
   padding: 3px;
   margin-bottom: 16px;
@@ -83,8 +91,8 @@ const ModeToggle = styled.div`
 const ModeBtn = styled.button`
   flex: 1;
   border: none;
-  background: ${({ $active }) => ($active ? '#fff' : 'transparent')};
-  color: ${({ $active, $primary }) => ($active ? $primary : '#5f6368')};
+  background: ${({ $active }) => ($active ? themeVar('surface', '#fff') : 'transparent')};
+  color: ${({ $active, $accentText }) => ($active ? $accentText : TEXT_SECONDARY)};
   border-radius: 8px;
   padding: 6px 0;
   font-size: 12px;
@@ -96,7 +104,7 @@ const ModeBtn = styled.button`
   box-shadow: ${({ $active }) => ($active ? '0 1px 4px rgba(0,0,0,0.1)' : 'none')};
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
     outline-offset: 2px;
   }
 `;
@@ -119,18 +127,18 @@ const NavBtn = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5f6368;
+  color: ${TEXT_SECONDARY};
   transition:
     background 0.15s,
     color 0.15s;
 
   &:hover {
-    background: #f1f3f4;
-    color: ${({ $primary }) => $primary};
+    background: ${MUTED_BG};
+    color: ${({ $accentText }) => $accentText};
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
   }
 `;
 
@@ -140,17 +148,17 @@ const MonthLabel = styled.button`
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  color: #202124;
+  color: ${TEXT};
   padding: 4px 8px;
   border-radius: 8px;
   transition: background 0.15s;
 
   &:hover {
-    background: #f1f3f4;
+    background: ${MUTED_BG};
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
   }
 `;
 
@@ -165,7 +173,7 @@ const DayHeader = styled.div`
   text-align: center;
   font-size: 11px;
   font-weight: 600;
-  color: #9aa0a6;
+  color: ${themeVar('textSecondary', '#9aa0a6')};
   padding: 4px 0 8px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -211,14 +219,14 @@ const DayBtn = styled.button`
     if ($hovered) return $primaryLight;
     return 'transparent';
   }};
-  color: ${({ $selected, $today, disabled, $primary }) => {
+  color: ${({ $selected, $today, disabled, $accentText }) => {
     if ($selected) return '#fff';
-    if (disabled) return '#dadce0';
-    if ($today) return $primary;
-    return '#202124';
+    if (disabled) return themeVar('textDisabled', '#dadce0');
+    if ($today) return $accentText;
+    return TEXT;
   }};
-  outline: ${({ $today, $selected, $primary }) =>
-    $today && !$selected ? `2px solid ${$primary}` : 'none'};
+  outline: ${({ $today, $selected, $accent }) =>
+    $today && !$selected ? `2px solid ${$accent}` : 'none'};
   outline-offset: -2px;
   transition:
     background 0.12s,
@@ -237,7 +245,7 @@ const DayBtn = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
   }
 `;
 
@@ -252,7 +260,7 @@ const PickerGrid = styled.div`
 const PickerItem = styled.button`
   border: none;
   background: ${({ $active, $primary }) => ($active ? $primary : 'transparent')};
-  color: ${({ $active }) => ($active ? '#fff' : '#202124')};
+  color: ${({ $active }) => ($active ? '#fff' : TEXT)};
   border-radius: 10px;
   padding: 8px 4px;
   font-size: 13px;
@@ -263,11 +271,11 @@ const PickerItem = styled.button`
     color 0.13s;
 
   &:hover {
-    background: ${({ $active, $primaryDark }) => ($active ? $primaryDark : '#f1f3f4')};
+    background: ${({ $active, $primaryDark }) => ($active ? $primaryDark : MUTED_BG)};
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
   }
 `;
 
@@ -288,13 +296,13 @@ const Footer = styled.div`
   gap: 8px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid #f1f3f4;
+  border-top: 1px solid ${themeVar('border', '#f1f3f4')};
 `;
 
 const ActionBtn = styled.button`
   border: none;
   background: ${({ $isPrimary, $primary }) => ($isPrimary ? $primary : 'transparent')};
-  color: ${({ $isPrimary, $primary }) => ($isPrimary ? '#fff' : $primary)};
+  color: ${({ $isPrimary, $accentText }) => ($isPrimary ? '#fff' : $accentText)};
   border-radius: 8px;
   padding: 7px 16px;
   font-size: 13px;
@@ -315,7 +323,7 @@ const ActionBtn = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ $primary }) => $primary};
+    outline: 2px solid ${({ $accent }) => $accent};
   }
 `;
 
@@ -369,6 +377,7 @@ const YEARS = Array.from(
  * @param {Date}     [props.minDate]                       Disable dates before this
  * @param {Date}     [props.maxDate]                       Disable dates after this
  * @param {boolean}  [props.showModeToggle=true]           Show the single/range mode toggle
+ * @param {boolean}  [props.isDark]                        Dark colors; follows the ThemeProvider when not set
  * @param {boolean}  [props.showFooter=true]               Show Clear/Apply buttons
  */
 const DatePicker = ({
@@ -382,13 +391,24 @@ const DatePicker = ({
   showModeToggle = true,
   showFooter = true,
   showSelectedDisplay = true,
+  isDark: isDarkProp,
   ...rest
 }) => {
-  const palette = useMemo(() => colors[theme] ?? blue, [theme]);
+  const { isDark, scope } = useDarkMode(isDarkProp);
+  const palette = useMemo(
+    () => getShades(theme, isDark) ?? getShades(blue, isDark),
+    [theme, isDark]
+  );
   const $primary = palette.m500;
   const $primaryDark = palette.m700;
   const $primaryLight = palette.m100;
-  const themeProps = { $primary, $primaryDark, $primaryLight };
+  const themeProps = {
+    $primary,
+    $primaryDark,
+    $primaryLight,
+    $accent: palette.accent,
+    $accentText: palette.accentText,
+  };
 
   const today = new Date();
   const [mode, setMode] = useState(initialMode);
@@ -598,7 +618,7 @@ const DatePicker = ({
   );
 
   return (
-    <Wrapper {...rest}>
+    <Wrapper $scope={scope} {...rest}>
       {showSelectedDisplay && (
         <SelectedDisplay>
           {mode === MODE.RANGE ? (
@@ -631,7 +651,7 @@ const DatePicker = ({
           <ModeBtn
             type='button'
             $active={mode === MODE.SINGLE}
-            $primary={$primary}
+            {...themeProps}
             onClick={() => switchMode(MODE.SINGLE)}
           >
             Single
@@ -639,7 +659,7 @@ const DatePicker = ({
           <ModeBtn
             type='button'
             $active={mode === MODE.RANGE}
-            $primary={$primary}
+            {...themeProps}
             onClick={() => switchMode(MODE.RANGE)}
           >
             Range
@@ -648,26 +668,26 @@ const DatePicker = ({
       )}
 
       <Nav>
-        <NavBtn type='button' $primary={$primary} onClick={prevMonth} aria-label='Previous month'>
+        <NavBtn type='button' {...themeProps} onClick={prevMonth} aria-label='Previous month'>
           <ChevronLeft />
         </NavBtn>
         <div style={{ display: 'flex', gap: 4 }}>
           <MonthLabel
             type='button'
-            $primary={$primary}
+            {...themeProps}
             onClick={() => setPanel(panel === PANEL.MONTH ? PANEL.CALENDAR : PANEL.MONTH)}
           >
             {MONTHS[viewMonth]}
           </MonthLabel>
           <MonthLabel
             type='button'
-            $primary={$primary}
+            {...themeProps}
             onClick={() => setPanel(panel === PANEL.YEAR ? PANEL.CALENDAR : PANEL.YEAR)}
           >
             {viewYear}
           </MonthLabel>
         </div>
-        <NavBtn type='button' $primary={$primary} onClick={nextMonth} aria-label='Next month'>
+        <NavBtn type='button' {...themeProps} onClick={nextMonth} aria-label='Next month'>
           <ChevronRight />
         </NavBtn>
       </Nav>
@@ -678,21 +698,13 @@ const DatePicker = ({
 
       {showFooter && panel === PANEL.CALENDAR && (
         <Footer>
-          <ActionBtn
-            type='button'
-            $primary={$primary}
-            $primaryDark={$primaryDark}
-            $primaryLight={$primaryLight}
-            onClick={handleClear}
-          >
+          <ActionBtn type='button' {...themeProps} onClick={handleClear}>
             Clear
           </ActionBtn>
           <ActionBtn
             type='button'
             $isPrimary
-            $primary={$primary}
-            $primaryDark={$primaryDark}
-            $primaryLight={$primaryLight}
+            {...themeProps}
             disabled={applyDisabled}
             onClick={handleApply}
           >
@@ -705,8 +717,10 @@ const DatePicker = ({
 };
 
 DatePicker.propTypes = {
-  /** Color theme key from the meticulous-ui color map */
-  theme: PropTypes.string,
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
+  /** Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Initial selection mode. Can be switched via the built-in toggle unless `showModeToggle` is false. */
   mode: PropTypes.oneOf(['single', 'range']),
   /** Controlled selected date for single mode */

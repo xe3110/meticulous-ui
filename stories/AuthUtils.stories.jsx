@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import blue from '../src/colors/blue';
-import teal from '../src/colors/teal';
-import green from '../src/colors/green';
-import red from '../src/colors/red';
-import indigo from '../src/colors/indigo';
-import orange from '../src/colors/orange';
+import { blue, blueGray, green, indigo, orange, red, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 import isAuthenticated from '../src/utils/isAuthenticated';
@@ -44,7 +38,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -104,8 +98,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -197,7 +191,7 @@ const IsAuthenticatedPage = () => {
     <StoryPage $bg={blue.m50}>
       <MaxWidth>
         <Card $accent={blue.m500}>
-          <CardHeader $bg={white} $border={blue.m100}>
+          <CardHeader $bg={surface} $border={blue.m100}>
             <div>
               <FnName $color={blue.m900} $bg={blue.m100}>
                 isAuthenticated
@@ -214,16 +208,16 @@ const IsAuthenticatedPage = () => {
             <div>
               <SectionLabel $color={blue.m700}>Demo</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={green.m500} onClick={loginValid}>
+                <DemoButton $bg={green.fill.m500} onClick={loginValid}>
                   Set valid token
                 </DemoButton>
-                <DemoButton $bg={red.m500} onClick={loginExpired}>
+                <DemoButton $bg={red.fill.m500} onClick={loginExpired}>
                   Set expired token
                 </DemoButton>
-                <DemoButton $bg={blueGray.m500} onClick={logout}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={logout}>
                   Remove token
                 </DemoButton>
-                <DemoButton $bg={blue.m500} onClick={check}>
+                <DemoButton $bg={blue.fill.m500} onClick={check}>
                   isAuthenticated()
                 </DemoButton>
               </DemoRow>
@@ -300,7 +294,7 @@ const TokenManagementPage = () => {
     <StoryPage $bg={teal.m50}>
       <MaxWidth>
         <Card $accent={teal.m500}>
-          <CardHeader $bg={white} $border={teal.m100}>
+          <CardHeader $bg={surface} $border={teal.m100}>
             <div
               style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'baseline' }}
             >
@@ -341,13 +335,13 @@ const TokenManagementPage = () => {
                 />
               </div>
               <DemoRow>
-                <DemoButton $bg={teal.m500} onClick={set}>
+                <DemoButton $bg={teal.fill.m500} onClick={set}>
                   setToken(value)
                 </DemoButton>
-                <DemoButton $bg={indigo.m500} onClick={refresh}>
+                <DemoButton $bg={indigo.fill.m500} onClick={refresh}>
                   getToken()
                 </DemoButton>
-                <DemoButton $bg={red.m500} onClick={remove}>
+                <DemoButton $bg={red.fill.m500} onClick={remove}>
                   removeToken()
                 </DemoButton>
               </DemoRow>
@@ -451,7 +445,7 @@ const DecodeJWTPage = () => {
     <StoryPage $bg={indigo.m50}>
       <MaxWidth>
         <Card $accent={indigo.m500}>
-          <CardHeader $bg={white} $border={indigo.m100}>
+          <CardHeader $bg={surface} $border={indigo.m100}>
             <div>
               <FnName $color={indigo.m900} $bg={indigo.m100}>
                 decodeJWT
@@ -471,7 +465,7 @@ const DecodeJWTPage = () => {
               </SectionLabel>
               <DemoRow style={{ marginBottom: '1.2rem' }}>
                 {PRESET_TOKENS.map((p) => (
-                  <DemoButton key={p.label} $bg={indigo.m500} onClick={() => loadPreset(p)}>
+                  <DemoButton key={p.label} $bg={indigo.fill.m500} onClick={() => loadPreset(p)}>
                     {p.label}
                   </DemoButton>
                 ))}
@@ -588,7 +582,7 @@ const HasPermissionPage = () => {
     <StoryPage $bg={orange.m50}>
       <MaxWidth>
         <Card $accent={orange.m500}>
-          <CardHeader $bg={white} $border={orange.m100}>
+          <CardHeader $bg={surface} $border={orange.m100}>
             <div>
               <FnName $color={orange.m900} $bg={orange.m100}>
                 hasPermission
@@ -610,7 +604,7 @@ const HasPermissionPage = () => {
                 {ROLE_PRESETS.map((p) => (
                   <DemoButton
                     key={p.label}
-                    $bg={activePreset === p.label ? orange.m600 : orange.m400}
+                    $bg={activePreset === p.label ? orange.fill.m600 : orange.fill.m400}
                     onClick={() => applyPreset(p)}
                   >
                     {p.label}

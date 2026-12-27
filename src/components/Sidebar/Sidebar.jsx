@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { styled } from 'styled-components';
 import { white, grey, black } from '../../colors';
+import getPalette from '../../tokens/getPalette';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 import NavItem from './components/NavItem';
 import BottomNav from './components/BottomNav';
 import Badge from './components/Badge';
@@ -9,6 +11,7 @@ import { HamburgerIcon, SwitchIcon } from './components/icons';
 // ─── Styled components ────────────────────────────────────────────────────────
 
 const Root = styled.nav`
+  ${({ $scope }) => $scope}
   display: flex;
   flex-direction: column;
   width: ${({ $collapsed }) => ($collapsed ? '7.5rem' : '28.5rem')};
@@ -106,6 +109,37 @@ const NavList = styled.ul`
   margin: 0;
 `;
 
+// ─── Colors ───────────────────────────────────────────────────────────────────
+
+const getColors = (isDark, palette) => {
+  const neutral = {
+    bg: isDark ? black.m800 : white,
+    border: isDark ? black.m700 : grey.m200,
+    text: isDark ? grey.m100 : grey.m800,
+    subText: grey.m500,
+    activeBg: isDark ? grey.m700 : grey.m100,
+    activeText: isDark ? white : grey.m900,
+    activeIcon: isDark ? white : grey.m900,
+    hoverBg: isDark ? black.m700 : grey.m50,
+    divider: isDark ? black.m700 : grey.m200,
+    badgeBg: isDark ? grey.m600 : grey.m900,
+    badgeText: white,
+  };
+  if (!palette) return neutral;
+
+  // Text stays neutral so it is readable with every palette, including yellow and lime.
+  // Light mode icons do too: they are all that is left when the sidebar is collapsed.
+  const accent = isDark
+    ? { activeBg: grey.m800, activeIcon: palette.m200 }
+    : {
+        border: palette.m100,
+        divider: palette.m100,
+        activeBg: palette.m100,
+        hoverBg: palette.m50,
+      };
+  return { ...neutral, ...accent, badgeBg: palette.m200, badgeText: grey.m900 };
+};
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 /**
@@ -124,7 +158,8 @@ const NavList = styled.ul`
  *   onCollapseToggle – () => void
  *   hoverExpand      – boolean      — stays collapsed, expands on hover
  *   showStoreInfo    – boolean      — shows full store header; default shows large hamburger + logo only
- *   theme            – 'light' | 'dark'
+ *   theme            – string | object — palette name or object for the accent; neutral when omitted
+ *   isDark           – boolean      — dark colors; follows the ThemeProvider when omitted
  *
  * NavItem:  { id, label, icon, badge?, children?: { id, label, badge? }[], onAdd? }
  * BottomItem: { id, icon, onClick? }
@@ -142,7 +177,8 @@ const Sidebar = ({
   onCollapseToggle,
   hoverExpand = false,
   showStoreInfo = false,
-  theme = 'light',
+  theme,
+  isDark: isDarkProp,
   ...rest
 }) => {
   const [expandedIds, setExpandedIds] = useState({});
@@ -150,18 +186,11 @@ const Sidebar = ({
   const [isHoverExpanded, setIsHoverExpanded] = useState(false);
 
   const effectiveCollapsed = hoverExpand ? !isHoverExpanded : collapsed;
-  const isDark = theme === 'dark';
+  // `theme` used to hold the mode, so 'light' and 'dark' are still accepted there.
+  const themeIsDark = { light: false, dark: true }[theme];
+  const { isDark, scope } = useDarkMode(isDarkProp ?? themeIsDark);
 
-  const c = {
-    bg: isDark ? black.m800 : white,
-    border: isDark ? black.m700 : grey.m200,
-    text: isDark ? grey.m100 : grey.m800,
-    subText: isDark ? grey.m500 : grey.m500,
-    activeBg: isDark ? grey.m700 : grey.m100,
-    activeText: isDark ? white : grey.m900,
-    hoverBg: isDark ? black.m700 : grey.m50,
-    divider: isDark ? black.m700 : grey.m200,
-  };
+  const c = getColors(isDark, getPalette(theme));
 
   const handleRootMouseEnter = () => setIsHoverExpanded(true);
   const handleRootMouseLeave = () => setIsHoverExpanded(false);
@@ -180,100 +209,104 @@ const Sidebar = ({
   };
 
   return (
-    <Root
-      aria-label='Sidebar navigation'
-      $collapsed={effectiveCollapsed}
-      $bg={c.bg}
-      $border={c.border}
-      onMouseEnter={hoverExpand ? handleRootMouseEnter : undefined}
-      onMouseLeave={hoverExpand ? handleRootMouseLeave : undefined}
-      {...rest}
-    >
-      {/* Header */}
-      <Header $collapsed={effectiveCollapsed} $divider={c.divider}>
-        {showStoreInfo ? (
-          <>
-            {logo && <LogoWrapper>{logo}</LogoWrapper>}
-            {!effectiveCollapsed && (
-              <StoreInfo>
+    <DarkModeScope value={isDark}>
+      <Root
+        $scope={scope}
+        aria-label='Sidebar navigation'
+        $collapsed={effectiveCollapsed}
+        $bg={c.bg}
+        $border={c.border}
+        onMouseEnter={hoverExpand ? handleRootMouseEnter : undefined}
+        onMouseLeave={hoverExpand ? handleRootMouseLeave : undefined}
+        {...rest}
+      >
+        {/* Header */}
+        <Header $collapsed={effectiveCollapsed} $divider={c.divider}>
+          {showStoreInfo ? (
+            <>
+              {logo && <LogoWrapper>{logo}</LogoWrapper>}
+              {!effectiveCollapsed && (
+                <StoreInfo>
+                  <StoreName $color={c.text}>{storeName}</StoreName>
+                  <StoreUrl $color={c.subText}>{storeUrl}</StoreUrl>
+                </StoreInfo>
+              )}
+              {onCollapseToggle && (
+                <IconButton
+                  onClick={onCollapseToggle}
+                  $color={c.subText}
+                  aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  aria-expanded={!effectiveCollapsed}
+                >
+                  <HamburgerIcon />
+                </IconButton>
+              )}
+            </>
+          ) : (
+            <>
+              {onCollapseToggle && (
+                <IconButton
+                  onClick={onCollapseToggle}
+                  $color={c.subText}
+                  $marginRight={0.25}
+                  aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  aria-expanded={!effectiveCollapsed}
+                >
+                  <HamburgerIcon size={20} />
+                </IconButton>
+              )}
+              {logo && (!effectiveCollapsed || hoverExpand) && (
+                <LogoWrapper aria-label={storeName || undefined}>{logo}</LogoWrapper>
+              )}
+              {!effectiveCollapsed && storeName && (
                 <StoreName $color={c.text}>{storeName}</StoreName>
-                <StoreUrl $color={c.subText}>{storeUrl}</StoreUrl>
-              </StoreInfo>
-            )}
-            {onCollapseToggle && (
-              <IconButton
-                onClick={onCollapseToggle}
-                $color={c.subText}
-                aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                aria-expanded={!effectiveCollapsed}
-              >
-                <HamburgerIcon />
-              </IconButton>
-            )}
-          </>
-        ) : (
-          <>
-            {onCollapseToggle && (
-              <IconButton
-                onClick={onCollapseToggle}
-                $color={c.subText}
-                $marginRight={0.25}
-                aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                aria-expanded={!effectiveCollapsed}
-              >
-                <HamburgerIcon size={20} />
-              </IconButton>
-            )}
-            {logo && (!effectiveCollapsed || hoverExpand) && (
-              <LogoWrapper aria-label={storeName || undefined}>{logo}</LogoWrapper>
-            )}
-            {!effectiveCollapsed && storeName && <StoreName $color={c.text}>{storeName}</StoreName>}
-          </>
+              )}
+            </>
+          )}
+        </Header>
+
+        {/* Switch stores */}
+        {!effectiveCollapsed && onSwitchStore && (
+          <SwitchStoreRow $divider={c.divider}>
+            <SwitchButton onClick={onSwitchStore} $color={c.subText}>
+              <SwitchIcon />
+              Switch stores
+            </SwitchButton>
+          </SwitchStoreRow>
         )}
-      </Header>
 
-      {/* Switch stores */}
-      {!effectiveCollapsed && onSwitchStore && (
-        <SwitchStoreRow $divider={c.divider}>
-          <SwitchButton onClick={onSwitchStore} $color={c.subText}>
-            <SwitchIcon />
-            Switch stores
-          </SwitchButton>
-        </SwitchStoreRow>
-      )}
+        {/* Nav items */}
+        <NavList>
+          {navItems.map((item) => (
+            <NavItem
+              key={item.id}
+              item={item}
+              collapsed={effectiveCollapsed}
+              isActive={isActive}
+              isHovered={hoveredId === item.id}
+              isExpanded={!!expandedIds[item.id]}
+              hoveredId={hoveredId}
+              colors={c}
+              onNavClick={handleNavClick}
+              onHover={setHoveredId}
+              onClearHover={handleClearHover}
+              onToggleExpand={toggleExpand}
+            />
+          ))}
+        </NavList>
 
-      {/* Nav items */}
-      <NavList>
-        {navItems.map((item) => (
-          <NavItem
-            key={item.id}
-            item={item}
-            collapsed={effectiveCollapsed}
-            isActive={isActive}
-            isHovered={hoveredId === item.id}
-            isExpanded={!!expandedIds[item.id]}
-            hoveredId={hoveredId}
-            colors={c}
-            isDark={isDark}
-            onNavClick={handleNavClick}
-            onHover={setHoveredId}
-            onClearHover={handleClearHover}
-            onToggleExpand={toggleExpand}
-          />
-        ))}
-      </NavList>
-
-      {/* Bottom items */}
-      <BottomNav
-        items={bottomItems}
-        collapsed={effectiveCollapsed}
-        isActive={isActive}
-        hoveredId={hoveredId}
-        colors={c}
-        onHover={setHoveredId}
-        onClearHover={handleClearHover}
-      />
-    </Root>
+        {/* Bottom items */}
+        <BottomNav
+          items={bottomItems}
+          collapsed={effectiveCollapsed}
+          isActive={isActive}
+          hoveredId={hoveredId}
+          colors={c}
+          onHover={setHoveredId}
+          onClearHover={handleClearHover}
+        />
+      </Root>
+    </DarkModeScope>
   );
 };
 

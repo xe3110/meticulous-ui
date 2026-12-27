@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { styled, css, keyframes } from 'styled-components';
 
 // ─── Components ───────────────────────────────────────────────────────────────
@@ -717,9 +717,12 @@ const FeatureCheck = ({ $dark }) => (
 );
 
 // ─── Main Landing Page ────────────────────────────────────────────────────────
-const LandingPage = () => {
+const LandingPage = ({ startsDark }) => {
   // ── Persistence & global state ──
   const [isDark, setIsDark] = useLocalStorage('axion-dark', false);
+  useEffect(() => {
+    if (startsDark) setIsDark(true);
+  }, [startsDark]);
   const isOnline = useOnlineStatus();
   const { width: windowWidth, height: windowHeight } = useWindowSize();
   const isMobile = windowWidth < 768;
@@ -823,7 +826,7 @@ const LandingPage = () => {
 
   // ─── Render ─────────────────────────────────────────────────────────────────
   return (
-    <RootComponent>
+    <RootComponent isDark={isDark}>
       <Page $dark={isDark}>
         {/* ── Toast stack ── */}
         <ToastContainer toasts={toasts} />
@@ -860,8 +863,7 @@ const LandingPage = () => {
                   name='demo-name'
                   value={demoForm.name}
                   onChange={(e) => setDemoForm((f) => ({ ...f, name: e.target.value }))}
-                  color='indigo'
-                  outerBackground={white}
+                  theme='indigo'
                 />
               </FullWidthInput>
               <FullWidthInput>
@@ -870,8 +872,7 @@ const LandingPage = () => {
                   name='demo-company'
                   value={demoForm.company}
                   onChange={(e) => setDemoForm((f) => ({ ...f, company: e.target.value }))}
-                  color='indigo'
-                  outerBackground={white}
+                  theme='indigo'
                 />
               </FullWidthInput>
               <div style={{ width: '100%' }}>
@@ -879,7 +880,6 @@ const LandingPage = () => {
                   style={{
                     fontSize: '1.3rem',
                     fontWeight: 600,
-                    color: blueGray.m600,
                     display: 'block',
                     marginBottom: '0.6rem',
                   }}
@@ -1627,11 +1627,7 @@ const LandingPage = () => {
             <Accordion
               items={FAQ_ITEMS}
               allowMultiple
-              itemBackground={isDark ? blueGray.m800 : '#fff'}
-              itemBorderColor={isDark ? blueGray.m600 : undefined}
-              activeBackground={isDark ? blueGray.m700 : indigo.m50}
-              titleColor={isDark ? white : undefined}
-              bodyColor={isDark ? blueGray.m300 : undefined}
+              activeBackground={isDark ? blueGray.m800 : indigo.m50}
             />
           </div>
         </Section>
@@ -1709,7 +1705,7 @@ const LandingPage = () => {
                 2020.
               </P>
               <Flex $gap='1.2rem' style={{ marginTop: '2rem' }}>
-                <Timer isDigital color='indigo' size={14} showTime showTimeWithSec={false} />
+                <Timer isDigital theme='indigo' size={14} showTime showTimeWithSec={false} />
                 <Flex $gap='0.4rem'>
                   <OnlineDot $online={isOnline} />
                   <span style={{ fontSize: '1.2rem', color: blueGray.m500 }}>
@@ -1893,7 +1889,7 @@ const LandingPage = () => {
   };
 
   return (
-    <RootComponent>
+    <RootComponent isDark={isDark}>
       <ToastContainer toasts={toasts} />
       <div onWheel={(e) => e.stopPropagation()}>
         <Modal isOpen={demoModalOpen} onClose={() => toggleDemoModal(false)} title="Book a live demo" width="52rem">
@@ -1942,7 +1938,7 @@ const LandingPage = () => {
       </section>
       {/* Footer */}
       <footer>
-        <Timer isDigital color="indigo" size={14} showTime showTimeWithSec={false} />
+        <Timer isDigital theme="indigo" size={14} showTime showTimeWithSec={false} />
         <span>{isOnline ? 'All systems operational' : 'Checking…'}</span>
       </footer>
     </RootComponent>
@@ -1952,5 +1948,5 @@ const LandingPage = () => {
       },
     },
   },
-  render: () => <LandingPage />,
+  render: (_, { globals }) => <LandingPage startsDark={globals.colorMode === 'dark'} />,
 };

@@ -5,6 +5,9 @@ import blue from '../../colors/blue';
 import Ripple from '../Ripple';
 import white from '../../colors/white';
 import grey from '../../colors/grey';
+import getPalette from '../../tokens/getPalette';
+import { themeVar } from '../../tokens/theme';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 import { MEDIUM, SIZE } from './constants';
 import PropTypes from 'prop-types';
 import { styled, css } from 'styled-components';
@@ -17,7 +20,8 @@ const ButtonWrapper = styled.button`
   padding: 0.96rem 0.64rem;
   position: relative;
   overflow: hidden;
-  background-color: ${({ $selectedColor, disabled }) => (disabled ? grey.m500 : $selectedColor)};
+  background-color: ${({ $selectedColor, disabled }) =>
+    disabled ? themeVar('border', grey.m500) : $selectedColor};
   cursor: ${({ disabled, $isLoading }) =>
     disabled ? 'not-allowed' : $isLoading ? 'auto' : 'pointer'};
 
@@ -61,6 +65,11 @@ const ButtonContainer = styled.div`
   position: relative;
   border-radius: 0.96rem;
 
+  &:has(:focus-visible) {
+    outline: 2px solid ${themeVar('focusRing', 'transparent')};
+    outline-offset: 2px;
+  }
+
   ${({ disabled, $isLoading }) =>
     !(disabled || $isLoading) &&
     css`
@@ -88,8 +97,30 @@ const SpinnerWrapper = styled.div`
   pointer-events: none;
 `;
 
-const Rippled = ({ theme, children }) => (
-  <Ripple rippleColor={theme['m100']} borderRadius='0.96rem'>
+// Used when no `theme` prop is given.
+const DEFAULT_SHADES = {
+  m100: themeVar('surfaceMuted', blue.m100),
+  m400: themeVar('primary', blue.m400),
+  m500: themeVar('primaryHover', blue.m500),
+  m600: themeVar('primaryActive', blue.m600),
+};
+
+// White has no shades, so the browser's button color shows, and that is grey in dark mode.
+const WHITE_SHADES = { m100: grey.m300, m400: white, m500: grey.m100, m600: grey.m200 };
+
+const getShades = (theme, isDark) => {
+  const palette = getPalette(theme) ?? DEFAULT_SHADES;
+  return isDark && palette === white ? WHITE_SHADES : palette;
+};
+
+const getTextColor = (theme, shades, disabled) => {
+  if (disabled) return themeVar('textSecondary', white);
+  if (['white', 'yellow'].includes(theme) || shades === colors.yellow) return grey.m600;
+  return shades === DEFAULT_SHADES ? themeVar('onPrimary', white) : white;
+};
+
+const Rippled = ({ rippleColor, children }) => (
+  <Ripple rippleColor={rippleColor} borderRadius='0.96rem'>
     {children}
   </Ripple>
 );
@@ -97,7 +128,7 @@ const Rippled = ({ theme, children }) => (
 const Button = (props) => {
   const {
     children,
-    theme = blue,
+    theme,
     size = MEDIUM,
     width,
     leftIcon,
@@ -109,6 +140,7 @@ const Button = (props) => {
     ...rest
   } = props || {};
 
+  const { isDark } = useDarkMode();
   const lastKeyPressRef = useRef(0);
 
   const handleKeyDown = (e) => {
@@ -123,10 +155,11 @@ const Button = (props) => {
     }
     onKeyDown?.(e);
   };
-  const { m400: selectedColor, m500: hoverColor, m600: activeColor } = colors[theme] ?? blue;
+  const shades = getShades(theme, isDark);
+  const { m400: selectedColor, m500: hoverColor, m600: activeColor } = shades;
   const { height: $height, width: $width, font: $font } = SIZE[size] || {};
 
-  const txtClr = ['white', 'yellow'].includes(theme) ? grey.m600 : white;
+  const txtClr = getTextColor(theme, shades, props.disabled);
 
   const btnChild = (
     <ButtonWrapper
@@ -157,7 +190,7 @@ const Button = (props) => {
       style={style}
       {...{ $height, $width: width || $width, disabled: props.disabled, $isLoading: isLoading }}
     >
-      {isLoading ? btnChild : <Rippled theme={theme}>{btnChild}</Rippled>}
+      {isLoading ? btnChild : <Rippled rippleColor={shades.m100}>{btnChild}</Rippled>}
     </ButtonContainer>
   );
 };
@@ -165,8 +198,8 @@ const Button = (props) => {
 Button.propTypes = {
   /** Button label or content */
   children: PropTypes.node,
-  /** Color theme key from the meticulous-ui color map. Defaults to `'blue'` */
-  theme: PropTypes.string,
+  /** Color key (e.g. `'teal'`) or palette object. Defaults to the theme's primary color */
+  theme: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   /** Button size variant: `'small'`, `'medium'`, `'large'`, or `'ex-large'` */
   size: PropTypes.string,
   /** Override the button width */

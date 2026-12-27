@@ -1,6 +1,7 @@
 import Spinner from '../src/components/Spinner/Spinner';
 import { H4 } from '../src/components/Typography/Headings';
 import P from '../src/components/Typography/P';
+import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
 const SpinnerWrapper = () => {
   return <Spinner />;
@@ -29,35 +30,7 @@ export default {
     },
   },
   argTypes: {
-    color: {
-      description: "Color theme key (e.g. `'green'`, `'blue'`) or a raw color value",
-      control: 'select',
-      options: [
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ],
-    },
+    theme: themeArgType,
     size: {
       description: "Spinner size: `'small'`, `'medium'`, or `'large'`",
       control: 'select',
@@ -144,15 +117,13 @@ export const Colors = {
 import Spinner from 'meticulous-ui/components/Spinner';
 import P from 'meticulous-ui/components/Typography/P';
 
-const COLORS = ['amber', 'blue', 'brown', 'cyan', 'deepPurple', 'grey', 'indigo',
-  'lightGreen', 'orange', 'purple', 'teal', 'white', 'black', 'blueGray', 'cider',
-  'deepOrange', 'green', 'lightBlue', 'lime', 'pink', 'red', 'violet', 'yellow'];
+const COLORS = ${THEMES_SOURCE};
 
 const Colors = () => (
   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '5rem', width: '70rem', margin: '2rem 5rem' }}>
     {COLORS.map((color) => (
       <div key={color} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Spinner color={color} />
+        <Spinner theme={color} />
         <div style={{ marginTop: '1rem', textAlign: 'center' }}>
           <P>{color}</P>
         </div>
@@ -175,33 +146,9 @@ const Colors = () => (
         margin: '2rem 0',
       }}
     >
-      {[
-        'amber',
-        'blue',
-        'brown',
-        'cyan',
-        'deepPurple',
-        'grey',
-        'indigo',
-        'lightGreen',
-        'orange',
-        'purple',
-        'teal',
-        'white',
-        'black',
-        'blueGray',
-        'cider',
-        'deepOrange',
-        'green',
-        'lightBlue',
-        'lime',
-        'pink',
-        'red',
-        'violet',
-        'yellow',
-      ].map((clr) => (
+      {THEMES.map((clr) => (
         <div key={clr} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <Spinner color={clr} />
+          <Spinner theme={clr} />
           <div style={{ marginTop: '1rem', textAlign: 'center' }}>
             <P>{clr}</P>
           </div>
@@ -212,6 +159,6 @@ const Colors = () => (
 };
 
 Default.args = {
-  color: 'green',
+  theme: 'green',
   size: 'medium',
 };

@@ -14,9 +14,11 @@ import WarningTriangleFilled from '../Icons/WarningTriangleFilled';
 // colors
 import white from '../../colors/white';
 import grey from '../../colors/grey';
+import { themeVar } from '../../tokens/theme';
+import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 
 // constants
-import { COLOR_MAP, INFO_COLORS, INFO, ERROR, SUCCESS, WARNING } from './constants';
+import { COLOR_MAP, DARK_COLOR_MAP, INFO, ERROR, SUCCESS, WARNING } from './constants';
 
 const outerRingGrow = keyframes`
   from { transform: scale(0); }
@@ -52,6 +54,7 @@ const slideOut = keyframes`
 `;
 
 const ToastsContainer = styled.div`
+  ${({ $scope }) => $scope}
   position: fixed;
   top: 1.6rem;
   right: 1.6rem;
@@ -63,6 +66,7 @@ const ToastsContainer = styled.div`
 `;
 
 const ToastWrapper = styled.div`
+  ${({ $scope }) => $scope}
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -253,7 +257,7 @@ const ProgressRing = styled.svg`
 const Title = styled.div`
   font-weight: 600;
   font-size: 1.92rem;
-  color: ${grey.m800};
+  color: ${themeVar('textPrimary', grey.m800)};
 
   @media screen and (max-width: 480px) {
     font-size: 1.72rem;
@@ -287,7 +291,7 @@ const Message = styled.div`
 const Subtitle = styled.div`
   font-weight: 400;
   font-size: 1.6rem;
-  color: ${grey.m700};
+  color: ${themeVar('textSecondary', grey.m700)};
 
   @media screen and (max-width: 480px) {
     font-size: 1.44rem;
@@ -347,7 +351,8 @@ const Logo = ({ type, $main, $side }) => {
 
 const EMPTY_TOASTS = [];
 
-export const ToastContainer = ({ toasts = EMPTY_TOASTS, ...rest }) => {
+export const ToastContainer = ({ toasts = EMPTY_TOASTS, isDark: isDarkProp, ...rest }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp, { isPortal: true });
   const [allToasts, setAllToasts] = useState(toasts);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -366,12 +371,18 @@ export const ToastContainer = ({ toasts = EMPTY_TOASTS, ...rest }) => {
   );
 
   return createPortal(
-    <ToastsContainer {...rest}>{[...allToasts].reverse().map(renderToasts)}</ToastsContainer>,
+    <DarkModeScope value={isDark}>
+      <ToastsContainer $scope={scope} {...rest}>
+        {[...allToasts].reverse().map(renderToasts)}
+      </ToastsContainer>
+    </DarkModeScope>,
     document.body
   );
 };
 
 ToastContainer.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Array of toast config objects, each with `{ id, type, title, subtitle, duration, onExpire }` */
   toasts: PropTypes.arrayOf(
     PropTypes.shape({
@@ -401,8 +412,10 @@ const Toast = ({
   hasClockwiseRotation = false,
   title,
   subtitle,
+  isDark: isDarkProp,
   ...rest
 }) => {
+  const { isDark, scope } = useDarkMode(isDarkProp);
   const [show, setShow] = useState(visible);
   const [fadeOut, setFadeOut] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -436,12 +449,14 @@ const Toast = ({
     startTimer(remainingRef.current);
   };
 
-  const { main: $main, side: $side, bg } = COLOR_MAP[type] ?? INFO_COLORS;
+  const colorMap = isDark ? DARK_COLOR_MAP : COLOR_MAP;
+  const { main: $main, side: $side, bg } = colorMap[type] ?? colorMap[INFO];
 
   if (show) {
     return (
       <ToastWrapper
         $bg={bg}
+        $scope={scope}
         role={type === ERROR ? 'alert' : 'status'}
         aria-live={type === ERROR ? 'assertive' : 'polite'}
         aria-atomic='true'
@@ -467,7 +482,11 @@ const Toast = ({
             <circle cx='14' cy='14' r='12' />
             <circle cx='14' cy='14' r='12' />
           </ProgressRing>
-          <Close aria-label='Close notification' size={13} color={grey.m600} />
+          <Close
+            aria-label='Close notification'
+            size={13}
+            color={themeVar('textSecondary', grey.m600)}
+          />
         </CloseButtonContainer>
       </ToastWrapper>
     );
@@ -475,6 +494,8 @@ const Toast = ({
 };
 
 Toast.propTypes = {
+  /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
+  isDark: PropTypes.bool,
   /** Notification variant: `'info'`, `'success'`, `'warning'`, or `'error'`. Defaults to `'info'` */
   type: PropTypes.string,
   /** Controls initial visibility. Defaults to `true` */

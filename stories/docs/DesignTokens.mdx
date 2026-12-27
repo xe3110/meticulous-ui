@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+
+import * as TokenStories from '../DesignTokens.stories';
+
+<Meta title='Tokens/Design Tokens' of={TokenStories} />
+
+# Design Tokens
+
+Import from `meticulous-ui/tokens`. Sizes are in rem and assume the 62.5% root font size set by `RootComponent`, so `1rem` is 10px.
+
+```jsx
+import { spacing, radii, media } from 'meticulous-ui/tokens';
+
+const Card = styled.div`
+  padding: ${spacing.lg};
+  border-radius: ${radii.md};
+
+  @media ${media.up('md')} {
+    padding: ${spacing.xl};
+  }
+`;
+```
+
+## Spacing
+
+<Canvas of={TokenStories.Spacing} />
+
+## Radii
+
+<Canvas of={TokenStories.Radii} />
+
+## Shadows
+
+<Canvas of={TokenStories.Shadows} />
+
+## Font Sizes
+
+<Canvas of={TokenStories.FontSizes} />
+
+## Breakpoints
+
+Minimum widths in pixels. Use `media.up`, `media.down` and `media.between` to build queries.
+
+<Canvas of={TokenStories.Breakpoints} />
+
+## Z-index
+
+<Canvas of={TokenStories.ZIndex} />
+
+## Motion
+
+<Canvas of={TokenStories.Motion} />
+
+## Semantic Colors
+
+`themeVars` holds a CSS variable reference for each of these. See ThemeProvider.
+
+<Canvas of={TokenStories.LightTheme} />
+
+<Canvas of={TokenStories.DarkTheme} />

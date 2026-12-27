@@ -3,6 +3,9 @@ import Input from '../src/components/Input/Input';
 import Search from '../src/components/Icons/Search';
 import StarOutline from '../src/components/Icons/StarOutline';
 
+import capFirstLetter from '../src/utils/capFirstLetter';
+import { themeArgType, THEMES, THEMES_SOURCE, isDarkArgType, darkStory } from './themes';
+
 export default {
   title: 'Atoms/Input',
   component: Input,
@@ -21,7 +24,7 @@ export default {
             const onChange = (v) => setVal(v.target.value);
 
             return (
-              <Input label='Value' value={val} onChange={onChange} color='blue' size='20' />
+              <Input label='Value' value={val} onChange={onChange} theme='blue' size='20' />
             )
           }
         `,
@@ -29,23 +32,8 @@ export default {
     },
   },
   argTypes: {
-    color: {
-      control: 'select',
-      options: [
-        'blue',
-        'green',
-        'red',
-        'green',
-        'yellow',
-        'orange',
-        'black',
-        'grey',
-        'violet',
-        'teal',
-        'purple',
-        'pink',
-      ],
-    },
+    isDark: isDarkArgType,
+    theme: themeArgType,
     size: {
       control: { type: 'number' },
       description: 'Mandatory numeric prop representing current page',
@@ -101,7 +89,7 @@ export const Default = (args) => {
     <Input
       label='Value'
       value={val}
-      color={args?.color}
+      theme={args?.theme}
       size={args?.size}
       disabled={!!args?.disabled}
       hasError={!!args?.hasError}
@@ -126,7 +114,7 @@ export const DifferentColor = {
 import { useState } from 'react';
 import Input from 'meticulous-ui/components/Input/Input';
 
-const COLORS = ['blue', 'yellow', 'red', 'green', 'orange', 'black', 'grey', 'violet', 'teal', 'purple', 'pink'];
+const COLORS = ${THEMES_SOURCE};
 
 const DifferentColor = () => {
   const [vals, setVals] = useState(Object.fromEntries(COLORS.map((c) => [c, ''])));
@@ -137,7 +125,7 @@ const DifferentColor = () => {
           key={color}
           label={color.charAt(0).toUpperCase() + color.slice(1)}
           value={vals[color]}
-          color={color}
+          theme={color}
           size='30'
           onChange={(e) => setVals((v) => ({ ...v, [color]: e.target.value }))}
         />
@@ -150,43 +138,21 @@ const DifferentColor = () => {
     },
   },
   render: () => {
-    const [val1, setVal1] = useState('');
-    const [val2, setVal2] = useState('');
-    const [val3, setVal3] = useState('');
-    const [val4, setVal4] = useState('');
-    const [val5, setVal5] = useState('');
-    const [val6, setVal6] = useState('');
-    const [val7, setVal7] = useState('');
-    const [val8, setVal8] = useState('');
-    const [val9, setVal9] = useState('');
-    const [val10, setVal10] = useState('');
-    const [val11, setVal11] = useState('');
-
-    const onChange1 = (v) => setVal1(v.target.value);
-    const onChange2 = (v) => setVal2(v.target.value);
-    const onChange3 = (v) => setVal3(v.target.value);
-    const onChange4 = (v) => setVal4(v.target.value);
-    const onChange5 = (v) => setVal5(v.target.value);
-    const onChange6 = (v) => setVal6(v.target.value);
-    const onChange7 = (v) => setVal7(v.target.value);
-    const onChange8 = (v) => setVal8(v.target.value);
-    const onChange9 = (v) => setVal9(v.target.value);
-    const onChange10 = (v) => setVal10(v.target.value);
-    const onChange11 = (v) => setVal11(v.target.value);
+    const [vals, setVals] = useState({});
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.8rem' }}>
-        <Input label='Blue' value={val1} color='blue' size='30' onChange={onChange1} />
-        <Input label='Yellow' value={val2} color='yellow' size='30' onChange={onChange2} />
-        <Input label='Red' value={val3} color='red' size='30' onChange={onChange3} />
-        <Input label='Green' value={val4} color='green' size='30' onChange={onChange4} />
-        <Input label='Orange' value={val5} color='orange' size='30' onChange={onChange5} />
-        <Input label='Black' value={val6} color='black' size='30' onChange={onChange6} />
-        <Input label='Grey' value={val7} color='grey' size='30' onChange={onChange7} />
-        <Input label='Violet' value={val8} color='violet' size='30' onChange={onChange8} />
-        <Input label='Teal' value={val9} color='teal' size='30' onChange={onChange9} />
-        <Input label='Purple' value={val10} color='purple' size='30' onChange={onChange10} />
-        <Input label='Pink' value={val11} color='pink' size='30' onChange={onChange11} />
+        {THEMES.map((theme) => (
+          <Input
+            key={theme}
+            name={theme}
+            label={capFirstLetter(theme)}
+            value={vals[theme] ?? ''}
+            theme={theme}
+            size='30'
+            onChange={(e) => setVals((prev) => ({ ...prev, [theme]: e.target.value }))}
+          />
+        ))}
       </div>
     );
   },
@@ -210,7 +176,7 @@ const NoAutoComplete = () => {
     <Input
       label='Without AutoComplete'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value)}
       disableAutoComplete
@@ -230,7 +196,7 @@ const NoAutoComplete = () => {
       <Input
         label='Without AutoComplete'
         value={val}
-        color='blue'
+        theme='blue'
         size='30'
         onChange={onChange}
         disableAutoComplete
@@ -252,8 +218,8 @@ import Input from 'meticulous-ui/components/Input/Input';
 
 const Disabled = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.8rem' }}>
-    <Input label='Disabled without value' value='' color='blue' size='30' onChange={() => {}} disabled />
-    <Input label='Disabled with value' value='Default value' color='blue' size='30' onChange={() => {}} disabled />
+    <Input label='Disabled without value' value='' theme='blue' size='30' onChange={() => {}} disabled />
+    <Input label='Disabled with value' value='Default value' theme='blue' size='30' onChange={() => {}} disabled />
   </div>
 );
         `,
@@ -272,7 +238,7 @@ const Disabled = () => (
         <Input
           label='Disabled without value'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           disabled
@@ -280,7 +246,7 @@ const Disabled = () => (
         <Input
           label='Disabled with value'
           value={val2}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange2}
           disabled
@@ -313,7 +279,7 @@ const HelperText = () => {
     <Input
       label='With helper text'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={onChange}
       helperText={\`\${MAX_CHARS_LIMIT - val.length}/\${MAX_CHARS_LIMIT} characters allowed\`}
@@ -337,7 +303,7 @@ const HelperText = () => {
         <Input
           label='With helper text'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           helperText={`${MAX_CHARS_LIMIT - val1.length}/${MAX_CHARS_LIMIT} characters allowed`}
@@ -367,7 +333,7 @@ const ErrorState = () => {
     <Input
       label='Error State'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value.slice(0, MAX_CHARS_LIMIT))}
       helperText={\`Max. \${MAX_CHARS_LIMIT} characters allowed\`}
@@ -392,7 +358,7 @@ const ErrorState = () => {
         <Input
           label='Error State'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           helperText={`Max. ${MAX_CHARS_LIMIT} characters allowed`}
@@ -421,7 +387,7 @@ const AutoFocus = () => {
     <Input
       label='Auto Focus'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value)}
       autoFocus
@@ -445,7 +411,7 @@ const AutoFocus = () => {
         <Input
           label='Auto Focus'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           autoFocus
@@ -473,7 +439,7 @@ const WithoutLabel = () => {
     <Input
       placeholder='With helper text'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value)}
     />
@@ -495,7 +461,7 @@ const WithoutLabel = () => {
         <Input
           placeholder='With helper text'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
         />
@@ -523,7 +489,7 @@ const WithLeftIcon = () => {
     <Input
       label='With Left Icon'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value)}
       leftIcon={Search}
@@ -546,7 +512,7 @@ const WithLeftIcon = () => {
         <Input
           label='With Left Icon'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           leftIcon={Search}
@@ -575,7 +541,7 @@ const WithRightIcon = () => {
     <Input
       label='With Right Icon'
       value={val}
-      color='blue'
+      theme='blue'
       size='30'
       onChange={(e) => setVal(e.target.value)}
       rightIcon={StarOutline}
@@ -598,7 +564,7 @@ const WithRightIcon = () => {
         <Input
           label='With Right Icon'
           value={val1}
-          color='blue'
+          theme='blue'
           size='30'
           onChange={onChange1}
           rightIcon={StarOutline}
@@ -612,13 +578,23 @@ Default.storyName = 'Input';
 
 Default.args = {
   name: 'input',
-  color: 'blue',
+  theme: 'blue',
   size: 20,
   helperText: '',
   background: 'transparent',
-  outerBackground: 'white',
   disableAutoComplete: false,
   disabled: false,
   hasError: false,
   autoFocus: false,
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import Input from 'meticulous-ui/components/Input/Input';
+
+const App = () => (
+  <Input isDark name='email' label='Email' />
+);
+`
+);

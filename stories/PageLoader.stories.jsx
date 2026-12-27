@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import PageLoader from '../src/components/PageLoader';
+import { themeArgType } from './themes';
 
 export default {
   title: 'Atoms/PageLoader',
@@ -22,22 +23,7 @@ export default {
     },
   },
   argTypes: {
-    theme: {
-      control: 'select',
-      options: [
-        'blue',
-        'green',
-        'red',
-        'yellow',
-        'orange',
-        'black',
-        'grey',
-        'violet',
-        'teal',
-        'purple',
-        'pink',
-      ],
-    },
+    theme: themeArgType,
     color: {
       control: 'text',
       description: 'Custom color for the loader. Overrides theme color if provided.',

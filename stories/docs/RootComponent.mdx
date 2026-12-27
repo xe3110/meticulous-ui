@@ -20,6 +20,12 @@ const App = () => <RootComponent>{/* rest of your app */}</RootComponent>;
 
 <Canvas of={RootComponentStories.Default} />
 
+## Dark
+
+Set `isDark` on the `RootComponent` at the top of the app to switch the page background and every component inside.
+
+<Canvas of={RootComponentStories.Dark} />
+
 ## Props
 
 <table>
@@ -53,6 +59,19 @@ const App = () => <RootComponent>{/* rest of your app */}</RootComponent>;
       <td>
         Any additional props (<code>className</code>, <code>style</code>, <code>id</code>, etc.) are
         spread onto the underlying <code>&lt;div&gt;</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
       </td>
     </tr>
   </tbody>

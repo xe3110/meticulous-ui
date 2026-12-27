@@ -3,31 +3,8 @@ import DatePicker from '../src/components/DatePicker/DatePicker';
 import { H6 } from '../src/components/Typography/Headings';
 import P from '../src/components/Typography/P';
 import grey from '../src/colors/grey';
-
-const THEMES = [
-  'amber',
-  'blue',
-  'brown',
-  'cyan',
-  'deepPurple',
-  'grey',
-  'indigo',
-  'lightGreen',
-  'orange',
-  'purple',
-  'teal',
-  'black',
-  'blueGray',
-  'cider',
-  'deepOrange',
-  'green',
-  'lightBlue',
-  'lime',
-  'pink',
-  'red',
-  'violet',
-  'yellow',
-];
+import { themeVar } from '../src/tokens/theme';
+import { themeArgType, THEMES, THEMES_SOURCE, isDarkArgType, darkStory } from './themes';
 
 export default {
   title: 'Molecules/DatePicker',
@@ -47,17 +24,14 @@ import DatePicker from 'meticulous-ui/components/DatePicker';
 const Example = () => {
   const [date, setDate] = useState(null);
   return <DatePicker theme="blue" onChange={setDate} />;
+  argTypes: { isDark: isDarkArgType },
 };
         `,
       },
     },
   },
   argTypes: {
-    theme: {
-      description: 'Color theme key from the meticulous-ui color map',
-      control: 'select',
-      options: THEMES,
-    },
+    theme: themeArgType,
     mode: {
       description:
         'Initial selection mode. Can be switched via the built-in toggle unless `showModeToggle` is false.',
@@ -104,12 +78,12 @@ export const Default = (args) => {
         rangeValue={isRange ? value : undefined}
       />
       {!isRange && value && (
-        <P style={{ marginTop: '1rem', color: grey.m700 }}>
+        <P style={{ marginTop: '1rem', color: themeVar('textSecondary', grey.m700) }}>
           Selected: <strong>{value.toDateString()}</strong>
         </P>
       )}
       {isRange && value[0] && value[1] && (
-        <P style={{ marginTop: '1rem', color: grey.m700 }}>
+        <P style={{ marginTop: '1rem', color: themeVar('textSecondary', grey.m700) }}>
           Range: <strong>{value[0].toDateString()}</strong> →{' '}
           <strong>{value[1].toDateString()}</strong>
         </P>
@@ -157,7 +131,7 @@ const RangeSelection = () => {
       <div style={{ padding: '2rem' }}>
         <DatePicker mode='range' showModeToggle={false} onChange={setRange} rangeValue={range} />
         {from && to && (
-          <P style={{ marginTop: '1rem', color: grey.m700 }}>
+          <P style={{ marginTop: '1rem', color: themeVar('textSecondary', grey.m700) }}>
             Range: <strong>{from.toDateString()}</strong> → <strong>{to.toDateString()}</strong>
           </P>
         )}
@@ -187,7 +161,7 @@ weekEnd.setDate(today.getDate() + 4);
 
 const Themes = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', padding: '2rem' }}>
-    {['amber','blue','cyan','deepPurple','green','indigo','orange','pink','purple','red','teal','violet'].map((t) => (
+    {${THEMES_SOURCE}.map((t) => (
       <div key={t}>
         <p style={{ marginBottom: '0.5rem', fontWeight: 600, fontSize: '12px', color: grey.m700 }}>{t}</p>
         <DatePicker theme={t} mode="range" rangeValue={[today, weekEnd]} showModeToggle={false} showFooter={false} />
@@ -212,7 +186,7 @@ const Themes = () => (
                 marginBottom: '1rem',
                 fontWeight: 600,
                 fontSize: '1.8rem',
-                color: grey.m700,
+                color: themeVar('textSecondary', grey.m700),
               }}
             >
               {t}
@@ -351,7 +325,13 @@ const MinMaxDates = () => {
     const [date, setDate] = useState(null);
     return (
       <div style={{ padding: '2rem' }}>
-        <P style={{ marginBottom: '1rem', color: grey.m700, fontSize: '13px' }}>
+        <P
+          style={{
+            marginBottom: '1rem',
+            color: themeVar('textSecondary', grey.m700),
+            fontSize: '13px',
+          }}
+        >
           Only the next 7 days are selectable.
         </P>
         <DatePicker value={date} onChange={setDate} minDate={today} maxDate={weekEnd} />
@@ -399,7 +379,7 @@ const NoFooter = () => {
       <div style={{ padding: '2rem' }}>
         <DatePicker showFooter={false} value={date} onChange={setDate} />
         {date && (
-          <P style={{ marginTop: '1rem', color: grey.m700 }}>
+          <P style={{ marginTop: '1rem', color: themeVar('textSecondary', grey.m700) }}>
             Picked:{' '}
             <strong>
               {Array.isArray(date)
@@ -449,7 +429,13 @@ const NoModeToggle = () => {
     const [range, setRange] = useState([null, null]);
     return (
       <div style={{ padding: '2rem' }}>
-        <P style={{ marginBottom: '1rem', color: grey.m700, fontSize: '13px' }}>
+        <P
+          style={{
+            marginBottom: '1rem',
+            color: themeVar('textSecondary', grey.m700),
+            fontSize: '13px',
+          }}
+        >
           Range-only picker — no mode toggle shown.
         </P>
         <DatePicker mode='range' showModeToggle={false} rangeValue={range} onChange={setRange} />
@@ -505,3 +491,14 @@ const SideBySide = () => {
     );
   },
 };
+
+export const Dark = darkStory(
+  Default,
+  `
+import DatePicker from 'meticulous-ui/components/DatePicker';
+
+const App = () => (
+  <DatePicker isDark onChange={setDate} />
+);
+`
+);

@@ -1,10 +1,9 @@
 import React from 'react';
 import { styled } from 'styled-components';
-import { grey, white } from '../../../colors';
 
 const BadgeEl = styled.span`
-  background: ${({ $isDark }) => ($isDark ? grey.m600 : grey.m900)};
-  color: ${white};
+  background: ${({ $bg }) => $bg};
+  color: ${({ $text }) => $text};
   font-size: 0.6875rem;
   font-weight: 600;
   border-radius: 0.25rem;
@@ -15,8 +14,8 @@ const BadgeEl = styled.span`
   display: inline-block;
 `;
 
-const Badge = ({ count, isDark }) => (
-  <BadgeEl $isDark={isDark} aria-label={`${count} items`}>
+const Badge = ({ count, colors: c }) => (
+  <BadgeEl $bg={c.badgeBg} $text={c.badgeText} aria-label={`${count} items`}>
     {count}
   </BadgeEl>
 );

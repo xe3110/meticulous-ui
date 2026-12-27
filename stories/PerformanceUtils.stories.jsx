@@ -1,13 +1,7 @@
 import { useState, useRef, useEffect, Suspense } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import purple from '../src/colors/purple';
-import amber from '../src/colors/amber';
-import pink from '../src/colors/pink';
-import lightGreen from '../src/colors/lightGreen';
-import lime from '../src/colors/lime';
-import red from '../src/colors/red';
+import { amber, blueGray, lightGreen, lime, pink, purple, red, surface } from './palettes';
 import white from '../src/colors/white';
 
 import debounce from '../src/utils/debounce';
@@ -35,7 +29,7 @@ const MaxWidth = styled.div`
 `;
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -95,8 +89,8 @@ const Code = styled.code`
 `;
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -204,7 +198,7 @@ const DebouncePage = () => {
     <StoryPage $bg={purple.m50}>
       <MaxWidth>
         <Card $accent={purple.m500}>
-          <CardHeader $bg={white} $border={purple.m100}>
+          <CardHeader $bg={surface} $border={purple.m100}>
             <div>
               <FnName $color={purple.m900} $bg={purple.m100}>
                 debounce
@@ -221,7 +215,7 @@ const DebouncePage = () => {
             <div>
               <SectionLabel $color={purple.m700}>Demo</SectionLabel>
               <DemoInput
-                $color={purple.m200}
+                $color={purple.fill.m200}
                 $focusColor={purple.m500}
                 placeholder='Type to search…'
                 onChange={handleChange}
@@ -292,7 +286,7 @@ const ThrottlePage = () => {
     <StoryPage $bg={amber.m50}>
       <MaxWidth>
         <Card $accent={amber.m600}>
-          <CardHeader $bg={white} $border={amber.m100}>
+          <CardHeader $bg={surface} $border={amber.m100}>
             <div>
               <FnName $color={amber.m900} $bg={amber.m100}>
                 throttle
@@ -309,7 +303,7 @@ const ThrottlePage = () => {
             <div>
               <SectionLabel $color={amber.m800}>Demo (1 s throttle window)</SectionLabel>
               <DemoRow>
-                <DemoButton $bg={amber.m600} onClick={handleClick}>
+                <DemoButton $bg={amber.fill.m600} onClick={handleClick}>
                   Click me fast!
                 </DemoButton>
               </DemoRow>
@@ -385,7 +379,7 @@ const MemoizePage = () => {
     <StoryPage $bg={pink.m50}>
       <MaxWidth>
         <Card $accent={pink.m500}>
-          <CardHeader $bg={white} $border={pink.m100}>
+          <CardHeader $bg={surface} $border={pink.m100}>
             <div>
               <FnName $color={pink.m900} $bg={pink.m100}>
                 memoize
@@ -421,10 +415,10 @@ const MemoizePage = () => {
                 </label>
               </DemoRow>
               <DemoRow>
-                <DemoButton $bg={blueGray.m500} onClick={() => runFib(false)}>
+                <DemoButton $bg={blueGray.fill.m500} onClick={() => runFib(false)}>
                   Run without memoize
                 </DemoButton>
-                <DemoButton $bg={pink.m500} onClick={() => runFib(true)}>
+                <DemoButton $bg={pink.fill.m500} onClick={() => runFib(true)}>
                   Run with memoize
                 </DemoButton>
               </DemoRow>
@@ -517,7 +511,7 @@ const LazyLoadComponentPage = () => {
     <StoryPage $bg={lightGreen.m50}>
       <MaxWidth>
         <Card $accent={lightGreen.m600}>
-          <CardHeader $bg={white} $border={lightGreen.m100}>
+          <CardHeader $bg={surface} $border={lightGreen.m100}>
             <div>
               <FnName $color={lightGreen.m900} $bg={lightGreen.m100}>
                 lazyLoadComponent
@@ -533,7 +527,7 @@ const LazyLoadComponentPage = () => {
           <CardBody>
             <div>
               <SectionLabel $color={lightGreen.m800}>Demo (simulated 800 ms load)</SectionLabel>
-              <DemoButton $bg={lightGreen.m600} onClick={handleLoad} disabled={showLazy}>
+              <DemoButton $bg={lightGreen.fill.m600} onClick={handleLoad} disabled={showLazy}>
                 {showLazy ? 'Loading…' : 'Load lazy component'}
               </DemoButton>
               {showLazy && LazyComp && (
@@ -599,7 +593,7 @@ const RequestIdleTaskPage = () => {
     <StoryPage $bg={lime.m50}>
       <MaxWidth>
         <Card $accent={lime.m700}>
-          <CardHeader $bg={white} $border={lime.m100}>
+          <CardHeader $bg={surface} $border={lime.m100}>
             <div>
               <FnName $color={lime.m900} $bg={lime.m100}>
                 requestIdleTask
@@ -616,7 +610,7 @@ const RequestIdleTaskPage = () => {
           <CardBody>
             <div>
               <SectionLabel $color={lime.m800}>Demo</SectionLabel>
-              <DemoButton $bg={lime.m700} onClick={queueTask}>
+              <DemoButton $bg={lime.fill.m700} onClick={queueTask}>
                 Queue idle task
               </DemoButton>
               {tasks.length > 0 && (
@@ -703,7 +697,7 @@ const RafThrottlePage = () => {
     <StoryPage $bg={red.m50}>
       <MaxWidth>
         <Card $accent={red.m500}>
-          <CardHeader $bg={white} $border={red.m100}>
+          <CardHeader $bg={surface} $border={red.m100}>
             <div>
               <FnName $color={red.m900} $bg={red.m100}>
                 rafThrottle
@@ -740,7 +734,7 @@ const RafThrottlePage = () => {
               </div>
               <StatBox style={{ marginTop: '1.6rem' }}>
                 <Stat $bg={red.m50}>
-                  <StatValue $color={red.m300}>{raw}</StatValue>
+                  <StatValue $color={red.fill.m300}>{raw}</StatValue>
                   <StatLabel>Raw mousemove events</StatLabel>
                 </Stat>
                 <Stat $bg={red.m50}>
@@ -748,7 +742,7 @@ const RafThrottlePage = () => {
                   <StatLabel>RAF-throttled calls</StatLabel>
                 </Stat>
               </StatBox>
-              <DemoButton $bg={blueGray.m400} onClick={reset} style={{ marginTop: '1.2rem' }}>
+              <DemoButton $bg={blueGray.fill.m400} onClick={reset} style={{ marginTop: '1.2rem' }}>
                 Reset counters
               </DemoButton>
             </div>

@@ -14,6 +14,12 @@ A one-time password input that renders a row of single-character boxes. Automati
 
 <Controls of={OtpInputStories.Default} />
 
+## Dark
+
+Set `isDark` for a dark background, or set it once for the whole app. See Dark Mode.
+
+<Canvas of={OtpInputStories.Dark} />
+
 ## Props
 
 <table>
@@ -69,6 +75,29 @@ A one-time password input that renders a row of single-character boxes. Automati
       </td>
       <td>—</td>
       <td>Called when all boxes are filled</td>
+    </tr>
+    <tr>
+      <td>
+        <code>theme</code>
+      </td>
+      <td>
+        <code>string | object</code>
+      </td>
+      <td>—</td>
+      <td>Focus color: a palette name or palette object</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

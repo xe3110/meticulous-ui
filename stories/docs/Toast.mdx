@@ -14,6 +14,12 @@ Click the buttons in the preview below to trigger each toast type.
 
 <Canvas of={ToastStories.Default} />
 
+## Dark
+
+Set `isDark` on `ToastContainer`; its toasts follow.
+
+<Canvas of={ToastStories.Dark} />
+
 ## Props
 
 ### `ToastContainer`
@@ -53,6 +59,19 @@ Click the buttons in the preview below to trigger each toast type.
       </td>
       <td>—</td>
       <td>State updater called when a toast is dismissed</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>
@@ -103,6 +122,19 @@ Click the buttons in the preview below to trigger each toast type.
         <code>string</code>
       </td>
       <td>Optional secondary line of text</td>
+    </tr>
+    <tr>
+      <td>
+        <code>isDark</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>inherited</td>
+      <td>
+        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
+        when not set
+      </td>
     </tr>
   </tbody>
 </table>

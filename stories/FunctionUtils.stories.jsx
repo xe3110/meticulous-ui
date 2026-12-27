@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import { styled } from 'styled-components';
 
-import blueGray from '../src/colors/blueGray';
-import purple from '../src/colors/purple';
-import grey from '../src/colors/grey';
-import teal from '../src/colors/teal';
-import deepOrange from '../src/colors/deepOrange';
-import cyan from '../src/colors/cyan';
-import indigo from '../src/colors/indigo';
-import amber from '../src/colors/amber';
+import { amber, blueGray, cyan, deepOrange, grey, indigo, purple, surface, teal } from './palettes';
 import white from '../src/colors/white';
 
 // ─── Page wrapper ─────────────────────────────────────────────────────────────
@@ -31,7 +24,7 @@ const MaxWidth = styled.div`
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
 const Card = styled.div`
-  background: ${white};
+  background: ${surface};
   border-radius: 14px;
   border-left: 6px solid ${({ $accent }) => $accent};
   box-shadow: 0 6px 32px rgba(0, 0, 0, 0.09);
@@ -148,8 +141,8 @@ const ExamplesTable = ({ rows, outputColor }) => (
 // ─── Source block ─────────────────────────────────────────────────────────────
 
 const Pre = styled.pre`
-  background: ${blueGray.m900};
-  color: ${blueGray.m100};
+  background: ${blueGray.fill.m900};
+  color: ${blueGray.fill.m100};
   border-radius: 10px;
   padding: 2rem 2.4rem;
   font-size: 1.25rem;
@@ -219,7 +212,7 @@ const OnceDemo = () => {
   return (
     <DemoBox $bg={purple.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1.2rem', alignItems: 'center' }}>
-        <DemoBtn $bg={purple.m600} onClick={handleClick}>
+        <DemoBtn $bg={purple.fill.m600} onClick={handleClick}>
           Call once()
         </DemoBtn>
         <DemoOutput $color={purple.m700}>
@@ -238,7 +231,7 @@ const OncePage = () => (
   <StoryPage $bg={purple.m50}>
     <MaxWidth>
       <Card $accent={purple.m500}>
-        <CardHeader $bg={white} $border={purple.m100}>
+        <CardHeader $bg={surface} $border={purple.m100}>
           <div>
             <FnName $color={purple.m900} $bg={purple.m100}>
               once
@@ -321,7 +314,7 @@ const NoopPage = () => (
   <StoryPage $bg={grey.m100}>
     <MaxWidth>
       <Card $accent={grey.m600}>
-        <CardHeader $bg={white} $border={grey.m200}>
+        <CardHeader $bg={surface} $border={grey.m200}>
           <div>
             <FnName $color={grey.m900} $bg={grey.m200}>
               noop
@@ -384,7 +377,7 @@ const IdentityPage = () => (
   <StoryPage $bg={teal.m50}>
     <MaxWidth>
       <Card $accent={teal.m500}>
-        <CardHeader $bg={white} $border={teal.m100}>
+        <CardHeader $bg={surface} $border={teal.m100}>
           <div>
             <FnName $color={teal.m900} $bg={teal.m100}>
               identity
@@ -446,7 +439,7 @@ const PipePage = () => (
   <StoryPage $bg={deepOrange.m50}>
     <MaxWidth>
       <Card $accent={deepOrange.m500}>
-        <CardHeader $bg={white} $border={deepOrange.m100}>
+        <CardHeader $bg={surface} $border={deepOrange.m100}>
           <div>
             <FnName $color={deepOrange.m900} $bg={deepOrange.m100}>
               pipe
@@ -540,7 +533,7 @@ const SingletonDemo = () => {
 
   return (
     <DemoBox $bg={cyan.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-      <DemoBtn $bg={cyan.m600} onClick={handleClick}>
+      <DemoBtn $bg={cyan.fill.m600} onClick={handleClick}>
         getInstance()
       </DemoBtn>
       {log.length > 0 && (
@@ -563,7 +556,7 @@ const SingletonPage = () => (
   <StoryPage $bg={cyan.m50}>
     <MaxWidth>
       <Card $accent={cyan.m500}>
-        <CardHeader $bg={white} $border={cyan.m100}>
+        <CardHeader $bg={surface} $border={cyan.m100}>
           <div>
             <FnName $color={cyan.m900} $bg={cyan.m100}>
               singleton
@@ -661,7 +654,7 @@ const CreatePubSubDemo = () => {
     <DemoBox $bg={indigo.m50} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
         {['ping', 'hello', 'update'].map((msg) => (
-          <DemoBtn key={msg} $bg={indigo.m600} onClick={() => send(msg)}>
+          <DemoBtn key={msg} $bg={indigo.fill.m600} onClick={() => send(msg)}>
             publish("{msg}")
           </DemoBtn>
         ))}
@@ -683,7 +676,7 @@ const CreatePubSubPage = () => (
   <StoryPage $bg={indigo.m50}>
     <MaxWidth>
       <Card $accent={indigo.m500}>
-        <CardHeader $bg={white} $border={indigo.m100}>
+        <CardHeader $bg={surface} $border={indigo.m100}>
           <div>
             <FnName $color={indigo.m900} $bg={indigo.m100}>
               createPubSub
@@ -774,7 +767,7 @@ const DeepFreezePage = () => (
   <StoryPage $bg={amber.m50}>
     <MaxWidth>
       <Card $accent={amber.m700}>
-        <CardHeader $bg={white} $border={amber.m200}>
+        <CardHeader $bg={surface} $border={amber.m200}>
           <div>
             <FnName $color={amber.m900} $bg={amber.m200}>
               deepFreeze

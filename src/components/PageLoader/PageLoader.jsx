@@ -1,31 +1,7 @@
 import blue from '../../colors/blue';
-import green from '../../colors/green';
-import red from '../../colors/red';
-import yellow from '../../colors/yellow';
-import orange from '../../colors/orange';
-import black from '../../colors/black';
-import grey from '../../colors/grey';
-import violet from '../../colors/violet';
-import teal from '../../colors/teal';
-import purple from '../../colors/purple';
-import pink from '../../colors/pink';
+import getShades from '../../tokens/getShades';
+import { useDarkMode } from '../ThemeProvider/darkMode';
 import { styled, keyframes } from 'styled-components';
-
-const COLOR_SHADE_MAP = {
-  blue,
-  green,
-  red,
-  yellow,
-  orange,
-  black,
-  grey,
-  violet,
-  teal,
-  purple,
-  pink,
-};
-
-const getColor = (clr) => COLOR_SHADE_MAP[clr] ?? blue.m500;
 
 const horizontalGrow = keyframes`
   0%   { transform: scaleX(0); }
@@ -41,8 +17,8 @@ const PageLdr = styled.div`
 `;
 
 const PageLoader = ({ theme = 'blue', color, ...props }) => {
-  const shade = getColor(theme);
-  const clr = color || (shade?.m500 ?? blue.m500);
+  const { isDark } = useDarkMode();
+  const clr = color || (getShades(theme, isDark)?.accent ?? getShades(blue, isDark).accent);
 
   return (
     <PageLdr

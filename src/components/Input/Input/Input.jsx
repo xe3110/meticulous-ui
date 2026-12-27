@@ -5,39 +5,26 @@ import grey from '../../../colors/grey';
 import black from '../../../colors/black';
 import red from '../../../colors/red';
 import blue from '../../../colors/blue';
-import green from '../../../colors/green';
-import yellow from '../../../colors/yellow';
-import orange from '../../../colors/orange';
-import violet from '../../../colors/violet';
-import teal from '../../../colors/teal';
-import purple from '../../../colors/purple';
-import pink from '../../../colors/pink';
+import getShades from '../../../tokens/getShades';
+import { themeVar } from '../../../tokens/theme';
+import { useDarkMode } from '../../ThemeProvider/darkMode';
 import SvgIcon from '../Textarea/SvgIcon';
 
-const COLOR_SHADE_MAP = {
-  blue: blue.m500,
-  red: red.m500,
-  green: green.m500,
-  yellow: yellow.m500,
-  orange: orange.m500,
-  black: black.m500,
-  grey: grey.m500,
-  violet: violet.m500,
-  teal: teal.m500,
-  purple: purple.m500,
-  pink: pink.m500,
-};
+const MUTED = themeVar('textSecondary', grey.m500);
+const DANGER = themeVar('danger', red.m400);
+const DEFAULT_SHADE = themeVar('primary', blue.m500);
 
-const getColor = (clr) => COLOR_SHADE_MAP[clr] ?? grey.m500;
+const getColor = (clr, isDark) =>
+  clr ? (getShades(clr, isDark)?.accent ?? grey.m500) : DEFAULT_SHADE;
 
 const getCssShade = ({ $hasError, $shade, $isFocused, value, $onlyPh }) => {
   if ($hasError) {
-    return typeof value === 'string' && !value && !$isFocused ? grey.m500 : red.m400;
+    return typeof value === 'string' && !value && !$isFocused ? MUTED : DANGER;
   }
   if ($isFocused && !$onlyPh) {
     return $shade;
   }
-  return grey.m500;
+  return MUTED;
 };
 
 const getPadding = ({ $hasLeftIcon, $hasRightIcon }) => {
@@ -57,7 +44,9 @@ const InputBox = styled.input`
   height: 4.8rem;
   border-radius: 0.64rem;
   font-size: 2.24rem;
-  border: 2px solid ${({ $hasError }) => ($hasError ? red.m400 : black.m200)};
+  border: 2px solid
+    ${({ $hasError }) => ($hasError ? DANGER : themeVar('borderStrong', black.m200))};
+  color: ${themeVar('textPrimary', 'fieldtext')};
   padding: ${getPadding};
   font-weight: 400;
   transition: border-color 0.3s ease;
@@ -74,7 +63,7 @@ const InputBox = styled.input`
   }
 
   &::placeholder {
-    color: ${grey.m500};
+    color: ${MUTED};
     font-weight: 300;
     font-size: 2.24rem;
     background-color: ${({ $background }) => $background};
@@ -96,6 +85,7 @@ const HelperText = styled.p`
 `;
 
 const Wrapper = styled.div`
+  ${({ $scope }) => $scope}
   position: relative;
   width: fit-content;
 `;
@@ -153,22 +143,25 @@ const Input = ({
   type,
   hasError,
   name = 'input',
-  color = 'blue',
+  theme,
+  color,
   size = '20',
   disableAutoComplete,
   helperText = '',
   background = 'transparent',
-  outerBackground = white,
+  outerBackground = themeVar('surface', white),
   leftIcon,
   rightIcon,
   placeholder,
+  isDark: isDarkProp,
   ...params
 }) => {
   const [$isFocused, setIsFocused] = useState(false);
   const [innerValue, setInnerValue] = useState(defaultValue ?? '');
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : innerValue;
-  const $shade = getColor(color);
+  const { isDark, scope } = useDarkMode(isDarkProp);
+  const $shade = getColor(theme ?? color, isDark);
 
   const handleFocus = () => setIsFocused(true);
   const handleBlur = () => setIsFocused(false);
@@ -178,7 +171,7 @@ const Input = ({
     onChange?.(e);
   };
 
-  const iconStyles = { color: grey.m500, size: 22 };
+  const iconStyles = { color: MUTED, size: 22 };
 
   const $hasLeftIcon = !!leftIcon;
   const $hasRightIcon = !!rightIcon;
@@ -189,7 +182,7 @@ const Input = ({
   const helperId = helperText ? `${inputId}-helper` : undefined;
 
   return (
-    <Wrapper>
+    <Wrapper $scope={scope}>
       <InputBox
         {...{
           type,

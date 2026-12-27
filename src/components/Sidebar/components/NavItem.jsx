@@ -21,7 +21,6 @@ const NavItem = ({
   isExpanded,
   hoveredId,
   colors: c,
-  isDark,
   onNavClick,
   onHover,
   onClearHover,
@@ -54,7 +53,7 @@ const NavItem = ({
         onMouseLeave={onClearHover}
         aria-current={active ? 'page' : undefined}
       >
-        <NavIconWrapper $color={active ? c.activeText : c.subText} aria-hidden='true'>
+        <NavIconWrapper $color={active ? c.activeIcon : c.subText} aria-hidden='true'>
           {item.icon}
         </NavIconWrapper>
 
@@ -62,7 +61,7 @@ const NavItem = ({
           <>
             <NavLabel>{item.label}</NavLabel>
             <NavControls>
-              {item.badge != null && <Badge count={item.badge} isDark={isDark} />}
+              {item.badge != null && <Badge count={item.badge} colors={c} />}
               {hasChildren && (
                 <InlineAction
                   $color={c.subText}
@@ -110,7 +109,7 @@ const NavItem = ({
                   aria-current={isActive(child.id) ? 'page' : undefined}
                 >
                   <ChildLabel>{child.label}</ChildLabel>
-                  {child.badge != null && <Badge count={child.badge} isDark={isDark} />}
+                  {child.badge != null && <Badge count={child.badge} colors={c} />}
                 </NavItemRow>
               </ChildListItem>
             );

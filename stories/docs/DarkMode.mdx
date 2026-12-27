@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+
+import * as DarkModeStories from '../DarkMode.stories';
+
+<Meta title='Foundation/Dark Mode' of={DarkModeStories} />
+
+# Dark Mode
+
+One boolean, `isDark`, switches every component between light and dark.
+
+<Canvas of={DarkModeStories.Default} />
+
+<Controls of={DarkModeStories.Default} />
+
+## Whole app
+
+Set `isDark` on `RootComponent`:
+
+```jsx
+const [isDark, setIsDark] = useState(false);
+
+<RootComponent isDark={isDark}>
+  <Switch checked={isDark} onChange={setIsDark} label='Dark mode' />
+  <Page />
+</RootComponent>;
+```
+
+Use `ThemeProvider` instead to follow the operating system, or to change the colors themselves. It takes the same `isDark` prop.
+
+## One component
+
+Components with colors of their own to switch also take `isDark`, which overrides the app: `Accordion`, `Carousel`, `DatePicker`, `Dropdown`, `Input`, `Modal`, `OtpInput`, `Selectbox`, `Shimmer`, `Sidebar`, `Switch`, `Table`, `Tabs`, `Textarea`, `Timer`, `Toast` and `Tooltip`.
+
+The rest, such as `Button`, `Checkbox`, `Link`, `Form` and text, have no background. They have no `isDark` prop and follow whatever they sit in.
+
+<Canvas of={DarkModeStories.SingleComponent} />
+
+## Which value wins
+
+1. The component's own `isDark`, if it takes one
+2. The component around it, such as a `Modal` or `Table`
+3. `RootComponent`, then `ThemeProvider`
+4. Light
+
+## Your own components
+
+Style them with `themeVars`. They follow the nearest `isDark`.
+
+```jsx
+import { themeVars } from 'meticulous-ui/tokens';
+
+const Card = styled.div`
+  background: ${themeVars.surface};
+  color: ${themeVars.textPrimary};
+`;
+```
+
+## Notes
+
+- Colors you pass yourself, such as `textColor` or `itemBackground`, are used as given in both modes
+- The label of `Input` and `Textarea` sits on `outerBackground`, which defaults to `themeVars.surface`. Set it to `themeVars.background` for a field placed directly on the page
+- For a dark area on a light page, wrap it in a component that takes `isDark`. A plain dark `div` does not switch what is inside it
