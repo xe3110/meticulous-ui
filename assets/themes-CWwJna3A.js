@@ -1,0 +1,3 @@
+import{G as o}from"./iframe-8L9OTVvQ.js";const t=Object.keys(o).filter(e=>typeof o[e]=="object"),a=`[
+${t.map(e=>`  '${e}',
+`).join("")}]`,n={description:"Palette name (e.g. `teal`) or palette object from `meticulous-ui/colors`",control:"select",options:t},c={description:"Dark colors when `true`, light when `false`. Follows the surrounding component or ThemeProvider when not set",control:"boolean"},i=(e,r)=>({...typeof e=="function"?{render:e}:e,name:"Dark",args:{...e.args,isDark:!0},parameters:{...e.parameters,docs:{source:{language:"jsx",code:r}}}});export{a as T,t as a,i as d,c as i,n as t};

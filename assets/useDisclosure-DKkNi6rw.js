@@ -1,0 +1,1 @@
+import{r as e}from"./iframe-8L9OTVvQ.js";import{u as p}from"./useControlledState-Z9cU-m4-.js";const f=({isOpen:r,defaultIsOpen:c=!1,onChange:n}={})=>{const[o,s]=p(r,c,n),t=e.useCallback(()=>s(!0),[s]),a=e.useCallback(()=>s(!1),[s]),l=e.useCallback(()=>s(u=>!u),[s]);return e.useMemo(()=>({isOpen:o,open:t,close:a,toggle:l}),[o,t,a,l])};export{f as u};

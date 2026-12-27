@@ -1,0 +1,1 @@
+import{j as e,r as o}from"./iframe-8L9OTVvQ.js";const r=({svgIcon:s,iconStyles:t})=>{if(!s)return null;const n=s;return e.jsx(o.Suspense,{fallback:e.jsx("div",{style:{width:"1em",height:"1em"}}),children:e.jsx(n,{...t})})};r.__docgenInfo={description:"",methods:[],displayName:"SvgIcon"};export{r as S};

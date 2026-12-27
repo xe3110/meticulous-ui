@@ -1,0 +1,1 @@
+const o=(r,t="USD",e="en-US")=>typeof r!="number"?r:new Intl.NumberFormat(e,{style:"currency",currency:t}).format(r),a=(r,t="en-US")=>typeof r!="number"?r:new Intl.NumberFormat(t,{notation:"compact",compactDisplay:"short"}).format(r);export{o as a,a as f};

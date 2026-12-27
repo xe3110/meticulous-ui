@@ -1,0 +1,1 @@
+const c=(e,n={})=>{const t={message:e instanceof Error?e.message:String(e),stack:e instanceof Error?e.stack:void 0,timestamp:new Date().toISOString(),...n};return typeof window!="undefined"&&typeof window.__captureException=="function"?window.__captureException(t):console.error("[captureException]",t),t};export{c};

@@ -1,0 +1,1 @@
+import{r as l}from"./iframe-8L9OTVvQ.js";const a=(c,u,t)=>{const[i,n]=l.useState(u),s=c!==void 0,r=s?c:i,f=l.useCallback(e=>{const o=typeof e=="function"?e(r):e;Object.is(o,r)||(s||n(o),t==null||t(o))},[r,s,t]);return[r,f]};export{a as u};
