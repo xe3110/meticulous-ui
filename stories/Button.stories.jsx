@@ -1,4 +1,6 @@
 import Button from '../src/components/Button/Button';
+import Add from '../src/components/Icons/Add';
+import ChevronRight from '../src/components/Icons/ChevronRight';
 import { H6 } from '../src/components/Typography/Headings';
 import { themeArgType, THEMES, THEMES_SOURCE } from './themes';
 
@@ -69,10 +71,12 @@ export default {
       description: 'Disables the button',
     },
     leftIcon: {
-      description: 'Icon component rendered to the left of the label',
+      description: 'Icon component or element shown to the left of the label',
+      control: false,
     },
     rightIcon: {
-      description: 'Icon component rendered to the right of the label',
+      description: 'Icon component or element shown to the right of the label',
+      control: false,
     },
     children: {
       description: 'Button label or content',
@@ -91,6 +95,48 @@ export const Default = (args) => {
       Click me
     </Button>
   );
+};
+
+export const WithIcons = {
+  name: 'With Icons',
+  parameters: {
+    controls: { disable: true },
+    actions: { disable: true },
+    docs: {
+      source: {
+        language: 'jsx',
+        code: `
+import Button from 'meticulous-ui/components/Button';
+import Add from 'meticulous-ui/components/Icons/Add';
+import ChevronRight from 'meticulous-ui/components/Icons/ChevronRight';
+
+const WithIcons = () => (
+  <>
+    <Button leftIcon={Add}>New project</Button>
+    <Button theme='teal' rightIcon={<ChevronRight size={16} />}>Continue</Button>
+  </>
+);
+        `,
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.6rem' }}>
+      <Button leftIcon={Add}>New project</Button>
+      <Button theme='teal' rightIcon={<ChevronRight size={16} />}>
+        Continue
+      </Button>
+      <Button size='small' leftIcon={Add}>
+        Small
+      </Button>
+      <Button leftIcon={Add} disabled>
+        Disabled
+      </Button>
+      <Button leftIcon={Add} isLoading>
+        Loading
+      </Button>
+    </div>
+  ),
 };
 
 export const DifferentSizes = {

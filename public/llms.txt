@@ -1,0 +1,63 @@
+# meticulous-ui
+
+> A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications. Version 4.1.0. React 18 or later, styled-components 6, ESM only.
+
+Import each item from its own path, such as `meticulous-ui/components/Button`, or by name from `meticulous-ui`. Icons are not exported from the root: use `meticulous-ui/components/Icons/<Name>`. Toasts are rendered with `ToastContainer`. There is no `Toast.success()`.
+
+An MCP server ships in the package: `npx -y meticulous-ui mcp`. It searches the API, generates code and validates usage.
+
+## Docs
+
+- [Full API reference](https://meticulous-ui.vercel.app/llms-full.txt): every component, hook, utility, token, palette and icon in one file
+- [Storybook](https://meticulous-ui.vercel.app/): live examples
+- [Changelog](https://github.com/xe3110/meticulous-ui/blob/main/CHANGELOG.md): release notes
+
+## Components
+
+- [Pagination](https://meticulous-ui.vercel.app/?path=/docs/organisms-pagination--docs): A page-navigation control for moving between numbered pages.
+- [Toast](https://meticulous-ui.vercel.app/?path=/docs/organisms-toast--docs): Displays brief, non-blocking notifications at the edge of the screen.
+- [ToastContainer](https://meticulous-ui.vercel.app/?path=/docs/organisms-toast--docs): Renders an array of toasts in a portal.
+- [Spinner](https://meticulous-ui.vercel.app/?path=/docs/atoms-spinner--docs): A circular spinning indicator used to communicate a loading state.
+- [Loader](https://meticulous-ui.vercel.app/?path=/docs/atoms-loader--docs): A Loader displays five dots (or three in mini mode) in a sequential animation to communicate a loading state.
+- [PageLoader](https://meticulous-ui.vercel.app/?path=/docs/atoms-pageloader--docs): A full-page loading indicator used to block the UI while async operations are in progress.
+- [OtpInput](https://meticulous-ui.vercel.app/?path=/docs/molecules-otpinput--docs): A one-time password input that renders a row of single-character boxes.
+- [Dropdown](https://meticulous-ui.vercel.app/?path=/docs/molecules-dropdown--docs): A single-select dropdown with optional search, infinite scroll, and theming.
+- [RootComponent](https://meticulous-ui.vercel.app/?path=/docs/foundation-rootcomponent--docs): Wrap your entire app — or at minimum the subtree where meticulous-ui components appear — with `RootComponent` once, at the top level.
+- [Selectbox](https://meticulous-ui.vercel.app/?path=/docs/molecules-selectbox--docs): A multi-select dropdown where each option has a checkbox.
+- [Button](https://meticulous-ui.vercel.app/?path=/docs/atoms-button--docs): A Button triggers an action or event.
+- [Link](https://meticulous-ui.vercel.app/?path=/docs/atoms-link--docs): A semantic `<a>`-based link with a sliding underline and nudging arrow animation on hover.
+- [Modal](https://meticulous-ui.vercel.app/?path=/docs/atoms-modal--docs): A Modal renders in a portal over the page.
+- [Timer](https://meticulous-ui.vercel.app/?path=/docs/organisms-timer--docs): A countdown timer that supports both an analog (circular arc) and a digital (numeric) display mode.
+- [Shimmer](https://meticulous-ui.vercel.app/?path=/docs/atoms-shimmer--docs): A skeleton loading placeholder that communicates content is on its way.
+- [VideoPlayer](https://meticulous-ui.vercel.app/?path=/docs/organisms-videoplayer--docs): A full-featured video player with custom controls, keyboard shortcuts, and fullscreen support.
+- [Image](https://meticulous-ui.vercel.app/?path=/docs/atoms-image--docs): Renders an image with a shimmer placeholder shown while the image loads.
+- [Carousel](https://meticulous-ui.vercel.app/?path=/docs/molecules-carousel--docs): Maps over a `data` array and renders each item using a `renderCarousel` render prop.
+- [Headings](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): A set of semantic heading and paragraph components that map directly to HTML text elements.
+- [H1](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H1 heading — 5.76rem.
+- [H2](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H2 heading — 4.8rem.
+- [H3](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H3 heading — 3.84rem.
+- [H4](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H4 heading — 2.88rem.
+- [H5](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H5 heading — 2.24rem.
+- [H6](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): H6 heading — 1.92rem.
+- [P](https://meticulous-ui.vercel.app/?path=/docs/atoms-typography--docs): Paragraph component — renders a `<p>` tag with optional color and size.
+- [DatePicker](https://meticulous-ui.vercel.app/?path=/docs/molecules-datepicker--docs): A calendar picker supporting both single-date and date-range selection.
+- [Form](https://meticulous-ui.vercel.app/?path=/docs/molecules-form--docs): A field-driven form that renders any component per field.
+- [Sidebar](https://meticulous-ui.vercel.app/?path=/docs/navigation-sidebar--docs): A minimal sidebar navigation component.
+- [Grid](https://meticulous-ui.vercel.app/?path=/docs/layout-grid--docs): A CSS Grid layout primitive.
+- [GridItem](https://meticulous-ui.vercel.app/?path=/docs/layout-grid--docs): A CSS Grid layout primitive.
+- [Tabs](https://meticulous-ui.vercel.app/?path=/docs/navigation-tabs--docs): Tabs switch between panels of related content.
+- [Tooltip](https://meticulous-ui.vercel.app/?path=/docs/atoms-tooltip--docs): A Tooltip describes the element it wraps.
+- [Table](https://meticulous-ui.vercel.app/?path=/docs/organisms-table--docs): A Table displays row objects using column definitions.
+- [ThemeProvider](https://meticulous-ui.vercel.app/?path=/docs/foundation-themeprovider--docs): Defines the semantic color tokens as CSS custom properties on `:root`.
+- [Input](https://meticulous-ui.vercel.app/?path=/docs/atoms-input--docs): A text input field with a floating label, optional helper text, and icon slots.
+- [Textarea](https://meticulous-ui.vercel.app/?path=/docs/atoms-textarea--docs): A multi-line text input with a floating label, optional helper text, dynamic height, and resize control.
+- [Checkbox](https://meticulous-ui.vercel.app/?path=/docs/atoms-checkbox--docs): A controlled checkbox input with a label and configurable accent color.
+- [RadioGroup](https://meticulous-ui.vercel.app/?path=/docs/molecules-radiogroup--docs): A group of radio buttons for single-option selection from a list.
+- [FileUploader](https://meticulous-ui.vercel.app/?path=/docs/molecules-fileuploader--docs): A styled file-input button that triggers the browser's file picker.
+- [Switch](https://meticulous-ui.vercel.app/?path=/docs/atoms-switch--docs): A toggle switch that reports `true` / `false` via `onChange`.
+- [Accordion](https://meticulous-ui.vercel.app/?path=/docs/molecules-accordion--docs): An Accordion renders a list of collapsible panels.
+
+## Optional
+
+- [Repository](https://github.com/xe3110/meticulous-ui): source code
+- [npm](https://www.npmjs.com/package/meticulous-ui): published package

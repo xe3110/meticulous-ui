@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "meticulous-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "meticulous-ui@latest", "mcp"]
+    }
+  }
+}

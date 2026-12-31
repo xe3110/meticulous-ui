@@ -19,7 +19,7 @@ const P = styled.p`
 
 const TYPE_INFO_MAP = {
   [SUCCESS]: {
-    title: 'Successfull',
+    title: 'Successful',
     subtitle: 'You have logged in successfully',
   },
   [INFO]: {
@@ -36,70 +36,9 @@ const TYPE_INFO_MAP = {
   },
 };
 
-const ToastWrapper = () => {
-  const [toasts, setToasts] = useState([]);
-
-  const toastChangeHandler = (toasts) => {
-    setToasts(toasts);
-  };
-
-  const popSuccess = () => {
-    setToasts((toasts) => [
-      ...toasts,
-      { id: `${SUCCESS}-${Math.random().toString(16).slice(2)}`, type: SUCCESS },
-    ]);
-  };
-
-  const popError = () => {
-    setToasts((toasts) => [
-      ...toasts,
-      { id: `${ERROR}-${Math.random().toString(16).slice(2)}`, type: ERROR },
-    ]);
-  };
-
-  const popWarning = () => {
-    setToasts((toasts) => [
-      ...toasts,
-      { id: `${WARNING}-${Math.random().toString(16).slice(2)}`, type: WARNING },
-    ]);
-  };
-
-  const popInfo = () => {
-    setToasts((toasts) => [
-      ...toasts,
-      { id: `${INFO}-${Math.random().toString(16).slice(2)}`, type: INFO },
-    ]);
-  };
-
-  return (
-    <div>
-      <ToastContainer
-        toasts={toasts.map(({ id, type }) => ({
-          id,
-          type,
-          ...TYPE_INFO_MAP[type],
-        }))}
-        setToasts={toastChangeHandler}
-      />
-      <button onClick={popSuccess}>
-        <P>Success</P>
-      </button>
-      <button onClick={popError}>
-        <P>Error</P>
-      </button>
-      <button onClick={popWarning}>
-        <P>Warning</P>
-      </button>
-      <button onClick={popInfo}>
-        <P>Info</P>
-      </button>
-    </div>
-  );
-};
-
 export default {
   title: 'Organisms/Toast',
-  component: ToastWrapper,
+  component: ToastContainer,
   parameters: {
     docs: {
       description: {
@@ -108,68 +47,31 @@ export default {
       source: {
         language: 'jsx',
         code: `
-        import { ToastContainer } from 'meticulous-ui/components/Toast';
+import { useState } from 'react';
+import Button from 'meticulous-ui/components/Button';
+import { ToastContainer } from 'meticulous-ui/components/Toast';
 
-        export const AllToasts = () => {
-          const [toasts, setToasts] = useState([]);
+const Example = () => {
+  const [toasts, setToasts] = useState([]);
 
-          const toastChangeHandler = (toasts) => {
-            setToasts(toasts);
-          };
+  const notify = (toast) => {
+    const id = \`toast-\${Date.now()}\`;
+    const onExpire = () => setToasts((list) => list.filter((t) => t.id !== id));
+    setToasts((list) => [...list, { ...toast, id, onExpire }]);
+  };
 
-          const popSuccess = () => {
-            setToasts((toasts) => [
-              ...toasts,
-              { id: \`\${SUCCESS}-\${Math.random().toString(16).slice(2)}\`, type: SUCCESS },
-            ]);
-          };
-
-          const popError = () => {
-            setToasts((toasts) => [
-              ...toasts,
-              { id: \`\${ERROR}-\${Math.random().toString(16).slice(2)}\`, type: ERROR },
-            ]);
-          };
-
-          const popWarning = () => {
-            setToasts((toasts) => [
-              ...toasts,
-              { id: \`\${WARNING}-\${Math.random().toString(16).slice(2)}\`, type: WARNING },
-            ]);
-          };
-
-          const popInfo = () => {
-            setToasts((toasts) => [
-              ...toasts,
-              { id: \`\${INFO}-\${Math.random().toString(16).slice(2)}\`, type: INFO },
-            ]);
-          };
-
-          return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.28rem' }}>
-              <ToastContainer
-                toasts={toasts.map(({ id, type }) => ({
-                  id,
-                  type,
-                  ...TYPE_INFO_MAP[type], // title, subtitle
-                }))}
-                setToasts={toastChangeHandler}
-              />
-              <button style={{ width: '12.8rem', height: '3.84rem' }} onClick={popSuccess}>
-                <P>Success</P>
-              </button>
-              <button style={{ width: '12.8rem', height: '3.84rem' }} onClick={popError}>
-                <P>Error</P>
-              </button>
-              <button style={{ width: '12.8rem', height: '3.84rem' }} onClick={popWarning}>
-                <P>Warning</P>
-              </button>
-              <button style={{ width: '12.8rem', height: '3.84rem' }} onClick={popInfo}>
-                <P>Info</P>
-              </button>
-            </div>
-          );
-        };
+  return (
+    <>
+      <ToastContainer toasts={toasts} />
+      <Button onClick={() => notify({ type: 'success', title: 'Saved', subtitle: 'Your changes are live' })}>
+        Save
+      </Button>
+      <Button theme='red' onClick={() => notify({ type: 'error', title: 'Failed', duration: 10 })}>
+        Fail
+      </Button>
+    </>
+  );
+};
         `,
       },
     },
@@ -184,28 +86,15 @@ export const Default = () => {
   const [toasts, setToasts] = useState([]);
   const [duration, setDuration] = useState(5);
 
-  const toastChangeHandler = (toasts) => {
-    setToasts(toasts);
-  };
-
   const pop = (type) => {
-    setToasts((toasts) => [
-      ...toasts,
-      { id: `${type}-${Math.random().toString(16).slice(2)}`, type, duration },
-    ]);
+    const id = `${type}-${Math.random().toString(16).slice(2)}`;
+    const onExpire = () => setToasts((list) => list.filter((toast) => toast.id !== id));
+    setToasts((list) => [...list, { id, type, duration, onExpire, ...TYPE_INFO_MAP[type] }]);
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.28rem' }}>
-      <ToastContainer
-        toasts={toasts.map(({ id, type, duration }) => ({
-          id,
-          type,
-          duration,
-          ...TYPE_INFO_MAP[type],
-        }))}
-        setToasts={toastChangeHandler}
-      />
+      <ToastContainer toasts={toasts} />
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
         <label htmlFor='duration' style={{ fontSize: '1.4rem', fontWeight: 500 }}>
           Duration (s):

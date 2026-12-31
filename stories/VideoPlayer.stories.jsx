@@ -15,7 +15,7 @@ export default {
 
           const VideoPlayerWrapper = () => {
             return (
-              <VideoPlayer link='https://filesamples.com/samples/video/mp4/sample_960x400_ocean_with_audio.mp4' width=800 />
+              <VideoPlayer link='https://filesamples.com/samples/video/mp4/sample_960x400_ocean_with_audio.mp4' width='800' />
             );
           };
 

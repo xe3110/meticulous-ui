@@ -13,11 +13,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: 'https://registry.npmjs.org/'
-      - run: npm ci
-      - run: npm run build
-      - run: cp README.md dist/
+      # package-lock.json is not committed, so `npm ci` cannot run.
+      - run: npm install
+      - run: npm run predist
+      # Fails when public/llms.txt was not regenerated for this version.
+      - run: git diff --exit-code public
+      - run: npm run mcp:typecheck
+      - run: npm run mcp:test
+      - run: MCP_CLI=$PWD/dist/mcp/cli.js node --test mcp/test/transports.test.ts
       - run: cd dist && npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

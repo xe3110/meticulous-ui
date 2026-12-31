@@ -7,7 +7,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [4.1.0] — 2026-12-31
+
+### Added
+
+- MCP server: `npx -y meticulous-ui mcp` gives AI coding tools the library's API, code generation and validation. See the [guide](./mcp/README.md)
+- `llms.txt` and `llms-full.txt`, in the package and on the docs site
+- `meticulous-ui/components/Input` and `meticulous-ui/components/Typography` entry points
+
+### Fixed
+
+- Form: `disableUntilValid` kept the submit button disabled for good when a field started out invalid
+- Button: `leftIcon` and `rightIcon` rendered nothing. They take an icon component or an element, and the button grows to fit when `width` is not set
+- README quick start used `Toast.success()` and `Toast.error()`, which do not exist
+- Toast docs listed a `setToasts` prop that does not exist, and Storybook snippets for Accordion, DatePicker, Grid, Modal, Selectbox, VideoPlayer and two utilities had syntax errors
+
+---
+
+## [4.0.0] — 2026-12-27, [4.0.1] — 2026-12-27
 
 ### Added
 
@@ -35,6 +52,150 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `meticulous-ui/colors` could not be imported because its index file was missing from the build
 - Type declarations for `Accordion`, `Toast` and the `components/Input/*` subpaths
 - Modal and `trapFocus`: focus could escape when the last button had `tabindex="-1"`
+
+---
+
+## [3.12.4] — 2026-12-25
+
+### Added
+
+- `Input` and `Textarea`: `defaultValue`, and `onChange` is now optional
+- `Link`: `children`
+
+### Changed
+
+- `prop-types` is no longer a peer dependency
+
+---
+
+## [3.12.3] — 2026-12-25
+
+Published without JavaScript files. Use 3.12.4.
+
+---
+
+## [3.12.2] — 2026-06-08
+
+### Fixed
+
+- Accordion: headers are inside `<h3>` elements, and panels have `role="region"` with a label
+
+---
+
+## [3.12.1] — 2026-06-08
+
+### Changed
+
+- `recognizeImageContent`: images are enlarged and get more contrast before recognition, and separate text blocks on one line are split
+
+---
+
+## [3.12.0] — 2026-06-06
+
+### Added
+
+- `Accordion` component
+
+---
+
+## [3.11.7] — 2026-05-31, [3.11.8] — 2026-06-02
+
+### Changed
+
+- Timer: digit and colon animations when the countdown ends
+
+---
+
+## [3.11.6] — 2026-05-31
+
+### Removed
+
+- CommonJS build. The package is ESM only, so `require('meticulous-ui')` no longer works
+
+---
+
+## [3.11.4] — 2026-05-28, [3.11.5] — 2026-05-29
+
+### Added
+
+- Button: `style` prop
+
+### Fixed
+
+- Toast: the whole close button is clickable, not only the icon
+- Button, FileUploader and Pagination: the ripple follows the rounded corners
+
+---
+
+## [3.11.1] — 2026-05-28, [3.11.2] — 2026-05-28, [3.11.3] — 2026-05-28
+
+### Added
+
+- `getQrAsJsonContent`
+
+### Changed
+
+- `getJsonContentAsQr` loads its QR engine from esm.sh on first use, instead of including one
+
+---
+
+## [3.11.0] — 2026-05-26
+
+### Fixed
+
+- Pagination: page buttons have a transparent background
+
+---
+
+## [3.10.8] — 2026-05-26
+
+### Added
+
+- `getJsonContentAsQr`
+
+---
+
+## [3.10.6] — 2026-05-25, [3.10.7] — 2026-05-25
+
+### Added
+
+- Image: `aspectRatio` and `minHeight` props
+
+### Fixed
+
+- Image: `height="auto"` keeps the image's proportions
+
+---
+
+## [3.10.4] — 2026-05-25, [3.10.5] — 2026-05-25
+
+### Added
+
+- Type declarations for the whole package, including its subpaths
+
+---
+
+## [3.10.2] — 2026-05-25, [3.10.3] — 2026-05-25
+
+### Added
+
+- `fileToBase64` and `recognizeImageContent`. From 3.10.3, Tesseract.js loads from esm.sh on first use and is not a dependency
+
+---
+
+## [3.10.1] — 2026-05-23
+
+### Fixed
+
+- Ripple: styles are added after mount, so server rendering works
+
+---
+
+## [3.9.5] — 2026-05-13, [3.10.0] — 2026-05-13
+
+### Changed
+
+- RootComponent: sets the root font size to 62.5% and the body font size to 1.6rem on the document itself
 
 ---
 

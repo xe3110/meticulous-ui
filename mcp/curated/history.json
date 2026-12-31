@@ -1,0 +1,2768 @@
+{
+ "versions": [
+  "3.5.1",
+  "3.5.2",
+  "3.5.3",
+  "3.5.4",
+  "3.6.0",
+  "3.6.1",
+  "3.6.2",
+  "3.6.3",
+  "3.6.4",
+  "3.6.5",
+  "3.6.6",
+  "3.7.0",
+  "3.7.1",
+  "3.7.2",
+  "3.7.3",
+  "3.7.4",
+  "3.7.5",
+  "3.7.6",
+  "3.7.7",
+  "3.7.8",
+  "3.7.9",
+  "3.7.10",
+  "3.7.11",
+  "3.7.12",
+  "3.7.13",
+  "3.8.0",
+  "3.8.1",
+  "3.8.2",
+  "3.8.3",
+  "3.8.4",
+  "3.8.5",
+  "3.8.6",
+  "3.8.7",
+  "3.8.8",
+  "3.8.9",
+  "3.9.0",
+  "3.9.1",
+  "3.9.2",
+  "3.9.3",
+  "3.9.4",
+  "3.9.5",
+  "3.10.0",
+  "3.10.1",
+  "3.10.2",
+  "3.10.3",
+  "3.10.4",
+  "3.10.5",
+  "3.10.6",
+  "3.10.7",
+  "3.10.8",
+  "3.11.0",
+  "3.11.1",
+  "3.11.2",
+  "3.11.3",
+  "3.11.4",
+  "3.11.5",
+  "3.11.6",
+  "3.11.7",
+  "3.11.8",
+  "3.12.0",
+  "3.12.1",
+  "3.12.2",
+  "3.12.4",
+  "4.0.0",
+  "4.0.1"
+ ],
+ "exports": {
+  "Button": [
+   "3.5.1"
+  ],
+  "Carousel": [
+   "3.5.1"
+  ],
+  "Checkbox": [
+   "3.5.1"
+  ],
+  "Dropdown": [
+   "3.5.1"
+  ],
+  "FileUploader": [
+   "3.5.1"
+  ],
+  "Headings": [
+   "3.5.1"
+  ],
+  "Image": [
+   "3.5.1"
+  ],
+  "Input": [
+   "3.5.1"
+  ],
+  "Loader": [
+   "3.5.1"
+  ],
+  "Modal": [
+   "3.5.1"
+  ],
+  "OtpInput": [
+   "3.5.1"
+  ],
+  "P": [
+   "3.5.1"
+  ],
+  "PageLoader": [
+   "3.5.1"
+  ],
+  "Pagination": [
+   "3.5.1"
+  ],
+  "RadioGroup": [
+   "3.5.1"
+  ],
+  "RootComponent": [
+   "3.5.1"
+  ],
+  "Selectbox": [
+   "3.5.1"
+  ],
+  "Shimmer": [
+   "3.5.1"
+  ],
+  "Spinner": [
+   "3.5.1"
+  ],
+  "Textarea": [
+   "3.5.1"
+  ],
+  "Timer": [
+   "3.5.1"
+  ],
+  "Toast": [
+   "3.5.1"
+  ],
+  "ToastContainer": [
+   "3.5.1"
+  ],
+  "VideoPlayer": [
+   "3.5.1"
+  ],
+  "DatePicker": [
+   "3.6.0"
+  ],
+  "addDays": [
+   "3.7.0"
+  ],
+  "announceToScreenReader": [
+   "3.7.0"
+  ],
+  "auditLog": [
+   "3.7.0"
+  ],
+  "buildURL": [
+   "3.7.0"
+  ],
+  "camelCase": [
+   "3.7.0"
+  ],
+  "cancelablePromise": [
+   "3.7.0"
+  ],
+  "capFirstLetter": [
+   "3.7.0"
+  ],
+  "capitalize": [
+   "3.7.0"
+  ],
+  "captureException": [
+   "3.7.0"
+  ],
+  "chunk": [
+   "3.7.0"
+  ],
+  "clamp": [
+   "3.7.0"
+  ],
+  "clearStorage": [
+   "3.7.0"
+  ],
+  "compose": [
+   "3.7.0"
+  ],
+  "composeProviders": [
+   "3.7.0"
+  ],
+  "copyToClipboard": [
+   "3.7.0"
+  ],
+  "countdown": [
+   "3.7.0"
+  ],
+  "createContextHook": [
+   "3.7.0"
+  ],
+  "createPortalNode": [
+   "3.7.0"
+  ],
+  "createPubSub": [
+   "3.7.0"
+  ],
+  "debounce": [
+   "3.7.0"
+  ],
+  "decodeJWT": [
+   "3.7.0"
+  ],
+  "deepClone": [
+   "3.7.0"
+  ],
+  "deepFreeze": [
+   "3.7.0"
+  ],
+  "detectOutsideClick": [
+   "3.7.0"
+  ],
+  "differenceInDays": [
+   "3.7.0"
+  ],
+  "downloadFile": [
+   "3.7.0"
+  ],
+  "fadeIn": [
+   "3.7.0"
+  ],
+  "fadeOut": [
+   "3.7.0"
+  ],
+  "fallback": [
+   "3.7.0"
+  ],
+  "featureGate": [
+   "3.7.0"
+  ],
+  "filterByKey": [
+   "3.7.0"
+  ],
+  "flattenObject": [
+   "3.7.0"
+  ],
+  "focusElement": [
+   "3.7.0"
+  ],
+  "formatCompactNumber": [
+   "3.7.0"
+  ],
+  "formatCurrency": [
+   "3.7.0"
+  ],
+  "formatDate": [
+   "3.7.0"
+  ],
+  "formatNumber": [
+   "3.7.0"
+  ],
+  "formatTime": [
+   "3.7.0"
+  ],
+  "fuzzySearch": [
+   "3.7.0"
+  ],
+  "generateAriaId": [
+   "3.7.0"
+  ],
+  "generateInitials": [
+   "3.7.0"
+  ],
+  "getCurrentPath": [
+   "3.7.0"
+  ],
+  "getGreetingByTime": [
+   "3.7.0"
+  ],
+  "getLocalStorage": [
+   "3.7.0"
+  ],
+  "getQueryParams": [
+   "3.7.0"
+  ],
+  "getScreenSize": [
+   "3.7.0"
+  ],
+  "getSessionStorage": [
+   "3.7.0"
+  ],
+  "getToken": [
+   "3.7.0"
+  ],
+  "getVariant": [
+   "3.7.0"
+  ],
+  "groupBy": [
+   "3.7.0"
+  ],
+  "handleKeyboardNavigation": [
+   "3.7.0"
+  ],
+  "hasEqualProps": [
+   "3.7.0"
+  ],
+  "hasPermission": [
+   "3.7.0"
+  ],
+  "identity": [
+   "3.7.0"
+  ],
+  "isAadhaar": [
+   "3.7.0"
+  ],
+  "isActiveRoute": [
+   "3.7.0"
+  ],
+  "isAndroid": [
+   "3.7.0"
+  ],
+  "isAuthenticated": [
+   "3.7.0"
+  ],
+  "isDarkMode": [
+   "3.7.0"
+  ],
+  "isEmail": [
+   "3.7.0"
+  ],
+  "isEmpty": [
+   "3.7.0"
+  ],
+  "isEqual": [
+   "3.7.0"
+  ],
+  "isFeatureEnabled": [
+   "3.7.0"
+  ],
+  "isGST": [
+   "3.7.0"
+  ],
+  "isIOS": [
+   "3.7.0"
+  ],
+  "isMobile": [
+   "3.7.0"
+  ],
+  "isNonEmptyArray": [
+   "3.7.0"
+  ],
+  "isOnline": [
+   "3.7.0"
+  ],
+  "isPAN": [
+   "3.7.0"
+  ],
+  "isPasswordStrong": [
+   "3.7.0"
+  ],
+  "isPast": [
+   "3.7.0"
+  ],
+  "isPhone": [
+   "3.7.0"
+  ],
+  "isRequired": [
+   "3.7.0"
+  ],
+  "isSafari": [
+   "3.7.0"
+  ],
+  "isToday": [
+   "3.7.0"
+  ],
+  "isURL": [
+   "3.7.0"
+  ],
+  "kebabCase": [
+   "3.7.0"
+  ],
+  "keyBy": [
+   "3.7.0"
+  ],
+  "lazyImport": [
+   "3.7.0"
+  ],
+  "lazyLoadComponent": [
+   "3.7.0"
+  ],
+  "lockBodyScroll": [
+   "3.7.0"
+  ],
+  "logError": [
+   "3.7.0"
+  ],
+  "logInfo": [
+   "3.7.0"
+  ],
+  "logWarn": [
+   "3.7.0"
+  ],
+  "maskEmail": [
+   "3.7.0"
+  ],
+  "maskPhone": [
+   "3.7.0"
+  ],
+  "maxLength": [
+   "3.7.0"
+  ],
+  "measureElement": [
+   "3.7.0"
+  ],
+  "measurePerformance": [
+   "3.7.0"
+  ],
+  "memoCompare": [
+   "3.7.0"
+  ],
+  "memoize": [
+   "3.7.0"
+  ],
+  "mergeDeep": [
+   "3.7.0"
+  ],
+  "minLength": [
+   "3.7.0"
+  ],
+  "multiSort": [
+   "3.7.0"
+  ],
+  "noop": [
+   "3.7.0"
+  ],
+  "omit": [
+   "3.7.0"
+  ],
+  "once": [
+   "3.7.0"
+  ],
+  "openInNewTab": [
+   "3.7.0"
+  ],
+  "paginate": [
+   "3.7.0"
+  ],
+  "parallel": [
+   "3.7.0"
+  ],
+  "percentage": [
+   "3.7.0"
+  ],
+  "permissionGuard": [
+   "3.7.0"
+  ],
+  "pick": [
+   "3.7.0"
+  ],
+  "pipe": [
+   "3.7.0"
+  ],
+  "rafThrottle": [
+   "3.7.0"
+  ],
+  "randomBetween": [
+   "3.7.0"
+  ],
+  "randomInt": [
+   "3.7.0"
+  ],
+  "randomValue": [
+   "3.7.0"
+  ],
+  "redirectTo": [
+   "3.7.0"
+  ],
+  "removeExtraSpaces": [
+   "3.7.0"
+  ],
+  "removeLocalStorage": [
+   "3.7.0"
+  ],
+  "removeQueryParam": [
+   "3.7.0"
+  ],
+  "removeToken": [
+   "3.7.0"
+  ],
+  "requestIdleTask": [
+   "3.7.0"
+  ],
+  "retry": [
+   "3.7.0"
+  ],
+  "roundTo": [
+   "3.7.0"
+  ],
+  "safeAsync": [
+   "3.7.0"
+  ],
+  "safeJSONParse": [
+   "3.7.0"
+  ],
+  "safeJSONStringify": [
+   "3.7.0"
+  ],
+  "scrollToElement": [
+   "3.7.0"
+  ],
+  "scrollToTop": [
+   "3.7.0"
+  ],
+  "sequential": [
+   "3.7.0"
+  ],
+  "setLocalStorage": [
+   "3.7.0"
+  ],
+  "setQueryParam": [
+   "3.7.0"
+  ],
+  "setSessionStorage": [
+   "3.7.0"
+  ],
+  "setToken": [
+   "3.7.0"
+  ],
+  "singleton": [
+   "3.7.0"
+  ],
+  "sleep": [
+   "3.7.0"
+  ],
+  "slugify": [
+   "3.7.0"
+  ],
+  "smoothScroll": [
+   "3.7.0"
+  ],
+  "snakeCase": [
+   "3.7.0"
+  ],
+  "sortBy": [
+   "3.7.0"
+  ],
+  "throttle": [
+   "3.7.0"
+  ],
+  "timeAgo": [
+   "3.7.0"
+  ],
+  "titleCase": [
+   "3.7.0"
+  ],
+  "toggleFullscreen": [
+   "3.7.0"
+  ],
+  "trackEvent": [
+   "3.7.0"
+  ],
+  "trackPageView": [
+   "3.7.0"
+  ],
+  "trapFocus": [
+   "3.7.0"
+  ],
+  "truncate": [
+   "3.7.0"
+  ],
+  "uniqueBy": [
+   "3.7.0"
+  ],
+  "unlockBodyScroll": [
+   "3.7.0"
+  ],
+  "useCopyToClipboard": [
+   "3.7.0"
+  ],
+  "useDebounce": [
+   "3.7.0"
+  ],
+  "useEventListener": [
+   "3.7.0"
+  ],
+  "useFirstRender": [
+   "3.7.0"
+  ],
+  "useIntersectionObserver": [
+   "3.7.0"
+  ],
+  "useInterval": [
+   "3.7.0"
+  ],
+  "useIsMounted": [
+   "3.7.0"
+  ],
+  "useLocalStorage": [
+   "3.7.0"
+  ],
+  "useMediaQuery": [
+   "3.7.0"
+  ],
+  "useOnlineStatus": [
+   "3.7.0"
+  ],
+  "useOutsideClick": [
+   "3.7.0"
+  ],
+  "usePrevious": [
+   "3.7.0"
+  ],
+  "useSessionStorage": [
+   "3.7.0"
+  ],
+  "useThrottle": [
+   "3.7.0"
+  ],
+  "useTimeout": [
+   "3.7.0"
+  ],
+  "useToggle": [
+   "3.7.0"
+  ],
+  "useUnmount": [
+   "3.7.0"
+  ],
+  "useWindowSize": [
+   "3.7.0"
+  ],
+  "waitForTransitionEnd": [
+   "3.7.0"
+  ],
+  "withErrorBoundary": [
+   "3.7.0"
+  ],
+  "withSuspense": [
+   "3.7.0"
+  ],
+  "withTimeout": [
+   "3.7.0"
+  ],
+  "Link": [
+   "3.8.0"
+  ],
+  "Switch": [
+   "3.8.1"
+  ],
+  "Form": [
+   "3.9.0"
+  ],
+  "Sidebar": [
+   "3.9.4"
+  ],
+  "fileToBase64": [
+   "3.10.2"
+  ],
+  "recognizeImageContent": [
+   "3.10.2"
+  ],
+  "getJsonContentAsQr": [
+   "3.10.8"
+  ],
+  "Accordion": [
+   "3.12.0"
+  ],
+  "Grid": [
+   "4.0.0"
+  ],
+  "GridItem": [
+   "4.0.0"
+  ],
+  "H1": [
+   "4.0.0"
+  ],
+  "H2": [
+   "4.0.0"
+  ],
+  "H3": [
+   "4.0.0"
+  ],
+  "H4": [
+   "4.0.0"
+  ],
+  "H5": [
+   "4.0.0"
+  ],
+  "H6": [
+   "4.0.0"
+  ],
+  "Table": [
+   "4.0.0"
+  ],
+  "Tabs": [
+   "4.0.0"
+  ],
+  "ThemeProvider": [
+   "4.0.0"
+  ],
+  "Tooltip": [
+   "4.0.0"
+  ],
+  "breakpoints": [
+   "4.0.0"
+  ],
+  "darkTheme": [
+   "4.0.0"
+  ],
+  "getQrAsJsonContent": [
+   "4.0.0"
+  ],
+  "lightTheme": [
+   "4.0.0"
+  ],
+  "media": [
+   "4.0.0"
+  ],
+  "motion": [
+   "4.0.0"
+  ],
+  "radii": [
+   "4.0.0"
+  ],
+  "shadows": [
+   "4.0.0"
+  ],
+  "spacing": [
+   "4.0.0"
+  ],
+  "themeToCss": [
+   "4.0.0"
+  ],
+  "themeVars": [
+   "4.0.0"
+  ],
+  "typography": [
+   "4.0.0"
+  ],
+  "useControlledState": [
+   "4.0.0"
+  ],
+  "useDisclosure": [
+   "4.0.0"
+  ],
+  "useFocusTrap": [
+   "4.0.0"
+  ],
+  "useScrollLock": [
+   "4.0.0"
+  ],
+  "useTheme": [
+   "4.0.0"
+  ],
+  "zIndex": [
+   "4.0.0"
+  ]
+ },
+ "props": {
+  "Button": {
+   "theme": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "leftIcon": [
+    "3.5.1"
+   ],
+   "rightIcon": [
+    "3.5.1"
+   ],
+   "isLoading": [
+    "3.5.1"
+   ],
+   "textColor": [
+    "3.5.1"
+   ],
+   "children": [
+    "3.5.1"
+   ]
+  },
+  "Carousel": {
+   "data": [
+    "3.5.1"
+   ],
+   "renderCarousel": [
+    "3.5.1"
+   ],
+   "visibleSlides": [
+    "3.5.1"
+   ],
+   "hasArrow": [
+    "3.5.1"
+   ],
+   "overlayArrows": [
+    "3.5.1"
+   ],
+   "arrowTop": [
+    "3.5.1"
+   ],
+   "areDotsHidden": [
+    "3.5.1"
+   ],
+   "autoSlide": [
+    "3.5.1"
+   ],
+   "autoSlideSec": [
+    "3.5.1"
+   ],
+   "loop": [
+    "3.5.1"
+   ],
+   "dragToSlide": [
+    "3.5.1"
+   ],
+   "liveDrag": [
+    "3.5.1"
+   ],
+   "liveDragMobile": [
+    "3.5.1"
+   ],
+   "showProgress": [
+    "3.5.1"
+   ],
+   "defaultIndex": [
+    "3.5.1"
+   ],
+   "onSlideChange": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Checkbox": {
+   "label": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "color": [
+    "3.5.1"
+   ],
+   "textColor": [
+    "3.5.1"
+   ],
+   "disabled": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "tabIndex": [
+    "3.5.1"
+   ],
+   "innerShade": [
+    "3.5.1"
+   ],
+   "outerShade": [
+    "3.5.1"
+   ],
+   "theme": [
+    "4.0.0"
+   ]
+  },
+  "Dropdown": {
+   "options": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "menuHeight": [
+    "3.5.1"
+   ],
+   "placeholder": [
+    "3.5.1"
+   ],
+   "theme": [
+    "3.5.1"
+   ],
+   "isLoading": [
+    "3.5.1"
+   ],
+   "isDisabled": [
+    "3.5.1"
+   ],
+   "loaderColor": [
+    "3.5.1"
+   ],
+   "searchable": [
+    "3.5.1"
+   ],
+   "onLoadMore": [
+    "3.5.1"
+   ],
+   "hasMore": [
+    "3.5.1"
+   ],
+   "isLoadingMore": [
+    "3.5.1"
+   ],
+   "searchPh": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "FileUploader": {
+   "label": [
+    "3.5.1"
+   ],
+   "labelColor": [
+    "3.5.1"
+   ],
+   "theme": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "isLoading": [
+    "3.5.1"
+   ],
+   "disabled": [
+    "3.5.1"
+   ],
+   "prefixIcon": [
+    "3.5.1"
+   ],
+   "suffixIcon": [
+    "3.5.1"
+   ],
+   "type": [
+    "3.5.1"
+   ],
+   "accept": [
+    "3.5.1"
+   ],
+   "isMultiple": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ]
+  },
+  "Image": {
+   "src": [
+    "3.5.1"
+   ],
+   "alt": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "height": [
+    "3.5.1"
+   ],
+   "borderRadius": [
+    "3.5.1"
+   ],
+   "loadLow": [
+    "3.5.1"
+   ],
+   "lowSrc": [
+    "3.5.1"
+   ],
+   "aspectRatio": [
+    "3.10.7"
+   ],
+   "minHeight": [
+    "3.10.7"
+   ]
+  },
+  "Input": {
+   "label": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "hasError": [
+    "3.5.1"
+   ],
+   "name": [
+    "3.5.1"
+   ],
+   "color": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "disableAutoComplete": [
+    "3.5.1"
+   ],
+   "helperText": [
+    "3.5.1"
+   ],
+   "background": [
+    "3.5.1"
+   ],
+   "outerBackground": [
+    "3.5.1"
+   ],
+   "leftIcon": [
+    "3.5.1"
+   ],
+   "rightIcon": [
+    "3.5.1"
+   ],
+   "placeholder": [
+    "3.5.1"
+   ],
+   "defaultValue": [
+    "3.12.4"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Loader": {
+   "size": [
+    "3.5.1"
+   ],
+   "theme": [
+    "3.5.1"
+   ],
+   "isBounce": [
+    "3.5.1"
+   ],
+   "isMini": [
+    "3.5.1"
+   ],
+   "isMiniDark": [
+    "3.5.1"
+   ]
+  },
+  "Modal": {
+   "isOpen": [
+    "3.5.1"
+   ],
+   "onClose": [
+    "3.5.1"
+   ],
+   "title": [
+    "3.5.1"
+   ],
+   "children": [
+    "3.5.1"
+   ],
+   "footer": [
+    "3.5.1"
+   ],
+   "footerAlign": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "closeOnOverlayClick": [
+    "3.5.1"
+   ],
+   "showCloseButton": [
+    "3.5.1"
+   ],
+   "isFullOnMobile": [
+    "3.5.4"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "OtpInput": {
+   "length": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "onComplete": [
+    "3.5.1"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "PageLoader": {
+   "theme": [
+    "3.5.1"
+   ],
+   "color": [
+    "3.5.1"
+   ]
+  },
+  "Pagination": {
+   "pageNumber": [
+    "3.5.1"
+   ],
+   "setPageNumber": [
+    "3.5.1"
+   ],
+   "totalPages": [
+    "3.5.1"
+   ],
+   "theme": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "isDisabled": [
+    "3.5.1"
+   ]
+  },
+  "RadioGroup": {
+   "options": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "color": [
+    "3.5.1"
+   ],
+   "isHorizonatal": [
+    "3.5.1"
+   ],
+   "label": [
+    "3.5.1"
+   ],
+   "ariaLabel": [
+    "3.5.1"
+   ],
+   "name": [
+    "3.5.1"
+   ],
+   "theme": [
+    "4.0.0"
+   ]
+  },
+  "RootComponent": {
+   "children": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Selectbox": {
+   "options": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "menuHeight": [
+    "3.5.1"
+   ],
+   "placeholder": [
+    "3.5.1"
+   ],
+   "theme": [
+    "3.5.1"
+   ],
+   "isDisabled": [
+    "3.5.1"
+   ],
+   "isLoading": [
+    "3.5.1"
+   ],
+   "searchable": [
+    "3.5.1"
+   ],
+   "searchPh": [
+    "3.5.1"
+   ],
+   "onLoadMore": [
+    "3.5.1"
+   ],
+   "hasMore": [
+    "3.5.1"
+   ],
+   "isLoadingMore": [
+    "3.5.1"
+   ],
+   "loaderColor": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Shimmer": {
+   "width": [
+    "3.5.1"
+   ],
+   "height": [
+    "3.5.1"
+   ],
+   "borderRadius": [
+    "3.5.1"
+   ],
+   "label": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Spinner": {
+   "color": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "theme": [
+    "4.0.0"
+   ]
+  },
+  "Textarea": {
+   "label": [
+    "3.5.1"
+   ],
+   "onChange": [
+    "3.5.1"
+   ],
+   "value": [
+    "3.5.1"
+   ],
+   "hasError": [
+    "3.5.1"
+   ],
+   "name": [
+    "3.5.1"
+   ],
+   "color": [
+    "3.5.1"
+   ],
+   "helperText": [
+    "3.5.1"
+   ],
+   "background": [
+    "3.5.1"
+   ],
+   "outerBackground": [
+    "3.5.1"
+   ],
+   "isDynamic": [
+    "3.5.1"
+   ],
+   "isResizeNone": [
+    "3.5.1"
+   ],
+   "rows": [
+    "3.5.1"
+   ],
+   "cols": [
+    "3.5.1"
+   ],
+   "leftIcon": [
+    "3.5.1"
+   ],
+   "rightIcon": [
+    "3.5.1"
+   ],
+   "placeholder": [
+    "3.5.1"
+   ],
+   "defaultValue": [
+    "3.12.4"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Timer": {
+   "color": [
+    "3.5.1"
+   ],
+   "showTime": [
+    "3.5.1"
+   ],
+   "showTimeWithSec": [
+    "3.5.1"
+   ],
+   "timeZone": [
+    "3.5.1"
+   ],
+   "isDigital": [
+    "3.5.1"
+   ],
+   "timerSeconds": [
+    "3.5.1"
+   ],
+   "onTimerAdd": [
+    "3.5.1"
+   ],
+   "onTimerComplete": [
+    "3.5.1"
+   ],
+   "onTimerRemove": [
+    "3.5.1"
+   ],
+   "onTimerPause": [
+    "3.5.1"
+   ],
+   "onTimerPlay": [
+    "3.5.1"
+   ],
+   "size": [
+    "3.5.1"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Toast": {
+   "type": [
+    "3.5.1"
+   ],
+   "visible": [
+    "3.5.1"
+   ],
+   "duration": [
+    "3.5.1"
+   ],
+   "onExpire": [
+    "3.5.1"
+   ],
+   "title": [
+    "3.5.1"
+   ],
+   "subtitle": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "ToastContainer": {
+   "toasts": [
+    "3.5.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "VideoPlayer": {
+   "link": [
+    "3.5.1"
+   ],
+   "thumbnail": [
+    "3.5.1"
+   ],
+   "width": [
+    "3.5.1"
+   ],
+   "height": [
+    "3.5.1"
+   ],
+   "borderRadius": [
+    "3.5.1"
+   ],
+   "hasShimmer": [
+    "3.5.1"
+   ]
+  },
+  "DatePicker": {
+   "mode": [
+    "3.6.0"
+   ],
+   "value": [
+    "3.6.0"
+   ],
+   "rangeValue": [
+    "3.6.0"
+   ],
+   "onChange": [
+    "3.6.0"
+   ],
+   "theme": [
+    "3.6.0"
+   ],
+   "minDate": [
+    "3.6.0"
+   ],
+   "maxDate": [
+    "3.6.0"
+   ],
+   "showModeToggle": [
+    "3.6.0"
+   ],
+   "showFooter": [
+    "3.6.0"
+   ],
+   "showSelectedDisplay": [
+    "3.9.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Link": {
+   "label": [
+    "3.8.0"
+   ],
+   "theme": [
+    "3.8.0"
+   ],
+   "shade": [
+    "3.8.0"
+   ],
+   "href": [
+    "3.8.0"
+   ],
+   "disabled": [
+    "3.8.0"
+   ],
+   "underline": [
+    "3.8.0"
+   ],
+   "onClick": [
+    "3.8.0"
+   ],
+   "children": [
+    "3.12.4"
+   ]
+  },
+  "Switch": {
+   "checked": [
+    "3.8.1"
+   ],
+   "defaultChecked": [
+    "3.8.1"
+   ],
+   "onChange": [
+    "3.8.1"
+   ],
+   "onIcon": [
+    "3.8.1"
+   ],
+   "offIcon": [
+    "3.8.1"
+   ],
+   "onColor": [
+    "3.8.1"
+   ],
+   "offColor": [
+    "3.8.1"
+   ],
+   "onLabel": [
+    "3.8.1"
+   ],
+   "offLabel": [
+    "3.8.1"
+   ],
+   "label": [
+    "3.8.1"
+   ],
+   "id": [
+    "3.8.1"
+   ],
+   "disabled": [
+    "3.8.1"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Form": {
+   "fields": [
+    "3.9.0"
+   ],
+   "allProps": [
+    "3.9.0"
+   ],
+   "onSubmit": [
+    "3.9.0"
+   ],
+   "submitLabel": [
+    "3.9.0"
+   ],
+   "disableUntilValid": [
+    "3.9.0"
+   ],
+   "gap": [
+    "3.9.0"
+   ],
+   "labelMarginBottom": [
+    "3.9.0"
+   ]
+  },
+  "Sidebar": {
+   "logo": [
+    "3.9.4"
+   ],
+   "storeName": [
+    "3.9.4"
+   ],
+   "storeUrl": [
+    "3.9.4"
+   ],
+   "onSwitchStore": [
+    "3.9.4"
+   ],
+   "navItems": [
+    "3.9.4"
+   ],
+   "activeId": [
+    "3.9.4"
+   ],
+   "onNavChange": [
+    "3.9.4"
+   ],
+   "bottomItems": [
+    "3.9.4"
+   ],
+   "collapsed": [
+    "3.9.4"
+   ],
+   "onCollapseToggle": [
+    "3.9.4"
+   ],
+   "hoverExpand": [
+    "3.9.4"
+   ],
+   "showStoreInfo": [
+    "3.9.4"
+   ],
+   "theme": [
+    "3.9.4"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Headings": {
+   "color": [
+    "3.10.4"
+   ],
+   "children": [
+    "3.10.4"
+   ]
+  },
+  "P": {
+   "color": [
+    "3.10.4"
+   ],
+   "children": [
+    "3.10.4"
+   ],
+   "size": [
+    "3.10.4"
+   ]
+  },
+  "Accordion": {
+   "items": [
+    "3.12.0"
+   ],
+   "allowMultiple": [
+    "3.12.0"
+   ],
+   "activeBackground": [
+    "3.12.0"
+   ],
+   "iconColor": [
+    "3.12.0"
+   ],
+   "iconBackground": [
+    "3.12.0"
+   ],
+   "itemBackground": [
+    "3.12.0"
+   ],
+   "itemBorderColor": [
+    "3.12.0"
+   ],
+   "titleColor": [
+    "3.12.0"
+   ],
+   "bodyColor": [
+    "3.12.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Grid": {
+   "as": [
+    "4.0.0"
+   ],
+   "columns": [
+    "4.0.0"
+   ],
+   "rows": [
+    "4.0.0"
+   ],
+   "areas": [
+    "4.0.0"
+   ],
+   "gap": [
+    "4.0.0"
+   ],
+   "columnGap": [
+    "4.0.0"
+   ],
+   "rowGap": [
+    "4.0.0"
+   ],
+   "minChildWidth": [
+    "4.0.0"
+   ],
+   "autoFlow": [
+    "4.0.0"
+   ],
+   "autoColumns": [
+    "4.0.0"
+   ],
+   "autoRows": [
+    "4.0.0"
+   ],
+   "alignItems": [
+    "4.0.0"
+   ],
+   "justifyItems": [
+    "4.0.0"
+   ],
+   "alignContent": [
+    "4.0.0"
+   ],
+   "justifyContent": [
+    "4.0.0"
+   ],
+   "inline": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ],
+   "aria-label": [
+    "4.0.0"
+   ],
+   "aria-labelledby": [
+    "4.0.0"
+   ]
+  },
+  "GridItem": {
+   "as": [
+    "4.0.0"
+   ],
+   "column": [
+    "4.0.0"
+   ],
+   "columnStart": [
+    "4.0.0"
+   ],
+   "columnEnd": [
+    "4.0.0"
+   ],
+   "columnSpan": [
+    "4.0.0"
+   ],
+   "row": [
+    "4.0.0"
+   ],
+   "rowStart": [
+    "4.0.0"
+   ],
+   "rowEnd": [
+    "4.0.0"
+   ],
+   "rowSpan": [
+    "4.0.0"
+   ],
+   "area": [
+    "4.0.0"
+   ],
+   "alignSelf": [
+    "4.0.0"
+   ],
+   "justifySelf": [
+    "4.0.0"
+   ],
+   "placeSelf": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H1": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H2": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H3": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H4": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H5": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "H6": {
+   "color": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "Table": {
+   "columns": [
+    "4.0.0"
+   ],
+   "data": [
+    "4.0.0"
+   ],
+   "rowKey": [
+    "4.0.0"
+   ],
+   "caption": [
+    "4.0.0"
+   ],
+   "sort": [
+    "4.0.0"
+   ],
+   "defaultSort": [
+    "4.0.0"
+   ],
+   "onSortChange": [
+    "4.0.0"
+   ],
+   "isManualSort": [
+    "4.0.0"
+   ],
+   "size": [
+    "4.0.0"
+   ],
+   "isStriped": [
+    "4.0.0"
+   ],
+   "isLoading": [
+    "4.0.0"
+   ],
+   "loadingRows": [
+    "4.0.0"
+   ],
+   "emptyMessage": [
+    "4.0.0"
+   ],
+   "maxHeight": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "Tabs": {
+   "items": [
+    "4.0.0"
+   ],
+   "value": [
+    "4.0.0"
+   ],
+   "defaultValue": [
+    "4.0.0"
+   ],
+   "onChange": [
+    "4.0.0"
+   ],
+   "variant": [
+    "4.0.0"
+   ],
+   "orientation": [
+    "4.0.0"
+   ],
+   "activationMode": [
+    "4.0.0"
+   ],
+   "isFitted": [
+    "4.0.0"
+   ],
+   "keepMounted": [
+    "4.0.0"
+   ],
+   "theme": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  },
+  "ThemeProvider": {
+   "isDark": [
+    "4.0.0"
+   ],
+   "mode": [
+    "4.0.0"
+   ],
+   "defaultMode": [
+    "4.0.0"
+   ],
+   "onModeChange": [
+    "4.0.0"
+   ],
+   "light": [
+    "4.0.0"
+   ],
+   "dark": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ]
+  },
+  "Tooltip": {
+   "content": [
+    "4.0.0"
+   ],
+   "children": [
+    "4.0.0"
+   ],
+   "placement": [
+    "4.0.0"
+   ],
+   "openDelay": [
+    "4.0.0"
+   ],
+   "maxWidth": [
+    "4.0.0"
+   ],
+   "isDisabled": [
+    "4.0.0"
+   ],
+   "isDark": [
+    "4.0.0"
+   ]
+  }
+ },
+ "icons": {
+  "Add": [
+   "3.7.4"
+  ],
+  "AddCircle": [
+   "3.7.4"
+  ],
+  "AddCircleFilled": [
+   "3.7.4"
+  ],
+  "ArrowDown": [
+   "3.7.4"
+  ],
+  "ArrowLeft": [
+   "3.7.4"
+  ],
+  "ArrowRight": [
+   "3.7.4"
+  ],
+  "ArrowUp": [
+   "3.7.4"
+  ],
+  "BagFilled": [
+   "3.7.4"
+  ],
+  "BagOutline": [
+   "3.7.4"
+  ],
+  "BellFilled": [
+   "3.7.4"
+  ],
+  "BellOffFilled": [
+   "3.7.4"
+  ],
+  "BellOffOutline": [
+   "3.7.4"
+  ],
+  "BellOutline": [
+   "3.7.4"
+  ],
+  "BookmarkFilled": [
+   "3.7.4"
+  ],
+  "BookmarkOutline": [
+   "3.7.4"
+  ],
+  "BoxCoveredFilled": [
+   "3.7.4"
+  ],
+  "BoxCoveredOutline": [
+   "3.7.4"
+  ],
+  "BoxFilled": [
+   "3.7.4"
+  ],
+  "BoxOutline": [
+   "3.7.4"
+  ],
+  "CalendarDays": [
+   "3.7.4"
+  ],
+  "CalendarLinesPen": [
+   "3.7.4"
+  ],
+  "CartCheckFilled": [
+   "3.7.4"
+  ],
+  "CartCheckOutline": [
+   "3.7.4"
+  ],
+  "CartCrossFilled": [
+   "3.7.4"
+  ],
+  "CartCrossOutline": [
+   "3.7.4"
+  ],
+  "CartFilled": [
+   "3.7.4"
+  ],
+  "CartMinusFilled": [
+   "3.7.4"
+  ],
+  "CartMinusOutline": [
+   "3.7.4"
+  ],
+  "CartOutline": [
+   "3.7.4"
+  ],
+  "CartPlusFilled": [
+   "3.7.4"
+  ],
+  "CartPlusOutline": [
+   "3.7.4"
+  ],
+  "Check": [
+   "3.7.4"
+  ],
+  "CheckDouble": [
+   "3.7.4"
+  ],
+  "ChevronDown": [
+   "3.7.4"
+  ],
+  "ChevronLeft": [
+   "3.7.4"
+  ],
+  "ChevronRight": [
+   "3.7.4"
+  ],
+  "ChevronUp": [
+   "3.7.4"
+  ],
+  "ClockCircleOutline": [
+   "3.7.4"
+  ],
+  "ClockSquareOutline": [
+   "3.7.4"
+  ],
+  "Close": [
+   "3.7.4"
+  ],
+  "CloseCircleFilled": [
+   "3.7.4"
+  ],
+  "CloseCircleOutline": [
+   "3.7.4"
+  ],
+  "CommentBubbleFilled": [
+   "3.7.4"
+  ],
+  "CommentBubbleOutline": [
+   "3.7.4"
+  ],
+  "CommentFilled": [
+   "3.7.4"
+  ],
+  "CommentLineFilled": [
+   "3.7.4"
+  ],
+  "CommentLineOutline": [
+   "3.7.4"
+  ],
+  "CommentOutline": [
+   "3.7.4"
+  ],
+  "ContactDetailsFilled": [
+   "3.7.4"
+  ],
+  "ContactDetailsOutline": [
+   "3.7.4"
+  ],
+  "DeliveryTruckFastFilled": [
+   "3.7.4"
+  ],
+  "DeliveryTruckFastOutline": [
+   "3.7.4"
+  ],
+  "DeliveryTruckLeftFilled": [
+   "3.7.4"
+  ],
+  "DeliveryTruckLeftOutline": [
+   "3.7.4"
+  ],
+  "DeliveryTruckRightFilled": [
+   "3.7.4"
+  ],
+  "DeliveryTruckRightOutline": [
+   "3.7.4"
+  ],
+  "DetailsOutline": [
+   "3.7.4"
+  ],
+  "DiscordConversation": [
+   "3.7.4"
+  ],
+  "DiscordFilled": [
+   "3.7.4"
+  ],
+  "DiscordOutline": [
+   "3.7.4"
+  ],
+  "DoorClosedFilled": [
+   "3.7.4"
+  ],
+  "DoorClosedOutline": [
+   "3.7.4"
+  ],
+  "DoorOpenFilled": [
+   "3.7.4"
+  ],
+  "DoorOpenOutline": [
+   "3.7.4"
+  ],
+  "DotsHorizontalFilled": [
+   "3.7.4"
+  ],
+  "DotsHorizontalOutline": [
+   "3.7.4"
+  ],
+  "DotsVerticalFilled": [
+   "3.7.4"
+  ],
+  "DotsVerticalOutline": [
+   "3.7.4"
+  ],
+  "Download": [
+   "3.7.4"
+  ],
+  "DownloadBoxFilled": [
+   "3.7.4"
+  ],
+  "DownloadBoxOutline": [
+   "3.7.4"
+  ],
+  "EditBoxThick": [
+   "3.7.4"
+  ],
+  "EditBoxThin": [
+   "3.7.4"
+  ],
+  "EmailFilled": [
+   "3.7.4"
+  ],
+  "EmailOutline": [
+   "3.7.4"
+  ],
+  "ExitArrowInOutline": [
+   "3.7.4"
+  ],
+  "ExitArrowOutOutline": [
+   "3.7.4"
+  ],
+  "ExitFullScreen": [
+   "3.7.4"
+  ],
+  "ExitFullScreenThick": [
+   "3.7.4"
+  ],
+  "EyeClosed": [
+   "3.7.4"
+  ],
+  "EyeFilled": [
+   "3.7.4"
+  ],
+  "EyeOutline": [
+   "3.7.4"
+  ],
+  "FacebookFilled": [
+   "3.7.4"
+  ],
+  "FacebookMessengerOutline": [
+   "3.7.4"
+  ],
+  "FacebookOutline": [
+   "3.7.4"
+  ],
+  "FacebookRoundFilled": [
+   "3.7.4"
+  ],
+  "Filter": [
+   "3.7.4"
+  ],
+  "FilterList": [
+   "3.7.4"
+  ],
+  "FilterThickFilled": [
+   "3.7.4"
+  ],
+  "FilterThickOutline": [
+   "3.7.4"
+  ],
+  "FullScreenArrowThick": [
+   "3.7.4"
+  ],
+  "FullScreenArrowThin": [
+   "3.7.4"
+  ],
+  "FullScreenExit": [
+   "3.7.4"
+  ],
+  "FullScreenFilled": [
+   "3.7.4"
+  ],
+  "FullScreenOutline": [
+   "3.7.4"
+  ],
+  "HamburgerMenu": [
+   "3.7.4"
+  ],
+  "HamburgerSpaced": [
+   "3.7.4"
+  ],
+  "HeartFilled": [
+   "3.7.4"
+  ],
+  "HeartOutline": [
+   "3.7.4"
+  ],
+  "Help": [
+   "3.7.4"
+  ],
+  "HelpCircleFilled": [
+   "3.7.4"
+  ],
+  "HelpCircleOutline": [
+   "3.7.4"
+  ],
+  "HomeFilled": [
+   "3.7.4"
+  ],
+  "HomeOutline": [
+   "3.7.4"
+  ],
+  "Info": [
+   "3.7.4"
+  ],
+  "InfoCircleFilled": [
+   "3.7.4"
+  ],
+  "InfoCircleOutline": [
+   "3.7.4"
+  ],
+  "InfoSquareFilled": [
+   "3.7.4"
+  ],
+  "InfoSquareOutline": [
+   "3.7.4"
+  ],
+  "InstagramOuline": [
+   "3.7.4"
+  ],
+  "InstagramRoundFilled": [
+   "3.7.4"
+  ],
+  "KeyFilled": [
+   "3.7.4"
+  ],
+  "KeyInSquareFilled": [
+   "3.7.4"
+  ],
+  "KeyInSquareOutline": [
+   "3.7.4"
+  ],
+  "KeyOutline": [
+   "3.7.4"
+  ],
+  "KeySideSquareFilled": [
+   "3.7.4"
+  ],
+  "KeySideSquareOutline": [
+   "3.7.4"
+  ],
+  "KeySquareFilled": [
+   "3.7.4"
+  ],
+  "KeySquareOutline": [
+   "3.7.4"
+  ],
+  "Link": [
+   "3.7.4"
+  ],
+  "LinkedinFilled": [
+   "3.7.4"
+  ],
+  "LinkedinOutline": [
+   "3.7.4"
+  ],
+  "LinkedinRoundFilled": [
+   "3.7.4"
+  ],
+  "Loading": [
+   "3.7.4"
+  ],
+  "LocationArrowFilled": [
+   "3.7.4"
+  ],
+  "LocationArrowOutline": [
+   "3.7.4"
+  ],
+  "LocationFilled": [
+   "3.7.4"
+  ],
+  "LocationOutline": [
+   "3.7.4"
+  ],
+  "LockKeyhole": [
+   "3.7.4"
+  ],
+  "LockKeyholeOutline": [
+   "3.7.4"
+  ],
+  "LockKeyholeUnlocked": [
+   "3.7.4"
+  ],
+  "LockKeyholeUnlockedOutline": [
+   "3.7.4"
+  ],
+  "MediaPauseCircleFilled": [
+   "3.7.4"
+  ],
+  "MediaPauseCircleOuline": [
+   "3.7.4"
+  ],
+  "MediaPauseFilled": [
+   "3.7.4"
+  ],
+  "MediaPauseOutline": [
+   "3.7.4"
+  ],
+  "MediaPlayCircleFilled": [
+   "3.7.4"
+  ],
+  "MediaPlayCircleOutline": [
+   "3.7.4"
+  ],
+  "MediaPlayFilled": [
+   "3.7.4"
+  ],
+  "MediaPlayOutline": [
+   "3.7.4"
+  ],
+  "MediaStopCircleFilled": [
+   "3.7.4"
+  ],
+  "MediaStopCircleOutline": [
+   "3.7.4"
+  ],
+  "MediaStopFilled": [
+   "3.7.4"
+  ],
+  "MediaStopOutline": [
+   "3.7.4"
+  ],
+  "Minus": [
+   "3.7.4"
+  ],
+  "MinusCircle": [
+   "3.7.4"
+  ],
+  "MinusCircleFilled": [
+   "3.7.4"
+  ],
+  "MoneyBagOutline": [
+   "3.7.4"
+  ],
+  "MoneyBriefcaseFilled": [
+   "3.7.4"
+  ],
+  "MoneyBriefcaseOutline": [
+   "3.7.4"
+  ],
+  "NoEntry": [
+   "3.7.4"
+  ],
+  "NoEntryFilled": [
+   "3.7.4"
+  ],
+  "NoEntryOutline": [
+   "3.7.4"
+  ],
+  "PaymentCardFilled": [
+   "3.7.4"
+  ],
+  "PaymentCardOutline": [
+   "3.7.4"
+  ],
+  "PhoneCallingFilled": [
+   "3.7.4"
+  ],
+  "PhoneCallingOutline": [
+   "3.7.4"
+  ],
+  "PhoneFilled": [
+   "3.7.4"
+  ],
+  "PhoneOutline": [
+   "3.7.4"
+  ],
+  "Pin": [
+   "3.7.4"
+  ],
+  "PinAddFilled": [
+   "3.7.4"
+  ],
+  "PinAddOutline": [
+   "3.7.4"
+  ],
+  "PinCircleFilled": [
+   "3.7.4"
+  ],
+  "PinCircleOutline": [
+   "3.7.4"
+  ],
+  "PinFilled": [
+   "3.7.4"
+  ],
+  "PinOutline": [
+   "3.7.4"
+  ],
+  "PinSubFilled": [
+   "3.7.4"
+  ],
+  "PinSubOutline": [
+   "3.7.4"
+  ],
+  "PinterestFilled": [
+   "3.7.4"
+  ],
+  "PinterestOutline": [
+   "3.7.4"
+  ],
+  "ProfileFemaleOutline": [
+   "3.7.4"
+  ],
+  "ProfileGroupFilled": [
+   "3.7.4"
+  ],
+  "ProfileMaleFilled": [
+   "3.7.4"
+  ],
+  "ProfileMaleOutline": [
+   "3.7.4"
+  ],
+  "RedditFilled": [
+   "3.7.4"
+  ],
+  "RedditOutline": [
+   "3.7.4"
+  ],
+  "RedditRoundFilled": [
+   "3.7.4"
+  ],
+  "RedditRoundOutline": [
+   "3.7.4"
+  ],
+  "RupeeOutlined": [
+   "3.7.4"
+  ],
+  "RupeeSign": [
+   "3.7.4"
+  ],
+  "SaveFilled": [
+   "3.7.4"
+  ],
+  "SaveOutline": [
+   "3.7.4"
+  ],
+  "Search": [
+   "3.7.4"
+  ],
+  "SettingFilled": [
+   "3.7.4"
+  ],
+  "SettingOutline": [
+   "3.7.4"
+  ],
+  "ShareAllFilled": [
+   "3.7.4"
+  ],
+  "ShareAllOutline": [
+   "3.7.4"
+  ],
+  "ShareBoxOutline": [
+   "3.7.4"
+  ],
+  "ShareFilled": [
+   "3.7.4"
+  ],
+  "ShareOutline": [
+   "3.7.4"
+  ],
+  "ShareThickFilled": [
+   "3.7.4"
+  ],
+  "ShieldCheckFilled": [
+   "3.7.4"
+  ],
+  "ShieldCheckOutline": [
+   "3.7.4"
+  ],
+  "ShieldCrossFilled": [
+   "3.7.4"
+  ],
+  "ShieldCrossOutline": [
+   "3.7.4"
+  ],
+  "ShieldFilled": [
+   "3.7.4"
+  ],
+  "ShieldOutline": [
+   "3.7.4"
+  ],
+  "ShieldWarningFilled": [
+   "3.7.4"
+  ],
+  "ShieldWarningOutline": [
+   "3.7.4"
+  ],
+  "SnapchatFilled": [
+   "3.7.4"
+  ],
+  "SnapchatOutline": [
+   "3.7.4"
+  ],
+  "SortBottomToTop": [
+   "3.7.4"
+  ],
+  "SortHorizontal": [
+   "3.7.4"
+  ],
+  "SortTopToBottom": [
+   "3.7.4"
+  ],
+  "SortVertical": [
+   "3.7.4"
+  ],
+  "StarFilled": [
+   "3.7.4"
+  ],
+  "StarOutline": [
+   "3.7.4"
+  ],
+  "TelegramFilled": [
+   "3.7.4"
+  ],
+  "TelegramOutline": [
+   "3.7.4"
+  ],
+  "TelegramRoundFilled": [
+   "3.7.4"
+  ],
+  "ThumbsDownFilled": [
+   "3.7.4"
+  ],
+  "ThumbsDownOutline": [
+   "3.7.4"
+  ],
+  "ThumbsUpFilled": [
+   "3.7.4"
+  ],
+  "ThumbsUpOutline": [
+   "3.7.4"
+  ],
+  "TiktokBox": [
+   "3.7.4"
+  ],
+  "TiktokThickFilled": [
+   "3.7.4"
+  ],
+  "TiktokThinFilled": [
+   "3.7.4"
+  ],
+  "TrashBigFilled": [
+   "3.7.4"
+  ],
+  "TrashBigOutline": [
+   "3.7.4"
+  ],
+  "TrashFilled": [
+   "3.7.4"
+  ],
+  "TrashLinesFilled": [
+   "3.7.4"
+  ],
+  "TrashLinesOutline": [
+   "3.7.4"
+  ],
+  "TrashOutline": [
+   "3.7.4"
+  ],
+  "Upload": [
+   "3.7.4"
+  ],
+  "UploadBoxFilled": [
+   "3.7.4"
+  ],
+  "UploadBoxOutline": [
+   "3.7.4"
+  ],
+  "VolumeFilled": [
+   "3.7.4"
+  ],
+  "VolumeMuteFilled": [
+   "3.7.4"
+  ],
+  "VolumeMuteOutline": [
+   "3.7.4"
+  ],
+  "VolumeOffFilled": [
+   "3.7.4"
+  ],
+  "VolumeOffOutline": [
+   "3.7.4"
+  ],
+  "VolumeOutline": [
+   "3.7.4"
+  ],
+  "WalletFilled": [
+   "3.7.4"
+  ],
+  "WalletOutline": [
+   "3.7.4"
+  ],
+  "Warning": [
+   "3.7.4"
+  ],
+  "WarningCircleFilled": [
+   "3.7.4"
+  ],
+  "WarningCircleOutline": [
+   "3.7.4"
+  ],
+  "WarningSmall": [
+   "3.7.4"
+  ],
+  "WarningTriangleFilled": [
+   "3.7.4"
+  ],
+  "WarningTriangleOutline": [
+   "3.7.4"
+  ],
+  "WhatsappFilled": [
+   "3.7.4"
+  ],
+  "WhatsappOutline": [
+   "3.7.4"
+  ],
+  "Youtube": [
+   "3.7.4"
+  ],
+  "YoutubeFilled": [
+   "3.7.4"
+  ],
+  "YoutubeRoundFilled": [
+   "3.7.4"
+  ]
+ },
+ "typeChanges": [
+  {
+   "version": "3.5.4",
+   "component": "Modal",
+   "prop": "title",
+   "from": "string",
+   "to": "React.ReactNode"
+  },
+  {
+   "version": "4.0.0",
+   "component": "DatePicker",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Dropdown",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Link",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades | (string & {})"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Loader",
+   "prop": "theme",
+   "from": "LoaderTheme",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "PageLoader",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Pagination",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Selectbox",
+   "prop": "theme",
+   "from": "ThemeColor",
+   "to": "ThemeColor | ColorShades"
+  },
+  {
+   "version": "4.0.0",
+   "component": "Sidebar",
+   "prop": "theme",
+   "from": "'light' | 'dark'",
+   "to": "ThemeColor | ColorShades | 'light' | 'dark'"
+  }
+ ],
+ "peerDependencies": [
+  {
+   "version": "3.5.1",
+   "value": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "styled-components": "^6.0.0"
+   }
+  },
+  {
+   "version": "3.7.0",
+   "value": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "styled-components": "^6.0.0",
+    "prop-types": ">=15.0.0"
+   }
+  },
+  {
+   "version": "3.7.2",
+   "value": {
+    "prop-types": ">=15.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "styled-components": "^6.0.0"
+   }
+  },
+  {
+   "version": "3.12.4",
+   "value": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "styled-components": "^6.0.0"
+   }
+  }
+ ],
+ "moduleFormats": [
+  {
+   "version": "3.5.1",
+   "value": [
+    "esm"
+   ]
+  },
+  {
+   "version": "3.7.0",
+   "value": [
+    "esm",
+    "cjs"
+   ]
+  },
+  {
+   "version": "3.11.6",
+   "value": [
+    "esm"
+   ]
+  }
+ ]
+}

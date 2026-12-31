@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { createElement, isValidElement, useRef } from 'react';
 import Spinner from '../Spinner/Spinner';
 import colors from '../../colors/colorMap';
 import blue from '../../colors/blue';
@@ -12,12 +12,15 @@ import { MEDIUM, SIZE } from './constants';
 import PropTypes from 'prop-types';
 import { styled, css } from 'styled-components';
 
+// The preset widths fit a short label. An icon needs more room, so they become a minimum.
+const getWidth = ({ $width, $canGrow }) => `${$canGrow ? 'min-width' : 'width'}: ${$width}rem`;
+
 const ButtonWrapper = styled.button`
   height: ${({ $height }) => $height}rem;
-  width: ${({ $width }) => $width}rem;
+  ${getWidth};
   border-radius: 0.96rem;
   border: none;
-  padding: 0.96rem 0.64rem;
+  padding: 0.96rem ${({ $canGrow }) => ($canGrow ? 1.6 : 0.64)}rem;
   position: relative;
   overflow: hidden;
   background-color: ${({ $selectedColor, disabled }) =>
@@ -56,11 +59,26 @@ const Content = styled.div`
   color: ${({ $textColor }) => $textColor};
   opacity: ${({ $isLoading }) => ($isLoading ? 0 : 1)};
   transition: opacity 0.3s ease;
+
+  ${({ $hasIcon }) =>
+    $hasIcon &&
+    css`
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      white-space: nowrap;
+    `};
+`;
+
+const IconWrapper = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
 `;
 
 const ButtonContainer = styled.div`
   height: ${({ $height }) => $height}rem;
-  width: ${({ $width }) => $width}rem;
+  ${getWidth};
   display: inline-block;
   position: relative;
   border-radius: 0.96rem;
@@ -119,6 +137,18 @@ const getTextColor = (theme, shades, disabled) => {
   return shades === DEFAULT_SHADES ? themeVar('onPrimary', white) : white;
 };
 
+// Accepts an icon component, such as `Search`, or an element, such as `<Search size={16} />`.
+const renderIcon = (icon, size, color) => {
+  if (!icon) return null;
+  const isComponent =
+    typeof icon === 'function' || (!isValidElement(icon) && icon.$$typeof !== undefined);
+  return (
+    <IconWrapper aria-hidden='true'>
+      {isComponent ? createElement(icon, { size, color }) : icon}
+    </IconWrapper>
+  );
+};
+
 const Rippled = ({ rippleColor, children }) => (
   <Ripple rippleColor={rippleColor} borderRadius='0.96rem'>
     {children}
@@ -160,6 +190,9 @@ const Button = (props) => {
   const { height: $height, width: $width, font: $font } = SIZE[size] || {};
 
   const txtClr = getTextColor(theme, shades, props.disabled);
+  const $hasIcon = !!(leftIcon || rightIcon);
+  const $canGrow = $hasIcon && !width;
+  const iconSize = Math.round($font * 10);
 
   const btnChild = (
     <ButtonWrapper
@@ -172,6 +205,7 @@ const Button = (props) => {
         $selectedColor: selectedColor,
         $height,
         $width: width || $width,
+        $canGrow,
         disabled: props.disabled,
         $isLoading: isLoading,
       }}
@@ -179,8 +213,15 @@ const Button = (props) => {
       <SpinnerWrapper $isLoading={isLoading}>
         <Spinner size='small' color={textColor || txtClr} />
       </SpinnerWrapper>
-      <Content $isLoading={isLoading} $textColor={textColor || txtClr} $font={$font}>
+      <Content
+        $isLoading={isLoading}
+        $textColor={textColor || txtClr}
+        $font={$font}
+        $hasIcon={$hasIcon}
+      >
+        {renderIcon(leftIcon, iconSize, textColor || txtClr)}
         {children}
+        {renderIcon(rightIcon, iconSize, textColor || txtClr)}
       </Content>
     </ButtonWrapper>
   );
@@ -188,7 +229,13 @@ const Button = (props) => {
   return (
     <ButtonContainer
       style={style}
-      {...{ $height, $width: width || $width, disabled: props.disabled, $isLoading: isLoading }}
+      {...{
+        $height,
+        $width: width || $width,
+        $canGrow,
+        disabled: props.disabled,
+        $isLoading: isLoading,
+      }}
     >
       {isLoading ? btnChild : <Rippled rippleColor={shades.m100}>{btnChild}</Rippled>}
     </ButtonContainer>
@@ -204,10 +251,10 @@ Button.propTypes = {
   size: PropTypes.string,
   /** Override the button width */
   width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  /** Icon component rendered to the left of the label */
-  leftIcon: PropTypes.elementType,
-  /** Icon component rendered to the right of the label */
-  rightIcon: PropTypes.elementType,
+  /** Icon component or element shown to the left of the label */
+  leftIcon: PropTypes.oneOfType([PropTypes.elementType, PropTypes.node]),
+  /** Icon component or element shown to the right of the label */
+  rightIcon: PropTypes.oneOfType([PropTypes.elementType, PropTypes.node]),
   /** Shows a spinner and disables interaction while true */
   isLoading: PropTypes.bool,
   /** Override the label and icon color */

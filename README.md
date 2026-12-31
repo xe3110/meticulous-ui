@@ -78,28 +78,45 @@ npm install react@^18 react-dom@^18 styled-components@^6
 ## Quick Start
 
 ```tsx
-import { Button, Input, Toast, Shimmer, useLocalStorage, isEmail } from 'meticulous-ui';
+import { useState } from 'react';
+import {
+  Button,
+  Input,
+  RootComponent,
+  ToastContainer,
+  isEmail,
+  useLocalStorage,
+  type ToastItem,
+} from 'meticulous-ui';
 import blue from 'meticulous-ui/colors/blue';
 
-function App() {
+export default function App() {
   const [email, setEmail] = useLocalStorage<string>('email', '');
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const notify = (toast: Omit<ToastItem, 'id'>) => {
+    const id = `toast-${Date.now()}`;
+    const onExpire = () => setToasts((list) => list.filter((t) => t.id !== id));
+    setToasts((list) => [...list, { ...toast, id, onExpire }]);
+  };
 
   const handleSubmit = () => {
     if (!isEmail(email)) {
-      Toast.error('Invalid email');
+      notify({ type: 'error', title: 'Invalid email' });
       return;
     }
-    Toast.success('Submitted successfully');
+    notify({ type: 'success', title: 'Submitted successfully' });
   };
 
+  // RootComponent goes around the app once. It sets the font size that every size depends on.
   return (
-    <>
-      <Shimmer width={200} height={20} />
+    <RootComponent>
+      <ToastContainer toasts={toasts} />
       <Input label='Email' theme='blue' value={email} onChange={(e) => setEmail(e.target.value)} />
       <Button theme={blue} onClick={handleSubmit}>
         Submit
       </Button>
-    </>
+    </RootComponent>
   );
 }
 ```
@@ -124,6 +141,29 @@ Full interactive docs: [https://meticulous-ui.vercel.app/](https://meticulous-ui
 - Hooks → [Custom Hooks](https://meticulous-ui.vercel.app/?path=/story/hooks-custom-hooks)
 - Utilities → [Engineering Utilities](https://meticulous-ui.vercel.app/?path=/story/utilities-api-utilities--retry)
 - React helpers → [React Utilities](https://meticulous-ui.vercel.app/?path=/story/react-utilities-react-helper-functions)
+
+---
+
+## AI Tools (MCP)
+
+The package includes an [MCP](https://modelcontextprotocol.io) server. It gives AI coding tools the actual API of the library: they can look up props and icons, generate forms and pages, and check code against the version you use. It needs no API key and makes no outgoing connections.
+
+```bash
+# Claude Code
+claude mcp add meticulous-ui -- npx -y meticulous-ui@latest mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "meticulous-ui": { "command": "npx", "args": ["-y", "meticulous-ui@latest", "mcp"] }
+  }
+}
+```
+
+Setup for Cursor, Codex, Antigravity, VS Code and remote servers: [MCP guide](https://github.com/xe3110/meticulous-ui/blob/main/mcp/README.md).
+
+For tools without MCP: [llms.txt](https://meticulous-ui.vercel.app/llms.txt) and [llms-full.txt](https://meticulous-ui.vercel.app/llms-full.txt).
 
 ---
 

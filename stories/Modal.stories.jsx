@@ -45,7 +45,6 @@ const Example = () => {
       </Modal>
     </>
   );
-  argTypes: { isDark: isDarkArgType },
 };
         `,
       },

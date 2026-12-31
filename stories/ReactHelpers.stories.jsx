@@ -300,7 +300,7 @@ const ComposeProvidersPage = () => (
             <Pre>{`import composeProviders from 'meticulous-ui/reactUtils/composeProviders';
 
 // Before — deeply nested
-function App() {
+function NestedApp() {
   return (
     <AuthProvider>
       <ThemeProvider>

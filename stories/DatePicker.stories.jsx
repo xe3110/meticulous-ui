@@ -24,7 +24,6 @@ import DatePicker from 'meticulous-ui/components/DatePicker';
 const Example = () => {
   const [date, setDate] = useState(null);
   return <DatePicker theme="blue" onChange={setDate} />;
-  argTypes: { isDark: isDarkArgType },
 };
         `,
       },

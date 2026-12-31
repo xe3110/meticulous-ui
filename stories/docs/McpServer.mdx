@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='AI Tools/MCP Server' />
+
+# MCP Server
+
+The package includes an [MCP](https://modelcontextprotocol.io) server. It gives AI coding tools the actual API of meticulous-ui: components, props, hooks, utilities, icons, palettes and tokens. They can look things up, generate code, and check code against the version you use.
+
+It runs on your computer, needs Node 18 or later and no API key, and makes no outgoing connections. It reads none of your files unless you pass `--project`.
+
+## Setup
+
+### Claude Code
+
+```bash
+claude mcp add meticulous-ui -- npx -y meticulous-ui@latest mcp
+```
+
+### Cursor
+
+Add to `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "meticulous-ui": { "command": "npx", "args": ["-y", "meticulous-ui@latest", "mcp"] }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex mcp add meticulous-ui -- npx -y meticulous-ui@latest mcp
+```
+
+### Antigravity
+
+Open **Manage MCP Servers**, then **View raw config**, and add the same JSON as for Cursor.
+
+### VS Code
+
+Add to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "meticulous-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "meticulous-ui@latest", "mcp"]
+    }
+  }
+}
+```
+
+### Match your installed version
+
+Add `"--project", "."` to the arguments, or a full path if your client starts servers elsewhere. The server then reads `package.json` and the installed version of meticulous-ui, and warns about anything your version lacks.
+
+## What to ask
+
+- Build a signup form with email, a strong password and confirmation.
+- Which components do I need for an admin page with a sidebar and a user table?
+- Check this file for wrong meticulous-ui props.
+- Replace my custom dropdown with a library component.
+- What changes if we upgrade from 3.10.0?
+
+## Tools
+
+- `search_library`: Search everything in plain language
+- `list_components`: Components by category
+- `get_component_details`: Props, types, defaults, accessibility and examples
+- `search_hooks`: Find hooks
+- `search_utilities`: Find utilities and React helpers
+- `search_icons`: Find icons by meaning
+- `get_color_palette`: Palette shades and values
+- `get_usage_example`: Checked examples
+- `generate_component_usage`: Code for one component
+- `generate_form`: A validated form
+- `generate_page`: A dashboard, login, settings, table or other page
+- `recommend_components`: Components for a described screen, and what the library lacks
+- `get_design_tokens`: Tokens by group
+- `recommend_design_tokens`: Tokens for a styling need
+- `get_component_composition`: Worked combinations, such as a confirmation dialog
+- `find_similar_components`: Library replacements for a custom component
+- `validate_component_usage`: Check imports, props, values, icons and tokens
+- `troubleshoot_issue`: Match a symptom to known problems
+- `suggest_optimization`: Reuse, accessibility, tokens, performance and bundle size
+- `get_package_info`: Install and setup
+- `get_migration_guide`: Differences between two versions
+- `get_import_path`: Correct import statements
+- `inspect_project`: Check a `package.json`
+
+It also has resources, such as `meticulous://components`, and prompts, such as `build_page` and `debug_implementation`.
+
+## Without MCP
+
+Give your tool one of these files:
+
+- [llms.txt](https://meticulous-ui.vercel.app/llms.txt): an index of the components
+- [llms-full.txt](https://meticulous-ui.vercel.app/llms-full.txt): the whole API
+
+Remote hosting, all options and the contributor guide are in the [full MCP guide](https://github.com/xe3110/meticulous-ui/blob/main/mcp/README.md).

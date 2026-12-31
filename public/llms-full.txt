@@ -1,0 +1,3143 @@
+# meticulous-ui 4.1.0: full API reference
+
+A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications.
+
+An MCP server ships in the package: `npx -y meticulous-ui mcp`. It searches the API, generates code and validates usage.
+
+## Setup
+
+```sh
+npm install meticulous-ui react react-dom styled-components@^6
+```
+
+Wrap the app once in `RootComponent`. It sets the root font size that every size depends on.
+
+```tsx
+import RootComponent from 'meticulous-ui/components/RootComponent';
+import Button from 'meticulous-ui/components/Button';
+
+export default function App() {
+  return (
+    <RootComponent>
+      <Button theme='teal'>Save</Button>
+    </RootComponent>
+  );
+}
+```
+
+## Known problems
+
+- **Toast has no imperative API.** `Toast.success()`, `Toast.error()` and similar do not exist. `Toast` is a plain component. Keep an array of toasts in state and render `<ToastContainer toasts={toasts} />`. Remove an item in its `onExpire`.
+- **ToastContainer does not remove expired toasts, and `duration` is in seconds.** A dismissed toast hides itself but stays in the array you passed. `ToastContainer` has no `setToasts` prop. `duration` is in seconds and defaults to 5. Give each toast an `onExpire` that filters it out of state by `id`. Pass `duration: 5`, not `duration: 5000`.
+- **Form values are typed as strings but can be other types.** `validate` and `onSubmit` are typed with `string`. At runtime Checkbox and Switch give booleans, DatePicker gives a Date, Selectbox gives an array, and any untouched field is an empty string. Form reads `event.target.value`, so FileUploader gives the browser's fake path and not the File. Narrow the value before using it. Wrap FileUploader in a small adapter that calls `onChange(Array.from(e.target.files ?? []))`.
+- **Switch does not take its value from Form.** Form passes `value`, but Switch reads `checked`. The switch still reports changes, but a default value is not shown. Use Checkbox, which reads `value`, or wrap Switch: `({ value, onChange }) => <Switch checked={value === true} onChange={onChange} />`.
+- **Form labels are not tied to their controls.** Form renders `<label>` without `htmlFor`, so clicking it does not focus the field and screen readers do not announce it as the field name. Pass `'aria-label'` in the field's `compProps`.
+- **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
+- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
+- **`width` on Button and FileUploader is a number of rem.** The value is followed by `rem` in the CSS. `width={20}` means 20rem, and `width='100%'` becomes the invalid `100%rem`. Pass a unitless number. For a full-width button, size it in rem: these components have no fluid width.
+- **Components look 1.6 times too large without RootComponent.** Sizes are in rem and assume 1rem = 10px. RootComponent sets the root font size to 62.5% and the body to 1.6rem. Without it, 1rem is the browser default of 16px. Wrap the app once in `<RootComponent>`. In an app whose other CSS relies on 16px rem, that CSS shrinks, so convert it or move it to px.
+- **DatePicker reads `value` and `rangeValue` only once.** They set the first selection. Later changes from the parent are ignored. Change its `key` to reset it: `<DatePicker key={date?.getTime() ?? 0} value={date} />`.
+- **DatePicker calls `onChange` only after Apply.** `showFooter` is on by default. Picking a day does not call `onChange` until the user presses Apply. Set `showFooter={false}` to get `onChange` on every pick.
+- **DatePicker is an inline calendar.** It has no text field and does not open in a popover. Render it in the page, or open it in a Modal from a Button that shows the chosen date.
+- **The `white` palette is a plain string.** `meticulous-ui/colors/white` is '#FFFFFF' at runtime, but its type says it has shades, so `white.m500` compiles and gives undefined. Use `white` directly as a color.
+- **Icons are not exported from the package root.** `import { Search } from 'meticulous-ui'` fails. The barrel `meticulous-ui/components/Icons` has a default export with every icon, but no types for it. Import each icon from its own file: `import Search from 'meticulous-ui/components/Icons/Search'`.
+- **The package has no "use client" directive.** In the Next.js App Router, rendering its components from a Server Component fails. Add `'use client'` at the top of the file that imports from meticulous-ui.
+- **`useMediaQuery` and `useWindowSize` throw during server rendering.** They read `window` during the first render. Use them only in components rendered on the client, such as with `next/dynamic` and `ssr: false`, or use CSS media queries through `media` from `meticulous-ui/tokens`.
+- **The package is ESM only since 3.11.6.** Versions 3.7.0 to 3.11.5 also shipped a CommonJS build. `require("meticulous-ui")` no longer works, and Jest needs to transform the package. Import it from ES modules. In Jest, add `transformIgnorePatterns: ['/node_modules/(?!meticulous-ui)']` with a transformer such as babel-jest, or use Vitest.
+- **Version 3.12.3 has no JavaScript in it.** The npm package 3.12.3 contains only package.json, the README, assets and types, so nothing can be imported. Install 3.12.4 or later.
+- **styled-components 6 must be installed once.** It is a peer dependency. If it is missing, imports fail. With two copies, styles can go missing. Run `npm install styled-components@^6`, then check `npm ls styled-components` shows one version.
+- **The horizontal prop on RadioGroup is spelled `isHorizonatal`.** The misspelling is the real API. `isHorizontal` has no effect. Write `isHorizonatal`.
+- **Some working props are missing from the types.** `isGlass` on Switch and `hasClockwiseRotation` on Toast work at runtime but fail type checking. So does `disabled` on the options of Dropdown, Selectbox and RadioGroup. `useLocalStorage` and `useSessionStorage` also return a third item, `remove`, that the types leave out. In TypeScript, add `// @ts-expect-error missing from the meticulous-ui types` above the line.
+- **`labelColor` on FileUploader ignores the color you pass.** Any value makes the label grey (`grey.m600`). Leave it out, or pick a `theme` that contrasts with the default label color.
+- **QR and OCR utilities load code from a CDN.** `getJsonContentAsQr`, `getQrAsJsonContent` and `recognizeImageContent` fetch their engines at runtime. A strict Content Security Policy or an offline app blocks them. Allow the CDN hosts (such as esm.sh) in the CSP, and handle `success: false`.
+- **`useTheme` throws outside ThemeProvider.** `RootComponent isDark` alone does not provide the context that `useTheme` reads. Wrap the app in `<ThemeProvider>`, with RootComponent inside it.
+- **Slides of Carousel need a `key` from you.** Carousel does not key the elements that `renderCarousel` returns, so React warns about missing keys. Set `key` on the element you return: `renderCarousel={(item, index) => <Slide key={index} />}`.
+
+# Components
+
+## Pagination
+
+A page-navigation control for moving between numbered pages.
+
+```ts
+import Pagination from 'meticulous-ui/components/Pagination';
+// or
+import { Pagination } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `pageNumber` (required) | `number` | `1` | Mandatory numeric prop representing current page |
+| `setPageNumber` (required) | `(page: number) => void` | `noop` |  |
+| `totalPages` (required) | `number` | `1` | Mandatory numeric prop representing total pages |
+| `theme` | `ThemeColor \| ColorShades` | `'lime'` |  |
+| `size` | `ComponentSize` | `'medium'` |  |
+| `isDisabled` | `boolean` | `false` | Boolean prop, if true then disabled |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- The pagination component renders inside a `<nav>` element with `aria-label="Pagination"` so screen readers identify it as a navigation landmark
+- Each page button is a native `<button>` element; the active page button has `aria-current="page"`
+- Previous / next arrow buttons have descriptive `aria-label` attributes
+- When `isDisabled` is true, all buttons receive the native `disabled` attribute
+
+### Example: Default usage
+
+```tsx
+import Pagination from 'meticulous-ui/components/Pagination';
+
+function Example() {
+  const [page, setPage] = useState(1);
+
+  return (
+    <Pagination
+      totalPages={10}
+      pageNumber={page}
+      setPageNumber={setPage}
+      theme="blue"
+      size="medium"
+    />
+  );
+}
+```
+
+## Toast
+
+Displays brief, non-blocking notifications at the edge of the screen. Four types are supported: `success`, `info`, `warning`, and `error`.
+
+```ts
+import Toast from 'meticulous-ui/components/Toast';
+// or
+import { Toast } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Toast has no imperative API.** `Toast.success()`, `Toast.error()` and similar do not exist. `Toast` is a plain component. Keep an array of toasts in state and render `<ToastContainer toasts={toasts} />`. Remove an item in its `onExpire`.
+- **ToastContainer does not remove expired toasts, and `duration` is in seconds.** A dismissed toast hides itself but stays in the array you passed. `ToastContainer` has no `setToasts` prop. `duration` is in seconds and defaults to 5. Give each toast an `onExpire` that filters it out of state by `id`. Pass `duration: 5`, not `duration: 5000`.
+- **Some working props are missing from the types.** `isGlass` on Switch and `hasClockwiseRotation` on Toast work at runtime but fail type checking. So does `disabled` on the options of Dropdown, Selectbox and RadioGroup. `useLocalStorage` and `useSessionStorage` also return a third item, `remove`, that the types leave out. In TypeScript, add `// @ts-expect-error missing from the meticulous-ui types` above the line.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `type` | `ToastType` | `'info'` | Notification variant: `'info'`, `'success'`, `'warning'`, or `'error'`. Defaults to `'info'` |
+| `visible` | `boolean` | `true` | Controls initial visibility. Defaults to `true` |
+| `duration` | `number` | `5` | Auto-dismiss delay in seconds. Defaults to `5` |
+| `onExpire` | `() => void` | `noop` | Called when the toast auto-dismisses or is closed |
+| `title` | `string` |  | Primary notification text |
+| `subtitle` | `string` |  | Secondary detail text shown below the title |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+| `hasClockwiseRotation` | `unknown` | `false` | **Missing from the types.** Reverses the progress ring rotation direction |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
+- The timer pauses while the pointer is over a toast
+- Closing a toast early needs a pointer: the close icon is not a focusable button
+
+### Example: Show toasts from state
+
+```tsx
+import { useState } from 'react';
+import type { ToastItem, ToastType } from 'meticulous-ui';
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+import Button from 'meticulous-ui/components/Button';
+
+export default function ToastExample() {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const notify = (type: ToastType, title: string, subtitle?: string) => {
+    const id = crypto.randomUUID();
+    const remove = () => setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    // duration is in seconds
+    setToasts((prev) => [...prev, { id, type, title, subtitle, duration: 5, onExpire: remove }]);
+  };
+
+  return (
+    <>
+      <Button onClick={() => notify('success', 'Saved', 'Your changes are live.')}>Save</Button>
+      <ToastContainer toasts={toasts} />
+    </>
+  );
+}
+```
+
+## ToastContainer
+
+Renders an array of toasts in a portal. This is how toasts are shown: there is no imperative `Toast.success()` API.
+
+```ts
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+// or
+import { ToastContainer } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **ToastContainer does not remove expired toasts, and `duration` is in seconds.** A dismissed toast hides itself but stays in the array you passed. `ToastContainer` has no `setToasts` prop. `duration` is in seconds and defaults to 5. Give each toast an `onExpire` that filters it out of state by `id`. Pass `duration: 5`, not `duration: 5000`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `toasts` (required) | `ToastItem[]` | `[]` | Array of toast config objects, each with `{ id, type, title, subtitle, duration, onExpire }` |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+#### ToastItem
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string` |  |  |
+| `type` | `ToastType` |  |  |
+| `title` | `string` |  |  |
+| `subtitle` | `string` |  |  |
+| `duration` | `number` |  |  |
+| `onExpire` | `() => void` |  |  |
+
+### Accessibility
+
+- `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
+- The timer pauses while the pointer is over a toast
+- Closing a toast early needs a pointer: the close icon is not a focusable button
+
+### Example: Show toasts from state
+
+```tsx
+import { useState } from 'react';
+import type { ToastItem, ToastType } from 'meticulous-ui';
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+import Button from 'meticulous-ui/components/Button';
+
+export default function ToastExample() {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const notify = (type: ToastType, title: string, subtitle?: string) => {
+    const id = crypto.randomUUID();
+    const remove = () => setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    // duration is in seconds
+    setToasts((prev) => [...prev, { id, type, title, subtitle, duration: 5, onExpire: remove }]);
+  };
+
+  return (
+    <>
+      <Button onClick={() => notify('success', 'Saved', 'Your changes are live.')}>Save</Button>
+      <ToastContainer toasts={toasts} />
+    </>
+  );
+}
+```
+
+## Spinner
+
+A circular spinning indicator used to communicate a loading state.
+
+```ts
+import Spinner from 'meticulous-ui/components/Spinner';
+// or
+import { Spinner } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `theme` | `ThemeColor \| ColorShades` |  | Takes precedence over `color`. Since 4.0.0. |
+| `color` | `ThemeColor \| string` | `'green'` | Palette name or raw CSS color. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Spinner size: `'small'`, `'medium'`, or `'large'`. Defaults to `'medium'` |
+
+Also accepts `React.SVGAttributes<SVGElement>`.
+
+### Accessibility
+
+- Renders with `role="status"` so screen readers announce the loading state as a polite live region
+- A visually-hidden label (e.g. `"Loading…"`) should be provided by the consuming component when no other visible loading label is present
+- The spin animation is suppressed for users with `prefers-reduced-motion: reduce`
+
+### Example: Default usage
+
+```tsx
+import Spinner from 'meticulous-ui/components/Spinner';
+
+const SpinnerWrapper = () => {
+  return (
+    <Spinner />
+  );
+};
+```
+
+## Loader
+
+A Loader displays five dots (or three in mini mode) in a sequential animation to communicate a loading state.
+
+```ts
+import Loader from 'meticulous-ui/components/Loader';
+// or
+import { Loader } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `size` | `ComponentSize` | `'medium'` | Loader size: `'small'`, `'medium'`, or `'large'`. Defaults to `'medium'` |
+| `theme` | `ThemeColor \| ColorShades` | `'blue'` | Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` |
+| `isBounce` | `boolean` |  | Switches dots to a bounce animation instead of fade |
+| `isMini` | `boolean` |  | Renders a compact 3-dot variant |
+| `isMiniDark` | `boolean` |  | Renders a compact dark 3-dot variant |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- The wrapper has `role="status"` — an implicit `aria-live="polite"` live region
+- A visually-hidden `"Loading"` text node is announced by screen readers when the component mounts
+- Each decorative dot has `aria-hidden="true"` to keep the accessibility tree clean
+- Animations are suppressed for users with `prefers-reduced-motion: reduce`
+
+### Example: Default usage
+
+```tsx
+import Loader from 'meticulous-ui/components/Loader';
+
+const Example = () => {
+  return <Loader />;
+};
+```
+
+## PageLoader
+
+A full-page loading indicator used to block the UI while async operations are in progress.
+
+```ts
+import PageLoader from 'meticulous-ui/components/PageLoader';
+// or
+import { PageLoader } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `theme` | `ThemeColor \| ColorShades` | `'blue'` |  |
+| `color` | `string` |  | Custom color for the loader. Overrides theme color if provided. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- Should be rendered with `role="status"` and `aria-label="Loading"` so screen readers announce the loading state
+- The consuming page should ensure interactive elements are inert or hidden behind the loader while it is visible
+- The animation should respect `prefers-reduced-motion: reduce`
+
+### Example: Default usage
+
+```tsx
+import PageLoader from 'meticulous-ui/components/PageLoader';
+
+export const Default = () => {
+  return <PageLoader />;
+};
+```
+
+## OtpInput
+
+A one-time password input that renders a row of single-character boxes. Automatically advances focus between boxes as the user types.
+
+```ts
+import OtpInput from 'meticulous-ui/components/OtpInput';
+// or
+import { OtpInput } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Number of OTP input boxes. Defaults to 6 |
+| `value` | `string` | `''` | Controlled OTP value (digits only) |
+| `onChange` | `(value: string) => void` |  | Called with the current OTP string on each keystroke |
+| `onComplete` | `(value: string) => void` |  | Called with the completed OTP string when all boxes are filled |
+| `theme` | `ThemeColor \| ColorShades` |  | Focus color. Defaults to the browser's focus ring. Since 4.0.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+### Accessibility
+
+- Each box is a native `<input type="text" inputmode="numeric">` element, keyboard accessible by default
+- Focus moves automatically to the next box on input and back on `Backspace`, reducing navigation effort
+- The group should be wrapped in a `<fieldset>` with a `<legend>` (e.g. "Enter OTP") by the consuming layout so screen readers announce the purpose
+- Paste support fills all boxes from the clipboard value in a single operation
+
+### Example: Default usage
+
+```tsx
+import OtpInput from 'meticulous-ui/components/OtpInput';
+
+export const Default = (args) => {
+  const [val, setVal] = useState('');
+
+  const onChange = (val) => {
+    setVal(val);
+  };
+
+  return <OtpInput value={val} onComplete={onChange} onChange={onChange} />;
+};
+```
+
+## Dropdown
+
+A single-select dropdown with optional search, infinite scroll, and theming.
+
+```ts
+import Dropdown from 'meticulous-ui/components/Dropdown';
+// or
+import { Dropdown } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `options` (required) | `DropdownOption[]` | `[]` | Array of option objects: `{ value, label, disabled? }` |
+| `onChange` (required) | `(value: string \| number) => void` |  | Called with the selected value when an option is picked |
+| `value` | `string \| number` |  | Currently selected value (controlled) |
+| `width` | `string` | `'32rem'` | CSS width of the dropdown trigger. Defaults to `'32rem'` |
+| `menuHeight` | `string` | `'32rem'` | Maximum CSS height of the dropdown menu. Defaults to `'32rem'` |
+| `placeholder` | `string` |  | Placeholder text shown when no value is selected |
+| `theme` | `ThemeColor \| ColorShades` | `'blue'` | Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` |
+| `isLoading` | `boolean` |  | Shows a spinner inside the trigger and disables interaction |
+| `isDisabled` | `boolean` |  | Disables the dropdown |
+| `loaderColor` | `string` |  | Color key for the loading spinner |
+| `searchable` | `boolean` | `false` | Adds a search input inside the dropdown menu |
+| `onLoadMore` | `() => void` |  | Called when the user scrolls to the bottom of the list (infinite scroll) |
+| `hasMore` | `boolean` | `false` | Whether more options are available to load |
+| `isLoadingMore` | `boolean` | `false` | Shows a spinner at the bottom while loading more options |
+| `searchPh` | `string` | `'Search...'` | Placeholder text for the search input. Defaults to `'Search...'` |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+#### DropdownOption
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` (required) | `string` |  |  |
+| `value` (required) | `string \| number` |  |  |
+| `disabled` | `unknown` |  | **Missing from the types.** |
+
+### Accessibility
+
+- The trigger renders as a `<button>` — keyboard focusable and openable via `Enter` / `Space`
+- The menu uses `role="listbox"` with each option as `role="option"` and `aria-selected`
+- Disabled options receive `aria-disabled="true"`
+- `isDisabled` sets `aria-disabled="true"` and `disabled` on the trigger button
+- `isLoading` should be paired with `aria-busy="true"` on the trigger by consuming code when options are not yet available
+
+### Example: Default usage
+
+```tsx
+import Dropdown from 'meticulous-ui/components/Dropdown';
+
+const OPTIONS = [
+  { label: 'New York', value: 'New York' },
+  { label: 'Tokyo', value: 'Tokyo' },
+  { label: 'Los Angeles', value: 'Los Angeles' },
+  { label: 'San Francisco', value: 'San Francisco' },
+  { label: 'Seoul', value: 'Seoul' },
+  { label: 'Paris', value: 'Paris' },
+  { label: 'Chicago', value: 'Chicago' },
+  { label: 'Pyongyang', value: 'Pyongyang', disabled: true },
+  { label: 'Shanghai', value: 'Shanghai' },
+  { label: 'London', value: 'London' },
+  { label: 'Delhi', value: 'Delhi' },
+];
+
+const DropdownWrapper = () => {
+  const [value, setValue] = useState(null);
+
+  const onChange = (v) => {
+    setValue(v);
+  };
+
+  return (
+    <Dropdown onChange={onChange} value={value} options={OPTIONS} placeholder='Select a value' />
+  );
+};
+```
+
+## RootComponent
+
+Wrap your entire app — or at minimum the subtree where meticulous-ui components appear — with `RootComponent` once, at the top level.
+
+```ts
+import RootComponent from 'meticulous-ui/components/RootComponent';
+// or
+import { RootComponent } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Components look 1.6 times too large without RootComponent.** Sizes are in rem and assume 1rem = 10px. RootComponent sets the root font size to 62.5% and the body to 1.6rem. Without it, 1rem is the browser default of 16px. Wrap the app once in `<RootComponent>`. In an app whose other CSS relies on 16px rem, that CSS shrinks, so convert it or move it to px.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` (required) | `React.ReactNode` |  |  |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Example: Default usage
+
+```tsx
+import RootComponent from 'meticulous-ui/components/RootComponent';
+
+const App = () => (
+  <RootComponent>
+    {/* your app or meticulous-ui subtree */}
+  </RootComponent>
+);
+```
+
+## Selectbox
+
+A multi-select dropdown where each option has a checkbox. The trigger shows how many items are selected.
+
+```ts
+import Selectbox from 'meticulous-ui/components/Selectbox';
+// or
+import { Selectbox } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `options` (required) | `DropdownOption[]` | `[]` | Array of option objects: `{ value, label, disabled? }` |
+| `onChange` (required) | `(value: Array<string \| number>) => void` |  | Called with the updated array of selected values on each change |
+| `value` | `Array<string \| number>` | `[]` | Array of currently selected values (controlled multi-select). Defaults to `[]` |
+| `width` | `string` | `'32rem'` | CSS width of the selectbox trigger. Defaults to `'32rem'` |
+| `menuHeight` | `string` | `'32rem'` | Maximum CSS height of the dropdown menu. Defaults to `'32rem'` |
+| `placeholder` | `string` |  | Placeholder text shown when nothing is selected |
+| `theme` | `ThemeColor \| ColorShades` | `'blue'` | Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` |
+| `isDisabled` | `boolean` |  | Disables the selectbox |
+| `isLoading` | `boolean` |  | Shows a spinner inside the trigger and disables interaction |
+| `searchable` | `boolean` | `false` | Adds a search input inside the dropdown menu |
+| `searchPh` | `string` | `'Search...'` | Placeholder text for the search input. Defaults to `'Search...'` |
+| `onLoadMore` | `() => void` |  | Called when the user scrolls to the bottom of the list (infinite scroll) |
+| `hasMore` | `boolean` | `false` | Whether more options are available to load |
+| `isLoadingMore` | `boolean` | `false` | Shows a spinner at the bottom while loading more options |
+| `loaderColor` | `string` |  | Color key for the loading spinner |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+#### DropdownOption
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` (required) | `string` |  |  |
+| `value` (required) | `string \| number` |  |  |
+| `disabled` | `unknown` |  | **Missing from the types.** |
+
+### Accessibility
+
+- The trigger uses `role="button"` — keyboard focusable and openable via `Enter`, `Space`, `ArrowDown`, or `ArrowUp`
+- The menu uses `role="listbox"` with `aria-multiselectable="true"` and each option as `role="option"` with `aria-selected`
+- Disabled options receive `aria-disabled="true"` and are skipped by arrow-key navigation
+- `isDisabled` sets `aria-disabled="true"` on the trigger and blocks all interaction
+- `aria-activedescendant` tracks the keyboard-highlighted option for screen readers
+- `Escape` closes the menu; focus returns to the trigger
+
+### Example: Default usage
+
+```tsx
+import { useState } from 'react';
+import Selectbox from 'meticulous-ui/components/Selectbox';
+
+const OPTIONS = [
+  { label: 'New York', value: 'New York' },
+  { label: 'Tokyo', value: 'Tokyo' },
+  { label: 'Los Angeles', value: 'Los Angeles' },
+];
+
+const SelectboxWrapper = () => {
+  const [value, setValue] = useState([]);
+
+  return (
+    <Selectbox onChange={setValue} value={value} options={OPTIONS} placeholder='Select cities' />
+  );
+};
+```
+
+## Button
+
+A Button triggers an action or event.
+
+```ts
+import Button from 'meticulous-ui/components/Button';
+// or
+import { Button } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **`width` on Button and FileUploader is a number of rem.** The value is followed by `rem` in the CSS. `width={20}` means 20rem, and `width='100%'` becomes the invalid `100%rem`. Pass a unitless number. For a full-width button, size it in rem: these components have no fluid width.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `theme` | `ThemeColor \| ColorShades` |  | Palette key or object. Defaults to the ThemeProvider's `primary`, or blue without one. |
+| `size` | `ComponentSize` | `'medium'` | Button size variant: `'small'`, `'medium'`, `'large'`, or `'ex-large'` |
+| `width` | `string \| number` |  | Override the button width |
+| `leftIcon` | `React.ReactNode \| React.ComponentType<IconProps>` |  | Icon component, such as `Search`, or element, such as `<Search size={16} />`. |
+| `rightIcon` | `React.ReactNode \| React.ComponentType<IconProps>` |  | Icon component, such as `Search`, or element, such as `<Search size={16} />`. |
+| `isLoading` | `boolean` |  | Shows a spinner and disables interaction while true |
+| `textColor` | `string` |  | Override the label and icon color |
+| `children` | `React.ReactNode` |  | Button label or content |
+
+Also accepts `React.ButtonHTMLAttributes<HTMLButtonElement>`.
+
+### Accessibility
+
+- Renders a native `<button>` element — keyboard focusable and activatable via `Enter` / `Space` by default
+- When `disabled` is true the button receives the native `disabled` attribute, removing it from the tab order and preventing click events
+- When `isLoading` is true, consider pairing with an `aria-label` or `aria-busy` attribute on the wrapping context so screen readers can announce the pending state
+
+### Example: Default usage
+
+```tsx
+import Button from 'meticulous-ui/components/Button';
+
+const ButtonWrapper = () => {
+  const onClick = (e) => {
+    console.log(e);
+  };
+
+  return (
+    <Button onClick={onClick}>Click me</Button>
+  );
+};
+```
+
+## Link
+
+A semantic `<a>`-based link with a sliding underline and nudging arrow animation on hover. Import it as `meticulous-ui/components/Link`.
+
+```ts
+import Link from 'meticulous-ui/components/Link';
+// or
+import { Link } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` |  | Link content. Takes precedence over `label`. Since 3.12.4. |
+| `label` | `string` |  | Text content, used when `children` is not provided Since 3.8.0. |
+| `theme` | `ThemeColor \| ColorShades \| (string & {})` | `'red'` | Palette name, palette object, or raw CSS color. Since 3.8.0. |
+| `shade` | `string` |  | Palette shade. Defaults to `'m500'`, or `'m200'` in dark mode Since 3.8.0. |
+| `href` | `string` | `'#'` | Destination URL Since 3.8.0. |
+| `disabled` | `boolean` | `false` | Disable the link Since 3.8.0. |
+| `underline` | `boolean` | `false` | Show a sliding underline animation on hover Since 3.8.0. |
+| `onClick` | `(e: React.MouseEvent<HTMLAnchorElement>) => void` |  | Since 3.8.0. |
+
+Also accepts `Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>`.
+
+### Accessibility
+
+- Renders a native `<a>` element — keyboard focusable and activatable via `Enter` by default
+- When `disabled` is true, `href` is removed and `aria-disabled="true"` is set so screen readers announce the state while the element remains in the tab order
+- The decorative arrow `▶` carries `aria-hidden="true"` so screen readers only announce the label text
+- When `target="_blank"`, `rel="noopener noreferrer"` is applied automatically to prevent tab-napping
+
+### Example: Default usage
+
+```tsx
+import Link from 'meticulous-ui/components/Link';
+
+const Example = () => (
+  <Link label="Report now" theme="red" href="/report" />
+);
+```
+
+## Modal
+
+A Modal renders in a portal over the page.
+
+```ts
+import Modal from 'meticulous-ui/components/Modal';
+// or
+import { Modal } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `isOpen` (required) | `boolean` |  | Controls whether the modal is visible |
+| `onClose` (required) | `() => void` |  | Called when the modal requests to close (Escape key, overlay click, or close button) |
+| `title` | `React.ReactNode` |  | String or any React element (e.g. heading + badge). Strings are wrapped in the default ModalTitle style; elements are rendered as-is. |
+| `children` | `React.ReactNode` |  | Modal body content |
+| `footer` | `React.ReactNode` |  | Content rendered in the modal footer (e.g. action buttons) |
+| `footerAlign` | `'left' \| 'center' \| 'right'` | `'right'` | Horizontal alignment of footer content: `'left'`, `'center'`, or `'right'`. Defaults to `'right'` |
+| `width` | `string \| number` |  | CSS width of the modal dialog |
+| `closeOnOverlayClick` | `boolean` | `true` | Closes the modal when the backdrop is clicked. Defaults to `true` |
+| `showCloseButton` | `boolean` | `true` | Shows the × close button in the header. Defaults to `true` |
+| `isFullOnMobile` | `boolean` | `false` | On viewports ≤ 640 px the modal fills the screen width and slides up from the bottom. On desktop it behaves as a normal centered modal. Since 3.5.4. |
+| `theme` | `ThemeColor \| ColorShades` |  | Accent for the header line and the close button's focus ring. Since 4.0.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+### Accessibility
+
+- `role="dialog"` and `aria-modal="true"` are on the modal container (not the backdrop), so screen readers correctly announce it as a dialog and hide background content
+- When a `title` is provided the dialog is labelled via `aria-labelledby`, which works for both string and React element titles
+- Focus moves to the first focusable element inside the modal on open, and is trapped there — Tab and Shift+Tab cycle only within the modal
+- On close, focus is restored to the element that originally triggered the modal
+- `Esc` always calls `onClose` while the modal is open
+- Body scroll is locked (`overflow: hidden`) while open and restored on close
+- The ✕ button has `aria-label="Close modal"` and the SVG icon carries `aria-hidden="true"`
+
+### Example: Confirmation dialog
+
+```tsx
+import Button from 'meticulous-ui/components/Button';
+import Modal from 'meticulous-ui/components/Modal';
+import P from 'meticulous-ui/components/Typography/P';
+import useDisclosure from 'meticulous-ui/hooks/useDisclosure';
+
+export default function DeleteProject({ onDelete = () => {} }: { onDelete?: () => void }) {
+  const { isOpen, open, close } = useDisclosure();
+
+  const confirm = () => {
+    onDelete();
+    close();
+  };
+
+  return (
+    <>
+      <Button theme='red' onClick={open}>
+        Delete
+      </Button>
+      <Modal
+        isOpen={isOpen}
+        onClose={close}
+        title='Delete project?'
+        footer={
+          <>
+            <Button theme='grey' onClick={close}>
+              Cancel
+            </Button>
+            <Button theme='red' onClick={confirm}>
+              Delete
+            </Button>
+          </>
+        }
+      >
+        <P size='1.6rem'>This cannot be undone.</P>
+      </Modal>
+    </>
+  );
+}
+```
+
+## Timer
+
+A countdown timer that supports both an analog (circular arc) and a digital (numeric) display mode.
+
+```ts
+import Timer from 'meticulous-ui/components/Timer';
+// or
+import { Timer } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `theme` | `ThemeColor \| ColorShades` |  | Clock color: a palette name (e.g. `'teal'`) or palette object. Defaults to `'green'` Since 4.0.0. |
+| `color` | `ThemeColor` | `'green'` | Alias of `theme`, which takes precedence. |
+| `showTime` | `boolean` | `true` | Whether to display the time readout. Defaults to `true` |
+| `showTimeWithSec` | `boolean` | `true` | Includes seconds in the digital readout when true. Defaults to `true` |
+| `timeZone` | `string` | `'Asia/Kolkata'` | IANA timezone string (e.g. `'Asia/Kolkata'`). Defaults to `'Asia/Kolkata'` |
+| `isDigital` | `boolean` | `true` | Shows a digital readout when true; analog hands when false. Defaults to `true` |
+| `timerSeconds` | `number` | `0` | Countdown duration in seconds. Shows timer controls when > 0 |
+| `onTimerAdd` | `() => void` | `noop` | Called when the timer is started |
+| `onTimerComplete` | `() => void` | `noop` | Called when the countdown reaches zero |
+| `onTimerRemove` | `() => void` | `noop` | Called when the timer is stopped |
+| `onTimerPause` | `() => void` | `noop` | Called when the timer is paused |
+| `onTimerPlay` | `() => void` | `noop` | Called when a paused timer is resumed |
+| `size` | `number` | `30` | Diameter of the clock in pixels. Defaults to `30` |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- Control buttons (play, pause, remove, add) render as native `<button>` elements with `aria-label` attributes describing their action
+- The remaining time is rendered in a `<time>` element with a human-readable `datetime` attribute so screen readers can announce it
+- Color alone is not used to communicate state — the digital countdown value or arc position conveys progress independently of color
+
+### Example: Default usage
+
+```tsx
+import Timer from 'meticulous-ui/components/Timer';
+
+<Timer
+  theme='green'
+  showTime
+  showTimeWithSec
+  timeZone='Asia/Kolkata'
+  isDigital
+  timerSeconds={61}
+  size={30}
+/>
+```
+
+## Shimmer
+
+A skeleton loading placeholder that communicates content is on its way. Use it in place of text, images, or cards while data is being fetched.
+
+```ts
+import Shimmer from 'meticulous-ui/components/Shimmer';
+// or
+import { Shimmer } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `width` | `string \| number` | `'100%'` | Width of the shimmer block (rem string or number). Defaults to `'100%'` |
+| `height` | `string \| number` | `'100%'` | Height of the shimmer block (rem string or number). Defaults to `'100%'` |
+| `borderRadius` | `string \| number` | `'0.64rem'` | Border-radius of the shimmer block. Defaults to `'0.64rem'` |
+| `label` | `string` | `'Loading...'` | Accessible label for screen readers. Defaults to `'Loading...'` |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- Renders with `role="status"` so screen readers announce the loading state as a polite live region
+- `aria-label` defaults to `"Loading..."` and can be overridden via the `label` prop for context-specific descriptions
+- The sweep animation is purely decorative and conveys no meaning beyond a loading state
+
+### Example: Default usage
+
+```tsx
+import Shimmer from 'meticulous-ui/components/Shimmer';
+
+export const Default = () => {
+  return <Shimmer width={10} height={10} />;
+};
+```
+
+## VideoPlayer
+
+A full-featured video player with custom controls, keyboard shortcuts, and fullscreen support.
+
+```ts
+import VideoPlayer from 'meticulous-ui/components/VideoPlayer';
+// or
+import { VideoPlayer } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `link` (required) | `string` |  | Defines the link of the video in video player |
+| `thumbnail` | `string` |  | Defines the thumbnail of the video in video player |
+| `width` | `string \| number` | `'600'` | Defines the width of video player in non-full screen mode |
+| `height` | `string \| number` | `'auto'` | Defines the height of video player in non-full screen mode |
+| `borderRadius` | `number` | `8` | Defines the border radius of video player in non-full screen mode |
+| `hasShimmer` | `boolean` | `true` | Show a shimmer placeholder while the video loads |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- All custom controls (play, mute, seek, volume, fullscreen) are `<button>` elements with `aria-label` attributes
+- The underlying `<video>` element supports native browser accessibility — keyboard-navigable via the player controls
+- The keyboard shortcut layer listens on the player container so focus does not need to be on a specific button
+- For full accessibility, provide captions/subtitles via `<track>` elements in the video source; the component exposes the native `<video>` slot for this
+
+### Example: Default usage
+
+```tsx
+import VideoPlayer from 'meticulous-ui/components/VideoPlayer';
+
+const VideoPlayerWrapper = () => {
+  return (
+    <VideoPlayer link='https://filesamples.com/samples/video/mp4/sample_960x400_ocean_with_audio.mp4' width='800' />
+  );
+};
+
+// HAS SHORTCUTS:-
+// Spacebar (Play / Pause)
+// F (Fullscreen)
+// Esc (Exit Fullscreen)
+// M (Mute / Unmute)
+// ArrowUp (Volume high)
+// ArrowDown (volume low)
+// ArrowLeft (seek back)
+// ArrowRight (seek ahead)
+```
+
+## Image
+
+Renders an image with a shimmer placeholder shown while the image loads. Once loaded, the image fades in smoothly.
+
+```ts
+import Image from 'meticulous-ui/components/Image';
+// or
+import { Image } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `src` (required) | `string` |  | URL of the image to display |
+| `alt` | `string` | `''` | Alt text for the image |
+| `width` | `string \| number` | `'100%'` | Width of the image (CSS value or number in rem) |
+| `height` | `string \| number` | `'100%'` | Pass `"auto"` for responsive images. Pair with `aspectRatio` so the shimmer reserves space before image bytes arrive. |
+| `aspectRatio` | `string` |  | CSS aspect-ratio hint (e.g. `"16/9"`, `"4/3"`, `"1/1"`). Required for correct shimmer behaviour when `height` is `"auto"`. Since 3.10.7. |
+| `minHeight` | `string \| number` | `'12rem'` | Fallback min-height when `height` is `"auto"` and no `aspectRatio` is given. Defaults to `"12rem"`. Since 3.10.7. |
+| `borderRadius` | `string \| number` | `'0.4rem'` | Border radius of the image |
+| `loadLow` | `boolean` | `false` | Show a blurred low-res placeholder while the full image loads |
+| `lowSrc` | `string` |  | URL of the low-resolution placeholder image (used when loadLow is true) |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Accessibility
+
+- Always provide a meaningful `alt` prop — screen readers announce it when the image loads
+- The shimmer placeholder underneath uses `role="status"` and `aria-label="Loading..."` (inherited from the `Shimmer` component) to announce the loading state
+
+### Example: Default usage
+
+```tsx
+import Image from 'meticulous-ui/components/Image';
+
+const Example = () => (
+  <Image
+    src='https://picsum.photos/4000/3000?random=1'
+    alt='Sample image'
+    width='600px'
+    height='auto'
+    aspectRatio='4/3'
+  />
+);
+```
+
+## Carousel
+
+Maps over a `data` array and renders each item using a `renderCarousel` render prop. The component owns the slide track, chevron navigation, and dot indicators — you own the slide content.
+
+```ts
+import Carousel from 'meticulous-ui/components/Carousel';
+// or
+import { Carousel } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Slides of Carousel need a `key` from you.** Carousel does not key the elements that `renderCarousel` returns, so React warns about missing keys. Set `key` on the element you return: `renderCarousel={(item, index) => <Slide key={index} />}`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `data` (required) | `unknown[]` | `[]` | Array of items to render in the carousel. |
+| `renderCarousel` (required) | `(item: unknown, index: number) => React.ReactNode` | `renderNothing` | Render prop called for each item in `data`. Must return a React element with a `key` prop. |
+| `visibleSlides` | `number` | `1` | Number of slides visible at once. |
+| `hasArrow` | `boolean` | `true` | Show or hide the previous/next navigation arrows. Defaults to `true`. |
+| `overlayArrows` | `boolean` | `false` | Render chevrons inside the slide area. They fade out after 2 s and reappear on interaction. |
+| `arrowTop` | `string \| number` |  | Vertical position of the overlay chevrons. Accepts any CSS value (`"50%"`, `"80px"`) or a number (treated as px). Defaults to `"50%"`. |
+| `areDotsHidden` | `boolean` | `false` | Hide the dot indicators. |
+| `autoSlide` | `boolean` | `false` | Auto-advance slides on an interval. Shows a pause/play button. Pauses on hover and keyboard focus. |
+| `autoSlideSec` | `number` | `3` | Interval in seconds between auto-advances. Only used when `autoSlide` is true. |
+| `loop` | `boolean` | `false` | Wrap navigation at both ends — prev on the first slide goes to the last, next on the last goes to the first. Chevrons are never disabled. |
+| `dragToSlide` | `boolean` | `false` | Enable mouse-drag navigation on the slide area. Uses the same threshold as touch swipe. |
+| `liveDrag` | `boolean` | `false` | Make the slide track follow the mouse pointer in real-time during drag. Pair with `dragToSlide`. Adds rubber-band resistance at the ends when `loop` is off. |
+| `liveDragMobile` | `boolean` | `true` | Make the slide track follow the touch pointer in real-time on mobile and tablet (≤ 1024px). Independent of `dragToSlide`. Defaults to `true`. |
+| `showProgress` | `boolean` | `false` | Show a thin progress bar that fills over `autoSlideSec` seconds. Only visible when `autoSlide` is true. |
+| `defaultIndex` | `number` | `0` | Index of the slide to show on first render. |
+| `onSlideChange` | `(index: number) => void` |  | Callback fired whenever the active slide changes. Receives the new zero-based index. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+### Example: Default usage
+
+```tsx
+import Carousel from 'meticulous-ui/components/Carousel';
+
+const images = [
+  { id: 1, src: 'https://picsum.photos/seed/a/600/340', alt: 'Slide 1' },
+  { id: 2, src: 'https://picsum.photos/seed/b/600/340', alt: 'Slide 2' },
+  { id: 3, src: 'https://picsum.photos/seed/c/600/340', alt: 'Slide 3' },
+];
+
+const Example = () => (
+  <Carousel
+    data={images}
+    visibleSlides={1}
+    renderCarousel={(item) => (
+      <div key={item.id} style={{ padding: '0 8px' }}>
+        <img src={item.src} alt={item.alt} style={{ width: '100%', borderRadius: 8 }} />
+      </div>
+    )}
+  />
+);
+```
+
+## Headings
+
+A set of semantic heading and paragraph components that map directly to HTML text elements. Can be imported from `meticulous-ui/components/Typography`.
+
+```ts
+import Headings from 'meticulous-ui/components/Typography/Headings';
+// or
+import { Headings } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 3.10.4. |
+| `children` | `React.ReactNode` |  | Since 3.10.4. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+## H1
+
+H1 heading — 5.76rem.
+
+```ts
+import { H1 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H1 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## H2
+
+H2 heading — 4.8rem.
+
+```ts
+import { H2 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H2 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## H3
+
+H3 heading — 3.84rem.
+
+```ts
+import { H3 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H3 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## H4
+
+H4 heading — 2.88rem.
+
+```ts
+import { H4 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H4 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## H5
+
+H5 heading — 2.24rem.
+
+```ts
+import { H5 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H5 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## H6
+
+H6 heading — 1.92rem.
+
+```ts
+import { H6 } from 'meticulous-ui/components/Typography/Headings';
+// or
+import { H6 } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Heading content Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## P
+
+Paragraph component — renders a `<p>` tag with optional color and size.
+
+```ts
+import P from 'meticulous-ui/components/Typography/P';
+// or
+import { P } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `color` | `string` |  | Text color — any CSS color value or a color token string. Since 3.10.4. |
+| `children` | `React.ReactNode` |  | Paragraph content Since 3.10.4. |
+| `size` | `string` |  | Font size — any CSS value, e.g. `'1.6rem'`. Defaults to `'1.92rem'`. Since 3.10.4. |
+
+Also accepts `TypographyProps`.
+
+### Accessibility
+
+- All components render their native HTML semantic elements (`<h1>`–`<h6>`, ``), preserving the document outline for screen readers and SEO
+- Heading levels should be used in hierarchical order within a page — do not skip levels for visual sizing purposes; use the `size` / `color` props instead
+- Color alone is not used to convey meaning; combine with other visual cues when needed
+
+### Example: Default usage
+
+```tsx
+import { H1, H2, H3, H4, H5, H6 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import red from 'meticulous-ui/colors/red';
+
+const TypographyWrapper = () => {
+  return (
+    <>
+      <H1 color={red.m600}>This is Heading H1</H1>
+      <H2 color={red.m600}>This is Heading H2</H2>
+      <H3 color={red.m600}>This is Heading H3</H3>
+      <H4 color={red.m600}>This is Heading H4</H4>
+      <H5 color={red.m600}>This is Heading H5</H5>
+      <H6 color={red.m600}>This is Heading H6</H6>
+      <P color={red.m600} size='1.2rem'>This is Paragraph P</P>
+    </>
+  );
+};
+```
+
+## DatePicker
+
+A calendar picker supporting both single-date and date-range selection.
+
+```ts
+import DatePicker from 'meticulous-ui/components/DatePicker';
+// or
+import { DatePicker } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **DatePicker reads `value` and `rangeValue` only once.** They set the first selection. Later changes from the parent are ignored. Change its `key` to reset it: `<DatePicker key={date?.getTime() ?? 0} value={date} />`.
+- **DatePicker calls `onChange` only after Apply.** `showFooter` is on by default. Picking a day does not call `onChange` until the user presses Apply. Set `showFooter={false}` to get `onChange` on every pick.
+- **DatePicker is an inline calendar.** It has no text field and does not open in a popover. Render it in the page, or open it in a Modal from a Button that shows the chosen date.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `mode` | `'single' \| 'range'` | `'single'` | Initial selection mode. Can be switched via the built-in toggle unless `showModeToggle` is false. Since 3.6.0. |
+| `value` | `Date \| null` |  | Controlled selected date for single mode Since 3.6.0. |
+| `rangeValue` | `[Date \| null, Date \| null]` |  | Controlled selected range for range mode — `[start, end]` Since 3.6.0. |
+| `onChange` | `(value: Date \| null) => void \| (value: [Date, Date] \| [null, null]) => void` |  | Called with a `Date` in single mode or `[Date, Date]` tuple in range mode Since 3.6.0. |
+| `theme` | `ThemeColor \| ColorShades` | `'blue'` | Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` Since 3.6.0. |
+| `minDate` | `Date` |  | Dates before this value are disabled Since 3.6.0. |
+| `maxDate` | `Date` |  | Dates after this value are disabled Since 3.6.0. |
+| `showModeToggle` | `boolean` | `true` | Shows or hides the Single / Range mode toggle pill Since 3.6.0. |
+| `showFooter` | `boolean` | `true` | Shows or hides the Clear / Apply footer. When false, `onChange` fires immediately on each click. Since 3.6.0. |
+| `showSelectedDisplay` | `boolean` | `true` | Since 3.9.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+### Accessibility
+
+- All interactive elements render as native `<button>` elements — fully keyboard focusable and activatable via `Enter` / `Space`
+- Navigation arrows carry `aria-label="Previous month"` / `"Next month"`
+- Each day button has `aria-label` set to the full date string (e.g. `"Thu May 01 2025"`) and `aria-pressed` reflecting the selected state
+- Disabled days receive the native `disabled` attribute and are removed from the tab order (`tabIndex={-1}`)
+- Focus outlines use the active theme color and are visible on `:focus-visible` for keyboard-only navigation
+
+### Example: Default usage
+
+```tsx
+import { useState } from 'react';
+import DatePicker from 'meticulous-ui/components/DatePicker';
+
+const Example = () => {
+  const [date, setDate] = useState(null);
+  return <DatePicker theme="blue" onChange={setDate} />;
+};
+```
+
+## Form
+
+A field-driven form that renders any component per field.
+
+```ts
+import Form from 'meticulous-ui/components/Form';
+// or
+import { Form } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Form values are typed as strings but can be other types.** `validate` and `onSubmit` are typed with `string`. At runtime Checkbox and Switch give booleans, DatePicker gives a Date, Selectbox gives an array, and any untouched field is an empty string. Form reads `event.target.value`, so FileUploader gives the browser's fake path and not the File. Narrow the value before using it. Wrap FileUploader in a small adapter that calls `onChange(Array.from(e.target.files ?? []))`.
+- **Form labels are not tied to their controls.** Form renders `<label>` without `htmlFor`, so clicking it does not focus the field and screen readers do not announce it as the field name. Pass `'aria-label'` in the field's `compProps`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `fields` | `FormFieldDef[]` | `[]` | Array of field configs. Each entry: `{ id, label, component, isMandatory?, allProps?, compProps?, validate? }` Since 3.9.0. |
+| `allProps` | `Record<string, unknown>` | `{}` | Props spread onto every field component (can be overridden per field via `allProps`) Since 3.9.0. |
+| `onSubmit` | `(values: Record<string, string>) => void` |  | Called with the collected values when the form passes validation Since 3.9.0. |
+| `submitLabel` | `string` | `'Submit'` | Label for the submit button Since 3.9.0. |
+| `disableUntilValid` | `boolean` | `false` | Keep the submit button disabled until all fields with a `validate` function are valid Since 3.9.0. |
+| `gap` | `string` | `'2rem'` | Since 3.9.0. |
+| `labelMarginBottom` | `string` | `'0.4rem'` | Since 3.9.0. |
+
+Also accepts `Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'>`. Forwards its ref.
+
+#### FormFieldDef
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string` |  | Unique key used to identify the field in the submitted values map |
+| `label` (required) | `string` |  |  |
+| `component` (required) | `React.ComponentType<any>` |  | Any meticulous-ui (or custom) input component |
+| `isMandatory` | `boolean` |  |  |
+| `allProps` | `Record<string, unknown>` |  | Extra props merged on top of the shared `allProps` for this field only |
+| `compProps` | `{ defaultValue?: string; onChange?: (value: string) => void; [key: string]: unknown; }` |  | Props passed directly to the component. `defaultValue` seeds the initial value; `onChange` is called alongside the form's internal tracking. |
+| `validate` | `(value: string) => string \| null` |  | Return an error string when invalid, or `null` when valid |
+
+### Accessibility
+
+- Labels are rendered as native `<label>` elements.
+- Mandatory markers use `aria-hidden="true"` so screen readers skip the `*` glyph.
+- Inline error messages use `role="alert"` so they are announced immediately by screen readers.
+- The submit button receives the native `disabled` attribute when `disableUntilValid` is active.
+
+### Example: Default usage
+
+```tsx
+import { useRef } from 'react';
+import Form from 'meticulous-ui/components/Form';
+import Input from 'meticulous-ui/components/Input';
+
+const fields = [
+  {
+    id: 'username',
+    label: 'Username',
+    component: Input,
+    isMandatory: true,
+    compProps: { defaultValue: '', placeholder: 'Enter username' },
+    validate: (v) => (v.trim().length < 3 ? 'Min 3 characters' : null),
+  },
+  {
+    id: 'email',
+    label: 'Email',
+    component: Input,
+    isMandatory: true,
+    compProps: { defaultValue: '', placeholder: 'Enter email' },
+    validate: (v) => (v.includes('@') ? null : 'Enter a valid email'),
+  },
+];
+
+const BasicForm = () => {
+  const formRef = useRef(null);
+
+  return (
+    <Form
+      ref={formRef}
+      fields={fields}
+      onSubmit={(values) => console.log(values)}
+      submitLabel="Submit"
+    />
+  );
+};
+```
+
+## Sidebar
+
+A minimal sidebar navigation component. Supports palette themes, light and dark modes, collapsible icon-only mode, nested nav sections with badges, and pinned bottom actions.
+
+```ts
+import Sidebar from 'meticulous-ui/components/Sidebar';
+// or
+import { Sidebar } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `logo` | `React.ReactNode` |  | Since 3.9.4. |
+| `storeName` | `string` | `'Untitled UI'` | Primary store or app name shown next to the logo Since 3.9.4. |
+| `storeUrl` | `string` | `'store.untitleui.com'` | Secondary line shown below the store name Since 3.9.4. |
+| `onSwitchStore` | `() => void` |  | Since 3.9.4. |
+| `navItems` | `SidebarNavItem[]` | `[]` | Ordered list of NavItem objects Since 3.9.4. |
+| `activeId` | `string` |  | id of the currently active nav item Since 3.9.4. |
+| `onNavChange` | `(id: string) => void` |  | Since 3.9.4. |
+| `bottomItems` | `SidebarBottomItem[]` | `[]` | Icon actions pinned to the bottom Since 3.9.4. |
+| `collapsed` | `boolean` | `false` | Renders a narrow 68px icon-only sidebar when true Since 3.9.4. |
+| `onCollapseToggle` | `() => void` |  | Since 3.9.4. |
+| `hoverExpand` | `boolean` | `false` | Stays collapsed; expands on hover and collapses again after any nav action Since 3.9.4. |
+| `showStoreInfo` | `boolean` | `false` | When true shows logo + store name + store URL + small hamburger. When false (default) shows a large hamburger beside the logo only. Since 3.9.4. |
+| `theme` | `ThemeColor \| ColorShades \| 'light' \| 'dark'` |  | Accent for active items, badges and dividers. Neutral grey when omitted. Passing `'light'` or `'dark'` is deprecated: use `isDark`. Since 3.9.4. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+#### SidebarNavItem
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string` |  |  |
+| `label` (required) | `string` |  |  |
+| `icon` (required) | `React.ReactNode` |  |  |
+| `badge` | `number` |  |  |
+| `onAdd` | `() => void` |  |  |
+| `children` | `SidebarChildItem[]` |  |  |
+
+#### SidebarBottomItem
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string` |  |  |
+| `label` | `string` |  |  |
+| `icon` (required) | `React.ReactNode` |  |  |
+| `onClick` | `() => void` |  |  |
+
+### Example: Collapsible navigation
+
+```tsx
+import { useState } from 'react';
+import type { SidebarNavItem } from 'meticulous-ui';
+import HomeFilled from 'meticulous-ui/components/Icons/HomeFilled';
+import BoxFilled from 'meticulous-ui/components/Icons/BoxFilled';
+import Sidebar from 'meticulous-ui/components/Sidebar';
+
+const NAV_ITEMS: SidebarNavItem[] = [
+  { id: 'home', label: 'Home', icon: <HomeFilled size={20} /> },
+  {
+    id: 'products',
+    label: 'Products',
+    icon: <BoxFilled size={20} />,
+    children: [{ id: 'stock', label: 'Stock', badge: 4 }],
+  },
+];
+
+export default function Navigation() {
+  const [activeId, setActiveId] = useState('home');
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  return (
+    <Sidebar
+      navItems={NAV_ITEMS}
+      activeId={activeId}
+      onNavChange={setActiveId}
+      collapsed={isCollapsed}
+      onCollapseToggle={() => setIsCollapsed((prev) => !prev)}
+    />
+  );
+}
+```
+
+## Grid
+
+A CSS Grid layout primitive. Use `Grid` to define the track structure and `GridItem` to control individual cell placement. Both accept an `as` prop so you can render any semantic HTML element.
+
+```ts
+import Grid from 'meticulous-ui/components/Grid';
+// or
+import { Grid } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` |  | Semantic HTML element to render as Since 4.0.0. |
+| `columns` | `number \| string` |  | Number of equal columns or a CSS grid-template-columns value Since 4.0.0. |
+| `rows` | `number \| string` |  | Number of equal rows or a CSS grid-template-rows value Since 4.0.0. |
+| `areas` | `string[]` |  | Template areas — each string is one row, e.g. ['header header', 'sidebar main'] Since 4.0.0. |
+| `gap` | `string` |  | Gap between all cells Since 4.0.0. |
+| `columnGap` | `string` |  | Column-only gap Since 4.0.0. |
+| `rowGap` | `string` |  | Row-only gap Since 4.0.0. |
+| `minChildWidth` | `string` |  | Enables responsive auto-fit columns: repeat(auto-fit, minmax(value, 1fr)) Since 4.0.0. |
+| `autoFlow` | `GridAutoFlow` |  | grid-auto-flow value Since 4.0.0. |
+| `autoColumns` | `string` |  | grid-auto-columns value Since 4.0.0. |
+| `autoRows` | `string` |  | grid-auto-rows value Since 4.0.0. |
+| `alignItems` | `GridAlignItems` |  | Since 4.0.0. |
+| `justifyItems` | `GridJustifyItems` |  | Since 4.0.0. |
+| `alignContent` | `GridAlignContent` |  | Since 4.0.0. |
+| `justifyContent` | `GridJustifyContent` |  | Since 4.0.0. |
+| `inline` | `boolean` |  | Render as inline-grid instead of grid Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Since 4.0.0. |
+| `aria-label` | `string` |  | Since 4.0.0. |
+| `aria-labelledby` | `string` |  | Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- `Grid` is a pure layout primitive — it has no implicit ARIA role. When the grid represents a meaningful region, pass `as="section"` (or another landmark) and pair it with `aria-label` or `aria-labelledby`.
+- For list-like grids (galleries, card decks, search results) render `as="ul"` with each `GridItem as="li"`. Screen readers will announce the item count and allow list-item navigation.
+- `GridItem` forwards all HTML attributes including `aria-*`, `data-*`, and event handlers so each cell can carry its own semantics.
+- Avoid relying on visual grid position alone to communicate meaning — order items logically in the DOM so keyboard and reading order matches visual order.
+
+### Example: Default usage
+
+```tsx
+import Grid, { GridItem } from 'meticulous-ui/components/Grid';
+
+const Example = () => (
+  <Grid columns={3} gap="1rem">
+    {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (
+      <div key={label}>{label}</div>
+    ))}
+  </Grid>
+);
+```
+
+## GridItem
+
+A CSS Grid layout primitive. Use `Grid` to define the track structure and `GridItem` to control individual cell placement. Both accept an `as` prop so you can render any semantic HTML element.
+
+```ts
+import { GridItem } from 'meticulous-ui/components/Grid';
+// or
+import { GridItem } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` |  | Since 4.0.0. |
+| `column` | `string` |  | grid-column shorthand, e.g. '1 / 3' Since 4.0.0. |
+| `columnStart` | `number \| string` |  | Since 4.0.0. |
+| `columnEnd` | `number \| string` |  | Since 4.0.0. |
+| `columnSpan` | `number` |  | Shortcut for span N columns Since 4.0.0. |
+| `row` | `string` |  | grid-row shorthand, e.g. '1 / 3' Since 4.0.0. |
+| `rowStart` | `number \| string` |  | Since 4.0.0. |
+| `rowEnd` | `number \| string` |  | Since 4.0.0. |
+| `rowSpan` | `number` |  | Shortcut for span N rows Since 4.0.0. |
+| `area` | `string` |  | Named grid-area defined on the parent Grid Since 4.0.0. |
+| `alignSelf` | `'auto' \| GridAlignItems` |  | Since 4.0.0. |
+| `justifySelf` | `'auto' \| GridJustifyItems` |  | Since 4.0.0. |
+| `placeSelf` | `string` |  | place-self shorthand Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLElement>`.
+
+### Accessibility
+
+- `Grid` is a pure layout primitive — it has no implicit ARIA role. When the grid represents a meaningful region, pass `as="section"` (or another landmark) and pair it with `aria-label` or `aria-labelledby`.
+- For list-like grids (galleries, card decks, search results) render `as="ul"` with each `GridItem as="li"`. Screen readers will announce the item count and allow list-item navigation.
+- `GridItem` forwards all HTML attributes including `aria-*`, `data-*`, and event handlers so each cell can carry its own semantics.
+- Avoid relying on visual grid position alone to communicate meaning — order items logically in the DOM so keyboard and reading order matches visual order.
+
+### Example: Template Areas
+
+```tsx
+<Grid
+  columns="200px 1fr"
+  rows="auto 1fr auto"
+  areas={['header header', 'sidebar main', 'footer footer']}
+  gap="1rem"
+  style={{ minHeight: '18rem', padding: '1rem' }}
+>
+  <GridItem area="header">Header</GridItem>
+  <GridItem area="sidebar">Sidebar</GridItem>
+  <GridItem area="main">Main</GridItem>
+  <GridItem area="footer">Footer</GridItem>
+</Grid>
+```
+
+## Tabs
+
+Tabs switch between panels of related content.
+
+```ts
+import Tabs from 'meticulous-ui/components/Tabs';
+// or
+import { Tabs } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `TabItem[]` | `[]` | Array of tabs Since 4.0.0. |
+| `value` | `string \| number` |  | Selected tab id when controlled. Since 4.0.0. |
+| `defaultValue` | `string \| number` |  | Initially selected tab id when uncontrolled. Defaults to the first enabled tab. Since 4.0.0. |
+| `onChange` | `(id: string \| number) => void` |  | Called with the id of the newly selected tab Since 4.0.0. |
+| `variant` | `'line' \| 'pill'` | `'line'` | Visual style of the tab list. Defaults to `'line'` Since 4.0.0. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction, which also sets the arrow keys used. Defaults to `'horizontal'` Since 4.0.0. |
+| `activationMode` | `'automatic' \| 'manual'` | `'automatic'` | `'automatic'` selects on arrow key focus; `'manual'` waits for Enter or Space. Since 4.0.0. |
+| `isFitted` | `boolean` | `false` | Stretches tabs to share the full width equally. Since 4.0.0. |
+| `keepMounted` | `boolean` | `false` | Keeps inactive panels in the DOM so their state is preserved. Since 4.0.0. |
+| `theme` | `ThemeColor \| ColorShades` |  | Selected tab color. Defaults to the ThemeProvider's `primary`. Since 4.0.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit< React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' >`.
+
+#### TabItem
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string \| number` |  |  |
+| `label` (required) | `React.ReactNode` |  |  |
+| `content` | `React.ReactNode` |  |  |
+| `icon` | `React.ReactNode` |  |  |
+| `disabled` | `boolean` |  | Prevents the tab from being selected. |
+
+### Accessibility
+
+- Always name the tab list with `aria-label` or `aria-labelledby`
+- Only one tab is in the page's tab order; arrow keys, `Home` and `End` move between tabs and skip disabled ones
+- Use `activationMode='manual'` when showing a panel is slow, so arrow keys move focus without selecting
+- Inactive panels are unmounted unless `keepMounted` is set
+
+### Example: Default usage
+
+```tsx
+import Tabs from 'meticulous-ui/components/Tabs';
+
+const items = [
+  { id: 'overview', label: 'Overview', content: 'Project summary.' },
+  { id: 'members', label: 'Members', content: 'People with access.' },
+];
+
+const App = () => <Tabs aria-label='Project' items={items} />;
+```
+
+## Tooltip
+
+A Tooltip describes the element it wraps.
+
+```ts
+import Tooltip from 'meticulous-ui/components/Tooltip';
+// or
+import { Tooltip } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `content` | `React.ReactNode` |  | Tooltip content. Nothing is shown when empty. Avoid interactive elements. Since 4.0.0. |
+| `children` (required) | `React.ReactElement` |  | A single focusable element that the tooltip describes. Since 4.0.0. |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Preferred side. Flips to the opposite side when there is not enough room. Since 4.0.0. |
+| `openDelay` | `number` | `300` | Hover delay in ms before opening. Keyboard focus opens immediately. Since 4.0.0. |
+| `maxWidth` | `string` | `'28rem'` | Maximum CSS width of the tooltip. Defaults to `'28rem'`. Since 4.0.0. |
+| `isDisabled` | `boolean` | `false` | Prevents the tooltip from opening Since 4.0.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit< React.HTMLAttributes<HTMLSpanElement>, | 'content' | 'children' | 'onPointerEnter' | 'onPointerLeave' | 'onPointerDown' | 'onFocus' | 'onBlur' >`.
+
+### Accessibility
+
+- The child must be focusable and must pass `aria-describedby` to its DOM element
+- Opens on hover after `openDelay`, and immediately on keyboard focus
+- `Escape` closes it, and it stays open while the pointer is over it
+- It does not open on touch, so never put essential information in a tooltip
+- It describes an element but does not name it: icon-only buttons still need an `aria-label`
+
+### Example: Default usage
+
+```tsx
+import Tooltip from 'meticulous-ui/components/Tooltip';
+import Button from 'meticulous-ui/components/Button';
+
+const App = () => (
+  <Tooltip content='Saves without publishing'>
+    <Button>Save draft</Button>
+  </Tooltip>
+);
+```
+
+## Table
+
+A Table displays row objects using column definitions.
+
+```ts
+import Table from 'meticulous-ui/components/Table';
+// or
+import { Table } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `columns` | `TableColumn<Row>[]` | `[]` | Column definitions Since 4.0.0. |
+| `data` | `Row[]` | `[]` | Row objects Since 4.0.0. |
+| `rowKey` | `string \| ((row: Row, index: number) => React.Key)` | `'id'` | Row property, or a function, that uniquely identifies a row. Defaults to `'id'`. Since 4.0.0. |
+| `caption` | `React.ReactNode` |  | Visible table title, also used as its accessible name. Since 4.0.0. |
+| `sort` | `TableSort \| null` |  | Current sort when controlled. Pass `null` for unsorted. Since 4.0.0. |
+| `defaultSort` | `TableSort \| null` | `null` | Initial sort when uncontrolled Since 4.0.0. |
+| `onSortChange` | `(sort: TableSort \| null) => void` |  | Receives `null` when sorting is cleared. Since 4.0.0. |
+| `isManualSort` | `boolean` | `false` | Leaves row order to the caller, for server-side sorting. Since 4.0.0. |
+| `size` | `ComponentSize` | `'medium'` | Cell density. Defaults to `'medium'` Since 4.0.0. |
+| `isStriped` | `boolean` | `false` | Tints alternate rows Since 4.0.0. |
+| `isLoading` | `boolean` | `false` | Replaces rows with placeholders Since 4.0.0. |
+| `loadingRows` | `number` | `5` | Number of placeholder rows while loading. Defaults to `5`. Since 4.0.0. |
+| `emptyMessage` | `React.ReactNode` | `'No data'` | Shown when there are no rows Since 4.0.0. |
+| `maxHeight` | `string` |  | Maximum CSS height. The body scrolls under a fixed header when set. Since 4.0.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `React.HTMLAttributes<HTMLDivElement>`.
+
+#### TableColumn
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `key` (required) | `string` |  | Row property shown in the column; also identifies the column when sorting. |
+| `header` | `React.ReactNode` |  |  |
+| `render` | `(value: any, row: Row, rowIndex: number) => React.ReactNode` |  |  |
+| `align` | `'left' \| 'center' \| 'right'` |  |  |
+| `width` | `string` |  |  |
+| `isSortable` | `boolean` |  | Adds a sort button to the header. |
+| `sortValue` | `(row: Row) => string \| number \| Date \| boolean \| null \| undefined` |  | Returns the value to sort a row by. Defaults to `row[key]`. |
+
+#### TableSort
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `key` (required) | `string` |  |  |
+| `direction` (required) | `'asc' \| 'desc'` |  |  |
+
+### Accessibility
+
+- Name the table with `caption` or `aria-label`
+- `aria-sort` on the header cell reports the current direction
+- With `maxHeight`, the scrolling area is focusable so it can be scrolled with the keyboard
+
+### Example: Default usage
+
+```tsx
+import Table from 'meticulous-ui/components/Table';
+
+const columns = [
+  { key: 'customer', header: 'Customer', isSortable: true },
+  { key: 'amount', header: 'Amount', align: 'right', render: (value) => `$${value}` },
+];
+
+const App = () => <Table caption='Invoices' columns={columns} data={invoices} />;
+```
+
+## ThemeProvider
+
+Defines the semantic color tokens as CSS custom properties on `:root`. Render one, near the root of the app.
+
+```ts
+import ThemeProvider from 'meticulous-ui/components/ThemeProvider';
+// or
+import { ThemeProvider } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `isDark` | `boolean` |  | Controls the mode with a boolean. Takes precedence over `mode`. Since 4.0.0. |
+| `mode` | `ThemeMode` |  | Active mode when controlled. Since 4.0.0. |
+| `defaultMode` | `ThemeMode` | `'system'` | Initial mode when uncontrolled. Defaults to `'system'`. Since 4.0.0. |
+| `onModeChange` | `(mode: ThemeMode) => void` |  | Called with the next mode when `setMode` or `toggleMode` changes it Since 4.0.0. |
+| `light` | `Partial<Theme>` |  | Overrides for individual light theme tokens. Since 4.0.0. |
+| `dark` | `Partial<Theme>` |  | Overrides for individual dark theme tokens. Since 4.0.0. |
+| `children` | `React.ReactNode` |  | Since 4.0.0. |
+
+#### Theme
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `background` (required) | `string` |  |  |
+| `surface` (required) | `string` |  |  |
+| `surfaceMuted` (required) | `string` |  |  |
+| `surfaceInverse` (required) | `string` |  |  |
+| `textPrimary` (required) | `string` |  |  |
+| `textSecondary` (required) | `string` |  |  |
+| `textDisabled` (required) | `string` |  |  |
+| `textInverse` (required) | `string` |  |  |
+| `border` (required) | `string` |  |  |
+| `borderStrong` (required) | `string` |  |  |
+| `primary` (required) | `string` |  |  |
+| `primaryHover` (required) | `string` |  | Derived from `primary` unless overridden. |
+| `primaryActive` (required) | `string` |  | Derived from `primary` unless overridden. |
+| `onPrimary` (required) | `string` |  |  |
+| `danger` (required) | `string` |  |  |
+| `success` (required) | `string` |  |  |
+| `warning` (required) | `string` |  |  |
+| `info` (required) | `string` |  |  |
+| `focusRing` (required) | `string` |  |  |
+| `overlay` (required) | `string` |  |  |
+
+### Example: Default usage
+
+```tsx
+import ThemeProvider, { useTheme } from 'meticulous-ui/components/ThemeProvider';
+
+const App = () => {
+  const [isDark, setIsDark] = useState(false);
+  return (
+    <ThemeProvider isDark={isDark}>
+      <Page onToggle={() => setIsDark((prev) => !prev)} />
+    </ThemeProvider>
+  );
+};
+```
+
+## Input
+
+A text input field with a floating label, optional helper text, and icon slots.
+
+```ts
+import Input from 'meticulous-ui/components/Input/Input';
+// or
+import { Input } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
+- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` |  |  |
+| `onChange` | `(e: React.ChangeEvent<HTMLInputElement>) => void` |  |  |
+| `value` | `string` |  | Controlled value. Omit it (optionally with `defaultValue`) to let Input manage its own state. |
+| `defaultValue` | `string` |  | Since 3.12.4. |
+| `hasError` | `boolean` |  | Boolean prop, if true then error on input is visible |
+| `name` | `string` | `'input'` |  |
+| `theme` | `ThemeColor \| ColorShades` |  | Accent color. Since 4.0.0. |
+| `color` | `ThemeColor` |  | Alias of `theme`, which takes precedence. |
+| `size` | `string` | `'20'` | Mandatory numeric prop representing current page |
+| `disableAutoComplete` | `boolean` |  | Boolean prop, if true then auto complete disabled |
+| `helperText` | `string` | `''` | Shows beneath the input box, can be an error statement as well. |
+| `background` | `string` | `'transparent'` | Defines background color of Input box |
+| `outerBackground` | `string` | `themeVar('surface', white)` | Defines background color of Label, when over Input box line |
+| `leftIcon` | `string` |  | Icon component placed on the left inside the input box. |
+| `rightIcon` | `string` |  | Icon component placed on the right inside the input box. |
+| `placeholder` | `string` |  |  |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+Also accepts `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>`.
+
+### Accessibility
+
+- Renders a native `<input>` element; the `label` prop is wired via `htmlFor` / `id` so screen readers announce the field name
+- `helperText` is associated with the input via `aria-describedby` so assistive technology reads it after the field name
+- When `hasError` is true, `aria-invalid="true"` is set on the input
+- `disabled` maps to the native `disabled` attribute, removing the field from the tab order
+
+### Example: Validated email field
+
+```tsx
+import { useState } from 'react';
+import Input from 'meticulous-ui/components/Input/Input';
+import isEmail from 'meticulous-ui/utils/isEmail';
+
+export default function EmailField() {
+  const [email, setEmail] = useState('');
+  const hasError = email !== '' && !isEmail(email);
+
+  return (
+    <Input
+      name='email'
+      type='email'
+      label='Email'
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      hasError={hasError}
+      helperText={hasError ? 'Enter a valid email address' : ''}
+    />
+  );
+}
+```
+
+## Textarea
+
+A multi-line text input with a floating label, optional helper text, dynamic height, and resize control.
+
+```ts
+import Textarea from 'meticulous-ui/components/Input/Textarea';
+// or
+import { Textarea } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
+- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` |  |  |
+| `onChange` | `(e: React.ChangeEvent<HTMLTextAreaElement>) => void` |  |  |
+| `defaultValue` | `string` |  | Omit `value` (optionally with `defaultValue`) to let Textarea manage its own state. Since 3.12.4. |
+| `value` | `string` |  |  |
+| `hasError` | `boolean` |  | Boolean prop, if true then error on Textarea is visible |
+| `name` | `string` | `'textarea'` | Defines the type of value of Textarea |
+| `theme` | `ThemeColor \| ColorShades` |  | Accent color. Since 4.0.0. |
+| `color` | `ThemeColor` | `'blue'` | Alias of `theme`, which takes precedence. |
+| `helperText` | `string` | `''` | Shows beneath the Textarea box, can be an error statement as well. |
+| `background` | `string` | `'transparent'` | Defines background color of Textarea box |
+| `outerBackground` | `string` | `themeVar('surface', white)` | Defines background color of Label, when over Textbox box line |
+| `isDynamic` | `boolean` |  | Boolean prop, if true then Textarea has no scroll or resize but dynamic height |
+| `isResizeNone` | `boolean` |  | Boolean prop, if true then cannot resize Textarea |
+| `rows` | `string \| number` | `'2'` | Defines the height of the Textarea |
+| `cols` | `string \| number` | `'20'` | Defines the width of the Textarea |
+| `leftIcon` | `string` |  |  |
+| `rightIcon` | `string` |  |  |
+| `placeholder` | `string` |  |  |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+| `type` | `unknown` |  | **Missing from the types.** |
+
+Also accepts `Omit< React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'cols' | 'rows' >`.
+
+### Accessibility
+
+- Renders a native `<textarea>` element; the `label` prop is wired via `htmlFor` / `id` so screen readers announce the field name
+- `helperText` is associated via `aria-describedby` so assistive technology reads it after the field name
+- When `hasError` is true, `aria-invalid="true"` is set on the textarea
+- `disabled` maps to the native `disabled` attribute, removing the field from the tab order
+
+### Example: Default usage
+
+```tsx
+import Textarea from 'meticulous-ui/components/Input/Textarea';
+
+function ExampleTextarea() {
+  const [val, setVal] = useState('');
+  const onChange = (v) => setVal(v.target.value);
+
+  return (
+    <Textarea name='description' label='Value' value={val} onChange={onChange} theme='blue' />
+  )
+}
+```
+
+## Checkbox
+
+A controlled checkbox input with a label and configurable accent color.
+
+```ts
+import Checkbox from 'meticulous-ui/components/Input/Checkbox';
+// or
+import { Checkbox } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Text label rendered next to the checkbox |
+| `value` | `boolean` |  | Controlled checked state |
+| `theme` | `ThemeColor \| ColorShades` |  | Accent color. Since 4.0.0. |
+| `color` | `ThemeColor` | `'blue'` | Alias of `theme`, which takes precedence. |
+| `textColor` | `string` | `themeVar('textPrimary', grey.m700)` | Color of the label text |
+| `disabled` | `boolean` |  | Disables the checkbox |
+| `onChange` (required) | `(checked: boolean) => void` |  | Called with the new boolean value on change |
+| `tabIndex` | `number` |  | Tab order index for the checkbox input |
+| `innerShade` | `string` |  | Override the inner fill color (checked state) |
+| `outerShade` | `string` |  | Override the outer border/ring color (checked state) |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLLabelElement>, 'onChange'>`.
+
+### Accessibility
+
+- Renders a native `<input type="checkbox">` element, fully keyboard accessible via `Space` to toggle
+- The `label` prop is associated via `<label>` wrapping or `htmlFor`, so screen readers announce the field name
+- When `disabled` is true the native `disabled` attribute is set, removing the element from the tab order
+- Checked/unchecked state is communicated natively via the `checked` attribute
+
+### Example: Default usage
+
+```tsx
+import Checkbox from 'meticulous-ui/components/Input/Checkbox';
+
+export const Default = (args) => {
+  const [val, setVal] = useState(false);
+
+  const onChange = (val) => {
+    setVal(val);
+  };
+
+  return <Checkbox value={val} theme='blue' textColor={grey.m700} label='Click Please' onChange={onChange} />;
+};
+```
+
+## RadioGroup
+
+A group of radio buttons for single-option selection from a list.
+
+```ts
+import RadioGroup from 'meticulous-ui/components/Input/RadioGroup';
+// or
+import { RadioGroup } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **The horizontal prop on RadioGroup is spelled `isHorizonatal`.** The misspelling is the real API. `isHorizontal` has no effect. Write `isHorizonatal`.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `options` (required) | `RadioOption[]` | `[]` | Array of option objects, each with { value, label, disabled? } |
+| `value` (required) | `string \| number` |  | Currently selected value |
+| `onChange` (required) | `(value: string \| number) => void` |  | Called with the selected value when a radio is clicked |
+| `theme` | `ThemeColor \| ColorShades` |  | Accent color. Since 4.0.0. |
+| `color` | `ThemeColor` | `'blue'` | Alias of `theme`, which takes precedence. |
+| `isHorizonatal` | `boolean` |  | Renders options in a row when true |
+| `label` | `string` |  | Visible legend text for the radio group |
+| `ariaLabel` | `string` |  | Accessible label when no visible label is provided |
+| `name` | `string` |  | HTML name attribute shared by all radio inputs in the group |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+#### RadioOption
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` (required) | `string` |  |  |
+| `value` (required) | `string \| number` |  |  |
+| `disabled` | `unknown` |  | **Missing from the types.** |
+
+### Accessibility
+
+- Renders native `<input type="radio">` elements grouped inside a `<fieldset>` / `role="radiogroup"` so screen readers announce the group
+- Each option's `label` is associated via a `<label>` element
+- Disabled options receive the native `disabled` attribute
+- Arrow keys navigate between options within the group per the WAI-ARIA radio group pattern
+
+### Example: Default usage
+
+```tsx
+import RadioGroup from 'meticulous-ui/components/Input/RadioGroup';
+
+const OPTIONS = [
+  { label: 'New York', value: 'New York' },
+  { label: 'Shanghai', value: 'Shanghai', disabled: true },
+  { label: 'London', value: 'London' },
+  { label: 'Delhi', value: 'Delhi' },
+];
+
+export const Default = (args) => {
+  const [val, setVal] = useState('');
+
+  const onChange = (val) => {
+    setVal(val);
+  };
+
+  return <RadioGroup options={OPTIONS} value={val} onChange={onChange} />;
+};
+```
+
+## FileUploader
+
+A styled file-input button that triggers the browser's file picker. Supports theming, sizing, icons, multiple file selection, and accepted file type filtering.
+
+```ts
+import FileUploader from 'meticulous-ui/components/Input/FileUploader';
+// or
+import { FileUploader } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Form values are typed as strings but can be other types.** `validate` and `onSubmit` are typed with `string`. At runtime Checkbox and Switch give booleans, DatePicker gives a Date, Selectbox gives an array, and any untouched field is an empty string. Form reads `event.target.value`, so FileUploader gives the browser's fake path and not the File. Narrow the value before using it. Wrap FileUploader in a small adapter that calls `onChange(Array.from(e.target.files ?? []))`.
+- **`width` on Button and FileUploader is a number of rem.** The value is followed by `rem` in the CSS. `width={20}` means 20rem, and `width='100%'` becomes the invalid `100%rem`. Pass a unitless number. For a full-width button, size it in rem: these components have no fluid width.
+- **`labelColor` on FileUploader ignores the color you pass.** Any value makes the label grey (`grey.m600`). Leave it out, or pick a `theme` that contrasts with the default label color.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Button label text |
+| `labelColor` | `string` |  | Override the label text color |
+| `theme` | `ThemeColor \| ColorShades` | `blue` | Palette name (e.g. `'teal'`) or palette object. Defaults to `'blue'` |
+| `size` | `ComponentSize` | `'medium'` | Button size variant: 'small', 'medium', 'large', or 'ex-large'. Defaults to 'medium' |
+| `width` | `string \| number` |  | Override the button width |
+| `isLoading` | `boolean` |  | Shows a spinner and disables interaction while true |
+| `disabled` | `boolean` |  | Disables the file uploader |
+| `prefixIcon` | `React.ComponentType` | `Link` | Icon component rendered before the label. Defaults to the Link icon |
+| `suffixIcon` | `React.ComponentType` |  | Icon component rendered after the label |
+| `type` | `string` | `'file'` | Input type attribute. Defaults to 'file' |
+| `accept` | `string` |  | Accepted file types (passed to the hidden input) |
+| `isMultiple` | `boolean` |  | Allows selecting multiple files |
+| `onChange` | `(e: React.ChangeEvent<HTMLInputElement>) => void` |  | Called when files are selected |
+
+Also accepts `Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>`.
+
+### Accessibility
+
+- The visible styled button is a `<label>` wrapping a visually-hidden `<input type="file">`, so activating the button via keyboard (`Enter` / `Space`) opens the file picker
+- `disabled` sets the native `disabled` attribute on the underlying input and applies visual muting to the label
+- The `label` text is part of the clickable label element, so screen readers announce it when the input is focused
+- When `isMultiple` is true the input receives `multiple`, and the label should reflect this (e.g. "Upload Files") so the intent is clear to screen reader users
+
+### Example: Read the chosen files
+
+```tsx
+import { useState } from 'react';
+import FileUploader from 'meticulous-ui/components/Input/FileUploader';
+import P from 'meticulous-ui/components/Typography/P';
+
+export default function Attachments() {
+  const [files, setFiles] = useState<File[]>([]);
+
+  return (
+    <>
+      <FileUploader
+        label='Attach'
+        accept='image/*'
+        isMultiple
+        width={16}
+        onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
+      />
+      <P size='1.4rem'>{files.length} files chosen</P>
+    </>
+  );
+}
+```
+
+## Switch
+
+A toggle switch that reports `true` / `false` via `onChange`. Renders as a semantic `<button role="switch">`. Supports optional icons in the thumb and per-state colours and labels rendered inside the track.
+
+```ts
+import Switch from 'meticulous-ui/components/Switch';
+// or
+import { Switch } from 'meticulous-ui';
+```
+
+### Known problems
+
+- **Switch does not take its value from Form.** Form passes `value`, but Switch reads `checked`. The switch still reports changes, but a default value is not shown. Use Checkbox, which reads `value`, or wrap Switch: `({ value, onChange }) => <Switch checked={value === true} onChange={onChange} />`.
+- **Some working props are missing from the types.** `isGlass` on Switch and `hasClockwiseRotation` on Toast work at runtime but fail type checking. So does `disabled` on the options of Dropdown, Selectbox and RadioGroup. `useLocalStorage` and `useSessionStorage` also return a third item, `remove`, that the types leave out. In TypeScript, add `// @ts-expect-error missing from the meticulous-ui types` above the line.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `checked` | `boolean` |  | Controlled checked state Since 3.8.1. |
+| `defaultChecked` | `boolean` | `false` | Initial state for uncontrolled usage Since 3.8.1. |
+| `onChange` | `(value: boolean) => void` |  | Called with the new boolean value on every toggle Since 3.8.1. |
+| `onIcon` | `React.ReactNode` |  | Icon rendered inside the thumb when ON Since 3.8.1. |
+| `offIcon` | `React.ReactNode` |  | Icon rendered inside the thumb when OFF Since 3.8.1. |
+| `onColor` | `string` |  | Track background colour when ON (any CSS colour string) Since 3.8.1. |
+| `offColor` | `string` |  | Track background colour when OFF (any CSS colour string) Since 3.8.1. |
+| `onLabel` | `string` |  | Label text displayed inside the track when ON Since 3.8.1. |
+| `offLabel` | `string` |  | Label text displayed inside the track when OFF Since 3.8.1. |
+| `label` | `string` |  | Accessible name for screen readers when no visible label is present Since 3.8.1. |
+| `id` | `string` |  | id forwarded to the underlying button element Since 3.8.1. |
+| `disabled` | `boolean` | `false` | Disable interaction Since 3.8.1. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+| `isGlass` | `unknown` |  | **Missing from the types.** |
+
+### Accessibility
+
+- Renders a native `<button>` with `role="switch"` and `aria-checked` — keyboard focusable and togglable via `Space` or `Enter` by default
+- `aria-checked` reflects the current boolean state so screen readers announce _"on"_ or _"off"_ automatically
+- When no visible label is present, pass `label` to set `aria-label`, or use `id` with an external `<label htmlFor>`
+- The thumb and all decorative glass layers carry `aria-hidden="true"` so assistive technology only reads the button's accessible name and state
+- Both native `disabled` and `aria-disabled` are set when disabled
+
+### Example: Default usage
+
+```tsx
+import Switch from 'meticulous-ui/components/Switch';
+
+const Example = () => (
+  <Switch onChange={(val) => console.log(val)} />
+);
+```
+
+## Accordion
+
+An Accordion renders a list of collapsible panels. Each panel has a header that toggles its body open or closed.
+
+```ts
+import Accordion from 'meticulous-ui/components/Accordion';
+// or
+import { Accordion } from 'meticulous-ui';
+```
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `AccordionItem[]` | `[]` | Array of accordion items Since 3.12.0. |
+| `allowMultiple` | `boolean` | `false` | When true, multiple items can be open simultaneously Since 3.12.0. |
+| `activeBackground` | `string` |  | Background color applied to the expanded item — use a palette token e.g. blue.m50 Since 3.12.0. |
+| `iconColor` | `string` |  | Default icon color for all items — overridden per-item via item.iconColor. Defaults to black.m700 Since 3.12.0. |
+| `iconBackground` | `string` |  | Default icon box background for all items — overridden per-item via item.iconBackground Since 3.12.0. |
+| `itemBackground` | `string` | `themeVar('surface', '#fff')` | Background color for resting (closed) items. Defaults to '#fff' — use a palette token e.g. blueGray.m800 for dark mode Since 3.12.0. |
+| `itemBorderColor` | `string` |  | Border color for all items — use a palette token e.g. blueGray.m600 for dark mode Since 3.12.0. |
+| `titleColor` | `string` |  | Title and chevron text color — use a light palette token e.g. blueGray.m100 for dark mode Since 3.12.0. |
+| `bodyColor` | `string` |  | Body content text color — use a muted light token e.g. blueGray.m300 for dark mode Since 3.12.0. |
+| `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+
+#### AccordionItem
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` (required) | `string \| number` |  |  |
+| `title` (required) | `React.ReactNode` |  |  |
+| `content` (required) | `React.ReactNode` |  |  |
+| `icon` | `React.ReactNode` |  |  |
+| `iconColor` | `string` |  | Color applied to the icon — defaults to black.m700 |
+| `iconBackground` | `string` |  | Background color of the icon box for this item — overrides accordion-level iconBackground |
+
+### Accessibility
+
+- Each header renders as a native `<button>` — keyboard focusable and activatable via `Enter` / `Space`
+- `aria-expanded` on the header reflects the open state for screen readers
+- The body panel uses `role="region"` with `aria-labelledby` pointing back to its header
+- `focus-visible` outline is applied on keyboard navigation without affecting mouse users
+
+### Example: Default usage
+
+```tsx
+import Accordion from 'meticulous-ui/components/Accordion';
+
+const items = [
+  { id: 1, title: 'What is meticulous-ui?', content: 'A React component library.' },
+  { id: 2, title: 'How do I install it?', content: 'npm install meticulous-ui' },
+];
+
+const Example = () => <Accordion items={items} />;
+```
+
+# Hooks
+
+- `usePrevious<T>(value: T): T | undefined`: Returns the value from the previous render. On the first render it returns undefined. Useful for comparing current and previous props or state to trigger side effects only when something changes. `import usePrevious from 'meticulous-ui/hooks/usePrevious';`
+- `useDebounce<T>(value: T, delay: number): T`: Returns a debounced copy of value that only updates after delay ms of inactivity. Ideal for search inputs, autocomplete, or any value that drives an expensive side effect. `import useDebounce from 'meticulous-ui/hooks/useDebounce';`
+- `useThrottle<T>(value: T, delay: number): T`: Returns a throttled copy of value that updates at most once every delay ms. Useful for scroll position, mouse coordinates, or any rapidly changing value that should not drive updates at full speed. `import useThrottle from 'meticulous-ui/hooks/useThrottle';`
+- `useIsMounted(): React.MutableRefObject<boolean>`: Returns a ref whose .current is true while the component is mounted and false after it unmounts. Use it to guard async callbacks against state updates on unmounted components. `import useIsMounted from 'meticulous-ui/hooks/useIsMounted';`
+- `useEventListener( event: string, handler: (e: Event) => void, target?: EventTarget ): void`: Attaches an event listener to target (defaults to window), keeping the handler ref stable so the listener is never re-added unnecessarily. Cleans up automatically on unmount. Accepts a React ref as target. `import useEventListener from 'meticulous-ui/hooks/useEventListener';`
+- `useIntersectionObserver( ref: React.RefObject<Element>, options?: IntersectionObserverInit ): IntersectionObserverEntry | null`: Observes a DOM element with the IntersectionObserver API and returns the latest IntersectionObserverEntry. Use entry.isIntersecting for lazy loading, infinite scroll, or scroll-triggered animations. `import useIntersectionObserver from 'meticulous-ui/hooks/useIntersectionObserver';`
+- `useMediaQuery(query: string): boolean`: Returns whether a CSS media query currently matches and re-renders when the match changes. Useful for responsive logic that must live in JavaScript rather than CSS. `import useMediaQuery from 'meticulous-ui/hooks/useMediaQuery';`
+- `useLocalStorage<T>(key: string, initialValue: T): [T, (value: T) => void]`: Like useState but backed by localStorage. Returns [value, setValue, remove]. The value is parsed from storage on mount and serialised on every write. Accepts a functional updater the same way useState does. `import useLocalStorage from 'meticulous-ui/hooks/useLocalStorage';`
+- `useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => void]`: Identical API to useLocalStorage but uses sessionStorage. The stored value is scoped to the current tab session and is cleared when the tab closes. `import useSessionStorage from 'meticulous-ui/hooks/useSessionStorage';`
+- `useOutsideClick( ref: React.RefObject<Element>, callback: (e: MouseEvent | TouchEvent) => void ): void`: Fires callback whenever a mousedown or touchstart event occurs outside the element referenced by ref. Useful for closing dropdowns, modals, and popovers. `import useOutsideClick from 'meticulous-ui/hooks/useOutsideClick';`
+- `useWindowSize(): { width: number; height: number }`: Returns the current viewport dimensions and re-renders on every window resize. Useful for calculations that depend on the viewport size and cannot be done purely in CSS. `import useWindowSize from 'meticulous-ui/hooks/useWindowSize';`
+- `useOnlineStatus(): boolean`: Returns true when the browser has network connectivity and updates in real time as the connection drops or is restored. Relies on the browser's online and offline window events. `import useOnlineStatus from 'meticulous-ui/hooks/useOnlineStatus';`
+- `useCopyToClipboard(): { copied: boolean; copy: (text: string) => Promise<void>; }`: Returns [copied, copy]. Call copy(text) to write to the clipboard via the Clipboard API. copied is true for 2 seconds after a successful copy, then resets automatically. `import useCopyToClipboard from 'meticulous-ui/hooks/useCopyToClipboard';`
+- `useToggle(initial?: boolean): [boolean, (next?: boolean) => void]`: Boolean state with a stable toggle function. Call toggle() to flip, or toggle(true/false) to set an explicit value. The toggle function is memoised and never changes reference. `import useToggle from 'meticulous-ui/hooks/useToggle';`
+- `useTimeout(callback: () => void, delay: number | null): void`: Runs callback once after delay ms and cleans up on unmount. Pass null as delay to pause the timer. The callback ref is always kept current so stale-closure bugs are avoided. `import useTimeout from 'meticulous-ui/hooks/useTimeout';`
+- `useInterval(callback: () => void, delay: number | null): void`: Runs callback repeatedly every delay ms. Pass null to pause. The callback ref is always current, so the interval never needs to be restarted when callback logic changes. `import useInterval from 'meticulous-ui/hooks/useInterval';`
+- `useUnmount(callback: () => void): void`: Runs callback exactly once when the component unmounts. Always uses the latest version of the callback so you can safely reference current state or props without re-registering the effect. `import useUnmount from 'meticulous-ui/hooks/useUnmount';`
+- `useFirstRender(): boolean`: Returns true on the very first render and false on every subsequent render. Useful for skipping effects or animations that should not run on re-renders. `import useFirstRender from 'meticulous-ui/hooks/useFirstRender';`
+- `useControlledState<T>( value: T | undefined, defaultValue: T, onChange?: (value: T) => void ): [T, (next: T | ((prev: T) => T)) => void]`: Lets a component support both controlled and uncontrolled use. The parent owns the state when value is defined; otherwise the hook does. `import useControlledState from 'meticulous-ui/hooks/useControlledState';`
+- `useDisclosure(options?: { isOpen?: boolean; defaultIsOpen?: boolean; onChange?: (isOpen: boolean) => void; }): { isOpen: boolean; open: () => void; close: () => void; toggle: () => void }`: Open and close state for modals, menus and drawers. The callbacks are stable while isOpen is unchanged. `import useDisclosure from 'meticulous-ui/hooks/useDisclosure';`
+- `useFocusTrap( ref: React.RefObject<HTMLElement | null>, isActive?: boolean, options?: { initialFocusRef?: React.RefObject<HTMLElement | null>; restoreFocus?: boolean } ): void`: Moves focus into ref, keeps Tab inside it while active, and returns focus to the previous element afterwards. `import useFocusTrap from 'meticulous-ui/hooks/useFocusTrap';`
+- `useScrollLock(isLocked?: boolean): void`: Stops the page from scrolling without shifting its layout. Locks are counted, so nested overlays release the page only when the last one closes. `import useScrollLock from 'meticulous-ui/hooks/useScrollLock';`
+- `useTheme(): { mode: ThemeMode; isDark: boolean; resolvedMode: 'light' | 'dark'; theme: Theme; setMode: (mode: ThemeMode) => void; toggleMode: () => void; }`: Whether dark mode is active, including through `'system'`. `import { useTheme } from 'meticulous-ui/components/ThemeProvider';`
+
+# Utilities
+
+- `capFirstLetter(str: string): string`: Uppercases only the very first character and leaves the rest of the string exactly as-is. Unlike capitalize, it does not lowercase the remaining characters. `import capFirstLetter from 'meticulous-ui/utils/capFirstLetter';`
+- `capitalize(str: string): string`: Uppercases the first character and lowercases the rest. Unlike capFirstLetter, this normalizes the entire string — not just the first character. `import capitalize from 'meticulous-ui/utils/capitalize';`
+- `camelCase(str: string): string`: Converts a string to camelCase. Handles spaces, hyphens, and underscores as word separators. The first word is entirely lowercased. `import camelCase from 'meticulous-ui/utils/camelCase';`
+- `chunk<T>(array: T[], size: number): T[][]`: Splits an array into consecutive chunks of the given size. The last chunk may be smaller if the array length is not evenly divisible. `import chunk from 'meticulous-ui/utils/chunk';`
+- `clamp(value: number, min: number, max: number): number`: Constrains a value to the range [min, max]. If the value is below min it returns min; above max it returns max; otherwise the value is returned unchanged. `import clamp from 'meticulous-ui/utils/clamp';`
+- `compose<T>(...fns: ((arg: T) => T)[]): (val: T) => T`: Returns a new function that applies the provided functions from right-to-left (mathematical composition). The output of each function becomes the input to the next one on the left. Also works for HOCs — e.g. compose(withRouter, withTheme)(MyComponent). `import compose from 'meticulous-ui/utils/compose';`
+- `deepClone<T>(obj: T): T`: Recursively clones an object, array, or Date. Primitives and null are returned as-is. The result shares no references with the original. `import deepClone from 'meticulous-ui/utils/deepClone';`
+- `flattenObject( obj: Record<string, any>, prefix?: string ): Record<string, any>`: Collapses a nested object into a single-level object with dot-notation keys. Arrays are treated as leaf values and are not flattened. `import flattenObject from 'meticulous-ui/utils/flattenObject';`
+- `formatCompactNumber(num: number, locale?: string): string`: Formats large numbers in short compact notation (K, M, B) using Intl.NumberFormat compact display. `import formatCompactNumber from 'meticulous-ui/utils/formatCompactNumber';`
+- `formatCurrency(num: number, currency?: string, locale?: string): string`: Formats a number as a localized currency string using Intl.NumberFormat. Defaults to USD / en-US. `import formatCurrency from 'meticulous-ui/utils/formatCurrency';`
+- `formatDate(date: Date | string, locale?: string): string`: Formats a date as a human-readable string using Intl.DateTimeFormat. Accepts a Date object or any string parseable by new Date(). Defaults to en-US long format. `import formatDate from 'meticulous-ui/utils/formatDate';`
+- `formatNumber(num: number, locale?: string): string`: Formats a number with locale-appropriate digit grouping using Intl.NumberFormat. Defaults to en-US. Useful for displaying large numbers with the correct thousands separator and decimal style for a region. `import formatNumber from 'meticulous-ui/utils/formatNumber';`
+- `formatTime(date: Date | string, locale?: string): string`: Formats the time portion of a date as a 12-hour clock string with AM/PM. Uses Intl.DateTimeFormat with hour12: true. `import formatTime from 'meticulous-ui/utils/formatTime';`
+- `generateInitials(name: string): string`: Extracts the uppercased first letter of each word in a name. Multiple spaces between words are collapsed. Useful for avatar placeholders. `import generateInitials from 'meticulous-ui/utils/generateInitials';`
+- `getGreetingByTime(): string`: Returns a time-appropriate greeting based on the current local hour. Good morning before noon, Good afternoon until 5 PM, Good evening after that. `import getGreetingByTime from 'meticulous-ui/utils/getGreetingByTime';`
+- `groupBy<T extends Record<string, any>>( array: T[], key: string | ((item: T) => any) ): Record<string, T[]>`: Groups array items into an object of arrays, keyed by the result of key. Accepts a property name string or a function. `import groupBy from 'meticulous-ui/utils/groupBy';`
+- `hasEqualProps( oldProps: Record<string, any>, newProps: Record<string, any> ): boolean`: Performs a deep equality check between two props objects, ignoring function-valued keys. Designed for use as a custom comparator in React.memo to prevent re-renders when only callbacks change. `import hasEqualProps from 'meticulous-ui/utils/hasEqualProps';`
+- `addDays(date: Date | string, n: number): Date`: Returns a new Date that is n days after the given date. Passing a negative n subtracts days. The original date is never mutated. `import addDays from 'meticulous-ui/utils/addDays';`
+- `countdown(targetDate: Date | string): { days: number; hours: number; minutes: number; seconds: number; }`: Returns the time remaining until targetDate as a plain object with days, hours, minutes, and seconds. All values are 0 once the target is reached. `import countdown from 'meticulous-ui/utils/countdown';`
+- `differenceInDays(a: Date | string, b: Date | string): number`: Returns the number of days from a to b (i.e. b − a). Positive when b is after a, negative when before. `import differenceInDays from 'meticulous-ui/utils/differenceInDays';`
+- `isEmpty(value: any): boolean`: Returns true for null, undefined, empty strings, empty arrays, and empty objects. Numbers and booleans are never considered empty. `import isEmpty from 'meticulous-ui/utils/isEmpty';`
+- `isEqual(a: any, b: any): boolean`: Performs a deep structural equality check. Handles nested objects, arrays, and Date instances. Uses strict type comparison — 1 and '1' are not equal. `import isEqual from 'meticulous-ui/utils/isEqual';`
+- `isNonEmptyArray<T>(arr: any): arr is [T, ...T[]]`: Returns true only when the value is an Array with at least one element. Safe to call with any type — never throws. `import isNonEmptyArray from 'meticulous-ui/utils/isNonEmptyArray';`
+- `isPast(date: Date | string): boolean`: Returns true if the given date is strictly in the past (before Date.now()). Millisecond precision — a date one second ago is past, a date one second in the future is not. `import isPast from 'meticulous-ui/utils/isPast';`
+- `isToday(date: Date | string): boolean`: Returns true if the given date falls on today's calendar date (year, month, and day all match). Time of day is ignored. `import isToday from 'meticulous-ui/utils/isToday';`
+- `kebabCase(str: string): string`: Converts a string to kebab-case. Splits on camelCase boundaries, spaces, and underscores. Output is fully lowercased. `import kebabCase from 'meticulous-ui/utils/kebabCase';`
+- `keyBy<T extends Record<string, any>>( array: T[], key: string | ((item: T) => any) ): Record<string, T>`: Converts an array into a lookup object keyed by a property or function result. If multiple items share the same key, the last one wins. `import keyBy from 'meticulous-ui/utils/keyBy';`
+- `maskEmail(str: string): string`: Masks an email address for display, keeping only the first character of the local part and the full domain. Strings without @ are returned unchanged. `import maskEmail from 'meticulous-ui/utils/maskEmail';`
+- `maskPhone(str: string): string`: Masks all digits in a phone string except the last four, preserving formatting characters (spaces, hyphens, parentheses) in place. `import maskPhone from 'meticulous-ui/utils/maskPhone';`
+- `mergeDeep<T extends Record<string, any>>(target: T, source: Partial<T>): T`: Returns a new object with source merged into target. Nested plain objects are merged recursively; arrays and other values are replaced. The original objects are not mutated. `import mergeDeep from 'meticulous-ui/utils/mergeDeep';`
+- `omit<T extends Record<string, any>, K extends keyof T>( obj: T, keys: K[] ): Omit<T, K>`: Returns a new object with the specified keys removed. Keys absent from obj are ignored. `import omit from 'meticulous-ui/utils/omit';`
+- `percentage(part: number, total: number, decimals?: number): number`: Computes (part / total) × 100, rounded to decimals places (default 2). Returns 0 when total is 0 to avoid division by zero. `import percentage from 'meticulous-ui/utils/percentage';`
+- `pick<T extends Record<string, any>, K extends keyof T>( obj: T, keys: K[] ): Pick<T, K>`: Returns a new object containing only the specified keys. Keys absent from obj are silently skipped. `import pick from 'meticulous-ui/utils/pick';`
+- `randomBetween(min: number, max: number): number`: Returns a pseudo-random float in the strictly bounded range [min, max]. Unlike randomValue, the upper bound is max, not max + 1. `import randomBetween from 'meticulous-ui/utils/randomBetween';`
+- `randomInt(min: number, max: number): number`: Returns a pseudo-random integer in the range [min, floor(max + 1)). Built on top of randomValue. `import randomInt from 'meticulous-ui/utils/randomInt';`
+- `randomValue(min: number, max: number): number`: Returns a pseudo-random floating-point number in the range [min, max + 1). `import randomValue from 'meticulous-ui/utils/randomValue';`
+- `removeExtraSpaces(str: string): string`: Trims leading and trailing whitespace and collapses any internal runs of whitespace (spaces, tabs, newlines) into a single space. `import removeExtraSpaces from 'meticulous-ui/utils/removeExtraSpaces';`
+- `roundTo(num: number, decimals?: number): number`: Rounds a number to a given number of decimal places. Defaults to 0 (integer rounding). Returns the same type as the input — a number, not a formatted string. `import roundTo from 'meticulous-ui/utils/roundTo';`
+- `slugify(str: string): string`: Converts a string into a URL-safe slug. Lowercases, strips diacritics, removes non-alphanumeric characters, and collapses whitespace into hyphens. `import slugify from 'meticulous-ui/utils/slugify';`
+- `snakeCase(str: string): string`: Converts a string to snake_case. Splits on camelCase boundaries, spaces, and hyphens. Output is fully lowercased. `import snakeCase from 'meticulous-ui/utils/snakeCase';`
+- `sortBy<T extends Record<string, any>>( array: T[], key: string | ((item: T) => any) ): T[]`: Returns a new array sorted ascending by a property name or function result. The original array is not mutated. `import sortBy from 'meticulous-ui/utils/sortBy';`
+- `timeAgo(date: Date | string): string`: Returns a human-readable relative time string like "2 hours ago" or "in 3 days". Uses Intl.RelativeTimeFormat for natural phrasing — works for both past and future dates. `import timeAgo from 'meticulous-ui/utils/timeAgo';`
+- `titleCase(str: string): string`: Capitalizes the first letter of every word, lowercasing the rest. Splits on single spaces — multiple spaces are preserved as-is. `import titleCase from 'meticulous-ui/utils/titleCase';`
+- `truncate(str: string, limit: number): string`: Trims a string to limit characters and appends an ellipsis (… ). Strings at or under the limit are returned unchanged. `import truncate from 'meticulous-ui/utils/truncate';`
+- `uniqueBy<T extends Record<string, any>>( array: T[], key: string | ((item: T) => any) ): T[]`: Returns a new array with duplicate items removed, based on a property name or function. The first occurrence of each key is kept; later duplicates are dropped. `import uniqueBy from 'meticulous-ui/utils/uniqueBy';`
+- `isEmail(value: string): boolean`: Returns true if the value looks like a valid email address — must contain a local part, @, and a domain with at least one dot. No whitespace allowed. `import isEmail from 'meticulous-ui/utils/isEmail';`
+- `isPhone(value: string): boolean`: Returns true if the value is a plausible phone number. Accepts optional leading +, digits, spaces, hyphens, dots, and parentheses. Length must be 7–15 digits. `import isPhone from 'meticulous-ui/utils/isPhone';`
+- `isURL(value: string): boolean`: Returns true if the value is a valid http or https URL. Uses the browser-native URL constructor, so parsing is spec-compliant. Other protocols (ftp, data, etc.) return false. `import isURL from 'meticulous-ui/utils/isURL';`
+- `isPasswordStrong(value: string): boolean`: Returns true if the password meets all four criteria: at least 8 characters, one uppercase letter, one lowercase letter, one digit, and one special character. `import isPasswordStrong from 'meticulous-ui/utils/isPasswordStrong';`
+- `isPAN(value: string): boolean`: Validates an Indian Permanent Account Number (PAN). Format: 5 uppercase letters → 4 digits → 1 uppercase letter. Case-insensitive input is accepted. `import isPAN from 'meticulous-ui/utils/isPAN';`
+- `isAadhaar(value: string): boolean`: Validates an Indian Aadhaar number — exactly 12 digits with the first digit being non-zero. Spaces within the string are ignored before validation. `import isAadhaar from 'meticulous-ui/utils/isAadhaar';`
+- `isGST(value: string): boolean`: Validates an Indian GST Identification Number (GSTIN). Format: 2-digit state code + 10-character PAN + 1 entity digit + Z + 1 check character (alphanumeric). `import isGST from 'meticulous-ui/utils/isGST';`
+- `isRequired(value: any): boolean`: Returns false for null, undefined, blank strings, and empty arrays. All other values — including 0, false, and non-empty objects — are considered present. `import isRequired from 'meticulous-ui/utils/isRequired';`
+- `minLength(value: string, n: number): boolean`: Returns true if value.length ≥ n. Non-string values always return false. Does not trim — whitespace counts toward length. `import minLength from 'meticulous-ui/utils/minLength';`
+- `maxLength(value: string, n: number): boolean`: Returns true if value.length ≤ n. Non-string values always return false. Useful for enforcing character caps on text inputs. `import maxLength from 'meticulous-ui/utils/maxLength';`
+- `isMobile(): boolean`: Returns true when the browser's User-Agent matches any known mobile platform (Android, iOS, BlackBerry, Opera Mini, etc.). Useful for conditionally rendering mobile-specific UI. `import isMobile from 'meticulous-ui/utils/isMobile';`
+- `isIOS(): boolean`: Returns true on iPhone, iPad, and iPod. Also handles iPadOS 13+ which reports as MacIntel with touch points — a quirk Apple introduced when iPads gained desktop-class Safari. `import isIOS from 'meticulous-ui/utils/isIOS';`
+- `isAndroid(): boolean`: Returns true when the User-Agent string contains Android. Covers Chrome for Android, Samsung Browser, and all standard Android WebViews. `import isAndroid from 'meticulous-ui/utils/isAndroid';`
+- `isSafari(): boolean`: Returns true only for genuine Safari. Chrome and Android browsers also include Safari in their UA strings — this regex excludes them by requiring the absence of Chrome and Android. `import isSafari from 'meticulous-ui/utils/isSafari';`
+- `isDarkMode(): boolean`: Returns true when the OS/browser is set to dark color scheme, using the prefers-color-scheme media query. The live badge below reacts in real time — toggle your OS theme to see it update. `import isDarkMode from 'meticulous-ui/utils/isDarkMode';`
+- `isOnline(): boolean`: Returns navigator.onLine. The live badge below listens to the browser's online and offline events and updates automatically — disconnect your network to see it flip. `import isOnline from 'meticulous-ui/utils/isOnline';`
+- `copyToClipboard(text: string): Promise<void>`: Copies text to the clipboard using the async navigator.clipboard API when available, falling back to document.execCommand('copy') for older browsers. `import copyToClipboard from 'meticulous-ui/utils/copyToClipboard';`
+- `downloadFile(url: string, filename?: string): void`: Triggers a file download by creating a temporary &lt;a&gt; element with the download attribute. filename is optional — when omitted it is inferred from the URL path. `import downloadFile from 'meticulous-ui/utils/downloadFile';`
+- `fileToBase64(file: File): Promise<string>`: Reads a File object via the browser FileReader API and resolves with a base64-encoded data: URL. Works with any file type — images, PDFs, text, etc. The returned string can be fed directly into recognizeImageContent or an &lt;img src&gt;. `import fileToBase64 from 'meticulous-ui/utils/fileToBase64';`
+- `recognizeImageContent( base64Image: string, lang?: string ): Promise<RecognizeImageResult>`: Runs OCR on a base64 image in all browsers with no npm dependency. Powered by Tesseract.js loaded on demand from a CDN (fetched once on first use, then browser-cached). Preprocesses the image (grayscale + 2× upscale + contrast boost) before recognition. Returns the detected text, a confidence score (0–100), the primary detectedLanguage, a structured fields object with extracted key-value pairs, and rawJson with full word-level bounding-box metadata. Use BCP-47 multi-language hints like en+hi for mixed content. `import recognizeImageContent from 'meticulous-ui/utils/getImageContentAsJson';`
+- `getJsonContentAsQr( json: unknown, options?: JsonQrOptions ): Promise<JsonQrResult>`:  Encodes a JSON-serialisable value into a QR code and returns a PNG data URL.  Powered by the `qrcode` package loaded on demand from esm.sh. Requires a browser Canvas API.  `import getJsonContentAsQr from 'meticulous-ui/utils/getJsonContentAsQr';`
+- `getQrAsJsonContent(source: QrSource): Promise<QrJsonResult>`:  Decodes a QR code image back to the JSON object that was originally encoded.  Tries three decoders in priority order: 1. Native `BarcodeDetector` API (Chrome 83+, Edge 83+, Safari 17.4+) 2. `@zxing/library` — pure-JS ZXing port, loaded on demand from esm.sh 3. `jsQR` — pure-JS fallback, loaded on demand from esm.sh  `import getQrAsJsonContent from 'meticulous-ui/utils/getQrAsJsonContent';`
+- `openInNewTab(url: string): void`: Opens a URL in a new browser tab with noopener,noreferrer set to prevent the new page from accessing window.opener — a simple security best practice for external links. `import openInNewTab from 'meticulous-ui/utils/openInNewTab';`
+- `getScreenSize(): { width: number; height: number; deviceWidth: number; deviceHeight: number; pixelRatio: number; }`: Returns an object with the current viewport dimensions, physical screen dimensions, and device pixel ratio. The live table below updates as you resize the window. `import getScreenSize from 'meticulous-ui/utils/getScreenSize';`
+- `getQueryParams(): Record<string, string>`: Parses window.location.search with URLSearchParams and returns all query parameters as a plain object. Returns an empty object when there are no params. `import getQueryParams from 'meticulous-ui/utils/getQueryParams';`
+- `setQueryParam(key: string, value: string): void`: Adds or updates a single query parameter using history.pushState — no page reload. Existing params are preserved; only the specified key is changed. `import setQueryParam from 'meticulous-ui/utils/setQueryParam';`
+- `removeQueryParam(key: string): void`: Deletes a single query parameter from the URL via history.pushState without reloading the page. All other params are kept intact. No-op when the key doesn't exist. `import removeQueryParam from 'meticulous-ui/utils/removeQueryParam';`
+- `buildURL(path: string, params?: Record<string, any>): string`: Constructs an absolute URL from a path and an optional params object, using URL and URLSearchParams. Values are properly encoded — no manual string concatenation needed. `import buildURL from 'meticulous-ui/utils/buildURL';`
+- `redirectTo(path: string): void`: Sets window.location.href to trigger a full navigation to path. Use for hard redirects after logout, auth guards, or external URLs. For in-app navigation without a reload, prefer your router's navigate(). `import redirectTo from 'meticulous-ui/utils/redirectTo';`
+- `getCurrentPath(): string`: Returns window.location.pathname — the URL path without origin, query string, or hash. Useful for conditional rendering and analytics without pulling in a full router. `import getCurrentPath from 'meticulous-ui/utils/getCurrentPath';`
+- `isActiveRoute(path: string): boolean`: Returns true when window.location.pathname exactly matches path. Useful for highlighting active nav items without a router dependency. `import isActiveRoute from 'meticulous-ui/utils/isActiveRoute';`
+- `setLocalStorage(key: string, value: any): void`: Serializes value with JSON.stringify and writes it to localStorage. Silently catches quota or private-browsing errors so it never throws in the calling code. `import setLocalStorage from 'meticulous-ui/utils/setLocalStorage';`
+- `getLocalStorage<T = any>(key: string): T | null`: Reads a value from localStorage and deserializes it with JSON.parse. Returns null if the key doesn't exist or parsing fails, so callers never need to handle exceptions. `import getLocalStorage from 'meticulous-ui/utils/getLocalStorage';`
+- `removeLocalStorage(key: string): void`: Removes a single key from localStorage. No-op if the key doesn't exist — safe to call without checking first. `import removeLocalStorage from 'meticulous-ui/utils/removeLocalStorage';`
+- `setSessionStorage(key: string, value: any): void`: Same as setLocalStorage but scoped to sessionStorage — data is cleared automatically when the browser tab is closed. Ideal for transient UI state like wizard steps, scroll position, or draft form data. `import setSessionStorage from 'meticulous-ui/utils/setSessionStorage';`
+- `getSessionStorage<T = any>(key: string): T | null`: Reads and deserializes a value from sessionStorage. Returns null if the key is missing or the stored value can't be parsed. Data is automatically discarded when the tab closes. `import getSessionStorage from 'meticulous-ui/utils/getSessionStorage';`
+- `clearStorage(): void`: Calls localStorage.clear() and sessionStorage.clear() in one shot, removing every key from both stores. Use for logout flows or resetting app state. `import clearStorage from 'meticulous-ui/utils/clearStorage';`
+- `debounce<T extends (...args: any[]) => any>(fn: T, delay: number): T`: Delays invoking fn until delay ms have elapsed since the last call. Type in the field below — keystrokes fire immediately but the search only executes 500 ms after you stop typing. `import debounce from 'meticulous-ui/utils/debounce';`
+- `throttle<T extends (...args: any[]) => any>(fn: T, delay: number): T`: Ensures fn is called at most once per delay ms, regardless of how often the returned function is invoked. Click the button rapidly — it fires every time but the throttled handler runs at most once per second. `import throttle from 'meticulous-ui/utils/throttle';`
+- `memoize<T extends (...args: any[]) => any>(fn: T): T`: Wraps a pure function with a Map cache keyed by serialized arguments. Repeated calls with the same arguments return instantly from cache instead of re-computing. Run fib(n) with and without memoization to see the difference. `import memoize from 'meticulous-ui/utils/memoize';`
+- `lazyLoadComponent( importFn: () => Promise<{ default: React.ComponentType<any> }> ): React.LazyExoticComponent<React.ComponentType<any>>`: Wraps React.lazy for code-split components. The import function is called only when the component is first rendered, keeping the initial bundle lean. Pair with <Suspense> to show a fallback while loading. `import lazyLoadComponent from 'meticulous-ui/utils/lazyLoadComponent';`
+- `requestIdleTask(fn: () => void): void`: Schedules fn to run during the browser's idle period via requestIdleCallback, with a setTimeout(fn, 1) fallback for Safari. Ideal for non-critical work like analytics, prefetching, or cache warming that shouldn't block the main thread. `import requestIdleTask from 'meticulous-ui/utils/requestIdleTask';`
+- `rafThrottle<T extends (...args: any[]) => any>(fn: T): T`: Throttles fn to once per animation frame using requestAnimationFrame. Subsequent calls within the same frame are dropped, ensuring smooth 60 fps updates for scroll/mouse handlers without visual jank. `import rafThrottle from 'meticulous-ui/utils/rafThrottle';`
+- `scrollToTop(behavior?: ScrollBehavior): void`: Calls window.scrollTo({ top: 0, behavior }). Defaults to &apos;smooth&apos; for an animated scroll — pass &apos;instant&apos; to jump without animation. `import scrollToTop from 'meticulous-ui/utils/scrollToTop';`
+- `scrollToElement(id: string, behavior?: ScrollBehavior): void`: Finds a DOM element by id and calls scrollIntoView. Silently no-ops if the element doesn't exist — safe to call before the DOM is fully rendered. `import scrollToElement from 'meticulous-ui/utils/scrollToElement';`
+- `lockBodyScroll(): void`: Sets document.body.style.overflow = &apos;hidden&apos; to prevent page scrolling — typically used when a modal or drawer is open. Call unlockBodyScroll() to restore. `import lockBodyScroll from 'meticulous-ui/utils/lockBodyScroll';`
+- `unlockBodyScroll(): void`: Clears the overflow style on document.body set by lockBodyScroll, restoring the page to its natural scroll behaviour. Typically called in a modal&apos;s cleanup or onClose handler. `import unlockBodyScroll from 'meticulous-ui/utils/unlockBodyScroll';`
+- `toggleFullscreen(element?: HTMLElement): void`: Enters fullscreen on the given element via requestFullscreen, or exits if already fullscreen via document.exitFullscreen. Defaults to the entire document. Optional chaining makes it safe in environments where the API isn&apos;t available. `import toggleFullscreen from 'meticulous-ui/utils/toggleFullscreen';`
+- `focusElement(ref: HTMLElement | React.RefObject<HTMLElement>): void`: Calls .focus() on a React ref or a raw DOM element. Accepts both ref.current objects and direct element references — null-safe, so it won&apos;t throw if the ref isn&apos;t yet attached. `import focusElement from 'meticulous-ui/utils/focusElement';`
+- `detectOutsideClick( ref: HTMLElement | React.RefObject<HTMLElement>, callback: (e: MouseEvent) => void ): () => void`: Attaches a mousedown listener to document and calls callback whenever a click lands outside the referenced element. Returns a cleanup function to remove the listener — call it in useEffect&apos;s return. `import detectOutsideClick from 'meticulous-ui/utils/detectOutsideClick';`
+- `measureElement( ref: HTMLElement | React.RefObject<HTMLElement | null> ): DOMRect | null`: Returns getBoundingClientRect() for a React ref or raw element — giving you width, height, top, left, right and bottom relative to the viewport. Returns null if the ref isn&apos;t attached. `import measureElement from 'meticulous-ui/utils/measureElement';`
+- `announceToScreenReader( msg: string, politeness?: 'polite' | 'assertive' ): void`: Injects a visually hidden aria-live region into the DOM, sets its text, then removes it after 1 s. Screen readers announce the message without disrupting visual layout. Pass &apos;assertive&apos; for urgent alerts that interrupt the reader immediately. `import announceToScreenReader from 'meticulous-ui/utils/announceToScreenReader';`
+- `trapFocus(element: HTMLElement | React.RefObject<HTMLElement>): () => void`: Listens for Tab / Shift+Tab inside an element and wraps focus back to the first or last focusable child, preventing keyboard focus from escaping a modal or dialog. Returns a cleanup function to remove the listener. `import trapFocus from 'meticulous-ui/utils/trapFocus';`
+- `generateAriaId(prefix?: string): string`: Returns a unique, incrementing ID string like aria-1, aria-2 — useful for wiring aria-labelledby, aria-describedby, and htmlFor pairs without collisions. Accepts an optional prefix to group related IDs semantically. `import generateAriaId from 'meticulous-ui/utils/generateAriaId';`
+- `handleKeyboardNavigation<T>( items: T[], currentIndex: number, options?: { onSelect?: (index: number, item: T) => void; loop?: boolean; orientation?: 'vertical' | 'horizontal'; } ): (e: KeyboardEvent) => void`: Returns a keydown handler that moves selection through an items array using arrow keys, Home, and End. Supports both vertical (↑↓) and horizontal (←→) orientations and optional focus looping. Calls options.onSelect(newIndex, item) when the index changes. `import handleKeyboardNavigation from 'meticulous-ui/utils/handleKeyboardNavigation';`
+- `logError(error: any, context?: Record<string, any>): void`: Logs an error to console.error with a consistent [logError] prefix. Accepts an Error object or a plain string, and an optional context object (URL, component name, status code, etc.) to aid debugging. `import logError from 'meticulous-ui/utils/logError';`
+- `captureException( error: any, context?: Record<string, any> ): Record<string, any>`: Normalises an Error object or plain string into a structured entry with message, stack, timestamp, and any extra context fields. Routes to window.__captureException when available (e.g. Sentry, Bugsnag) — otherwise logs to console. Returns the full entry. `import captureException from 'meticulous-ui/utils/captureException';`
+- `safeJSONParse<T = any>(str: string, fallback?: T): T`: Wraps JSON.parse in a try/catch. Returns the parsed value on success, or fallback (default null) if the string is invalid JSON — no uncaught exceptions. `import safeJSONParse from 'meticulous-ui/utils/safeJSONParse';`
+- `safeJSONStringify(obj: any, fallback?: string, space?: number): string`: Wraps JSON.stringify in a try/catch. Returns the JSON string on success, or fallback (default empty string) if serialisation fails — most commonly because of circular references or non-serialisable values like BigInt. `import safeJSONStringify from 'meticulous-ui/utils/safeJSONStringify';`
+- `fallback<T>(value: T, defaultValue: T): T`: Returns value when it is not null, undefined, or an empty string — otherwise returns defaultValue. Unlike ??, it also guards against empty strings; unlike ||, it preserves 0 and false. `import fallback from 'meticulous-ui/utils/fallback';`
+- `isAuthenticated(key?: string): boolean`: Returns true when a token exists in localStorage and, if it is a JWT, its exp claim has not yet passed. Returns false when the token is missing or expired. `import isAuthenticated from 'meticulous-ui/utils/isAuthenticated';`
+- `getToken(key?: string): string | null`: Read an auth token from localStorage. `import getToken from 'meticulous-ui/utils/getToken';`
+- `setToken(token: string, key?: string): void`: Persist an auth token to localStorage. `import setToken from 'meticulous-ui/utils/setToken';`
+- `removeToken(key?: string): void`: Remove the auth token from localStorage. `import removeToken from 'meticulous-ui/utils/removeToken';`
+- `decodeJWT(token: string): Record<string, any> | null`: Splits the token on ., base64-decodes the payload segment, and returns the parsed object. Returns null for any malformed input — it does not verify the signature. `import decodeJWT from 'meticulous-ui/utils/decodeJWT';`
+- `hasPermission(role: string, key?: string): boolean`: Decodes the stored JWT and checks whether the roles (or role ) claim contains the requested role. Returns false if no token is present, the token is invalid, or the role is not in the claim. `import hasPermission from 'meticulous-ui/utils/hasPermission';`
+- `isFeatureEnabled(flag: string, key?: string): boolean`: Reads a JSON map stored under key in localStorage and returns true only when the named flag is explicitly set to true. Safe against missing keys, malformed JSON, and SSR — always returns false on any error. `import isFeatureEnabled from 'meticulous-ui/utils/isFeatureEnabled';`
+- `getVariant(testName: string, key?: string): string | null`: Reads a JSON map stored under key in localStorage and returns the variant string assigned to testName, or null when the test has no assignment. Typically the variant is set server-side or by an A/B platform SDK on first load. `import getVariant from 'meticulous-ui/utils/getVariant';`
+- `retry<T>(fn: () => Promise<T>, attempts?: number): Promise<T>`: Calls fn up to attempts times until it resolves. If every attempt throws, the last error is re-thrown. Useful for flaky network requests or transient failures. `import retry from 'meticulous-ui/utils/retry';`
+- `sleep(ms: number): Promise<void>`: Returns a Promise that resolves after ms milliseconds. Use with await to pause async execution — ideal for rate limiting, animations, or simulating network delays in tests. `import sleep from 'meticulous-ui/utils/sleep';`
+- `withTimeout<T>(promise: Promise<T>, ms: number): Promise<T>`: Races a promise against a timer. If the timer fires first, the returned promise rejects with a Timed out after Xms error. Set the task duration longer than the timeout to trigger the failure path. `import withTimeout from 'meticulous-ui/utils/withTimeout';`
+- `parallel<T>(promises: Promise<T>[]): Promise<T[]>`: Runs all promises concurrently via Promise.all and resolves with an array of results in the same order. Total time equals the slowest task, not the sum of all tasks. `import parallel from 'meticulous-ui/utils/parallel';`
+- `sequential<T>(tasks: (() => Promise<T>)[]): Promise<T[]>`: Runs an array of async task functions one after another, waiting for each to resolve before starting the next. Useful when order matters — e.g. validate → save → notify. `import sequential from 'meticulous-ui/utils/sequential';`
+- `safeAsync<T extends (...args: any[]) => Promise<any>>( fn: T ): (...args: Parameters<T>) => Promise<[Error, null] | [null, Awaited<ReturnType<T>>]>`: Wraps an async function so it always resolves — never throws. Returns a [error, result] tuple: on success, error is null; on failure, result is null. Eliminates scattered try/catch blocks. `import safeAsync from 'meticulous-ui/utils/safeAsync';`
+- `cancelablePromise<T>(promise: Promise<T>): { promise: Promise<T>; cancel: () => void; }`: Wraps a promise with a cancellation flag. Calling cancel() causes the wrapper promise to reject with &#123; canceled: true &#125; instead of resolving. Useful for aborting in-flight requests on component unmount. `import cancelablePromise from 'meticulous-ui/utils/cancelablePromise';`
+- `fuzzySearch<T>(data: T[], query: string): T[]`: Filters an array of strings or objects by fuzzy-matching query. Each character in query must appear in order somewhere in the target string. Case-insensitive. For objects, all string-valued fields are searched. `import fuzzySearch from 'meticulous-ui/utils/fuzzySearch';`
+- `filterByKey<T extends Record<string, any>>( data: T[], key: string, value: any ): T[]`: Returns items from data where item[key] === value. Uses strict equality so types must match. `import filterByKey from 'meticulous-ui/utils/filterByKey';`
+- `multiSort<T extends Record<string, any>>( data: T[], config: { key: string | ((item: T) => any); order?: 'asc' | 'desc' }[] ): T[]`: Sorts an array by multiple keys in priority order. Each config entry specifies a key (string or function) and an optional order ( 'asc' or 'desc', defaulting to 'asc'). The original array is not mutated. `import multiSort from 'meticulous-ui/utils/multiSort';`
+- `paginate<T>( data: T[], page: number, limit: number ): { data: T[]; total: number; page: number; limit: number; totalPages: number }`: Slices data for the given 1-indexed page and limit. Returns the page slice alongside pagination metadata: total, totalPages, page, and limit. `import paginate from 'meticulous-ui/utils/paginate';`
+- `fadeIn(element: HTMLElement, duration?: number): void`: Fades an element in by transitioning its opacity from 0 to 1. Sets display to '' before animating so hidden elements reappear correctly. `import fadeIn from 'meticulous-ui/utils/fadeIn';`
+- `fadeOut(element: HTMLElement, duration?: number): void`: Fades an element out by transitioning its opacity to 0, then sets display: none after the transition completes so it no longer occupies layout space. `import fadeOut from 'meticulous-ui/utils/fadeOut';`
+- `smoothScroll(target: number | string | Element, duration?: number): void`: Animates window.scrollY to a target using a cubic ease-out curve. target can be a pixel offset, an Element, or a CSS selector string. The original scrollIntoView smooth mode is not supported in all browsers — this util fills that gap. `import smoothScroll from 'meticulous-ui/utils/smoothScroll';`
+- `waitForTransitionEnd( element: HTMLElement, property?: string ): Promise<TransitionEvent>`: Returns a Promise that resolves when the element's transitionend event fires. Pass an optional property name (e.g. 'opacity') to wait only for that specific CSS property to finish transitioning. `import waitForTransitionEnd from 'meticulous-ui/utils/waitForTransitionEnd';`
+- `trackEvent( name: string, payload?: Record<string, any> ): Record<string, any>`: Records an analytics event with a name, payload, and ISO timestamp. Delegates to window.__analytics.track when available — otherwise logs to the console. Returns the full event object so callers can inspect or forward it. `import trackEvent from 'meticulous-ui/utils/trackEvent';`
+- `trackPageView(path: string): Record<string, any>`: Records a page view with the given path, the current document.referrer, and an ISO timestamp. Delegates to window.__analytics.page when available. Use inside a router's navigation listener for SPA page tracking. `import trackPageView from 'meticulous-ui/utils/trackPageView';`
+- `measurePerformance(metric: string): Record<string, any>`: Reads a named entry from the browser's PerformanceObserver timeline and returns its duration and startTime. Reports to window.__performanceReporter when wired up — otherwise logs to console. Use alongside performance.mark and performance.measure. `import measurePerformance from 'meticulous-ui/utils/measurePerformance';`
+- `featureGate(flag: string): boolean`: Returns true when the named flag is truthy in window.__featureFlags. Wire up your feature-flag provider (LaunchDarkly, GrowthBook, etc.) once and all calls resolve automatically. Falls back to false when no flags registry is present. `import featureGate from 'meticulous-ui/utils/featureGate';`
+- `permissionGuard(role: string, currentRoles?: string[]): boolean`: Returns true when role is present in window.__userRoles (set by your auth provider) or in the optional currentRoles array passed directly. Use it to conditionally render UI or gate route access without reaching for a full RBAC library. `import permissionGuard from 'meticulous-ui/utils/permissionGuard';`
+- `auditLog( action: string, metadata?: Record<string, any> ): Record<string, any>`: Records a compliance-grade audit entry with the action, metadata, ISO timestamp, and the current user from window.__currentUser. Routes to window.__auditLogger when present (e.g. your backend sink), otherwise logs to console. Returns the full entry. `import auditLog from 'meticulous-ui/utils/auditLog';`
+- `logInfo( message: string, context?: Record<string, any> ): Record<string, any>`: Emits a structured info-level log with a message, optional context fields, and an ISO timestamp. Routes to window.__logger.info when available — making it straightforward to swap in any structured logging backend (Datadog, Pino, etc.) without touching call sites. `import logInfo from 'meticulous-ui/utils/logInfo';`
+- `logWarn( message: string, context?: Record<string, any> ): Record<string, any>`: Same shape as logInfo but emits at warn level. Use it for non-fatal anomalies — slow queries, deprecated API usage, rate-limit proximity — that need visibility without triggering error alerting pipelines. `import logWarn from 'meticulous-ui/utils/logWarn';`
+- `once<T extends (...args: any[]) => any>(fn: T): T`: Returns a wrapper that calls fn at most once. Every subsequent call returns the cached result without calling fn again. Useful for one-time initialisation, SDK setup, or event binding that must not repeat. `import once from 'meticulous-ui/utils/once';`
+- `noop(): void`: A function that does nothing and returns undefined. Use it as a safe default for optional callback props, stub handlers in tests, or any place that needs a callable but should have no effect. `import noop from 'meticulous-ui/utils/noop';`
+- `identity<T>(x: T): T`: Returns its argument unchanged. Useful as a default transform, a no-op mapper in pipelines, or a placeholder where a function is required but no transformation is needed. `import identity from 'meticulous-ui/utils/identity';`
+- `pipe<T>(...fns: ((arg: T) => T)[]): (val: T) => T`: Creates a left-to-right function pipeline. The output of each function is passed as input to the next. The opposite of compose — reads in the same order functions execute. `import pipe from 'meticulous-ui/utils/pipe';`
+- `singleton<T>(factory: () => T): () => T`: Wraps a factory function so it is called at most once. Every subsequent call to the returned getter returns the same cached instance without re-invoking the factory. Useful for shared resources like database connections, event buses, or config objects. `import singleton from 'meticulous-ui/utils/singleton';`
+- `createPubSub(): { subscribe: (event: string, handler: (...args: any[]) => void) => () => void; publish: (event: string, ...args: any[]) => void; }`: Creates an isolated publish-subscribe event bus. subscribe(event, handler) registers a listener and returns an unsubscribe function. publish(event, ...args) calls all listeners for that event. `import createPubSub from 'meticulous-ui/utils/createPubSub';`
+- `deepFreeze<T extends Record<string, any>>(obj: T): T`: Recursively freezes an object and all of its nested plain-object values using Object.freeze. Any attempt to mutate a frozen object throws a TypeError in strict mode and silently fails otherwise. Returns the same object reference. `import deepFreeze from 'meticulous-ui/utils/deepFreeze';`
+- `themeToCss(theme: Partial<Theme>): string`: Turns a theme object into CSS custom property declarations. `import { themeToCss } from 'meticulous-ui/tokens';`
+
+# React helpers
+
+- `createContextHook<T>(defaultValue?: T): [React.Provider<T>, () => T]`: Creates a React context and returns a co-located Provider and a typed useContext hook. The hook throws a descriptive error when consumed outside its Provider, making missing-provider bugs immediately obvious. `import createContextHook from 'meticulous-ui/reactUtils/createContextHook';`
+- `composeProviders( ...providers: React.ComponentType<{ children: React.ReactNode }>[] ): React.FC<{ children: React.ReactNode }>`: Takes multiple provider components and returns a single wrapper that nests them right-to-left. Eliminates the "provider pyramid of doom" — a deeply nested tree of context wrappers at your app's root — without introducing a third-party dependency. `import composeProviders from 'meticulous-ui/reactUtils/composeProviders';`
+- `lazyImport< T extends Record<K, React.ComponentType<any>>, K extends keyof T, >(factory: () => Promise<T>, name: K): Record<K, React.LazyExoticComponent<T[K]>>`: Lazily imports a named export from a module. React's built-in lazy() only works with default exports — lazyImport bridges that gap by wrapping the named export as a default. Returns an object keyed by name for clean destructuring. `import lazyImport from 'meticulous-ui/reactUtils/lazyImport';`
+- `withErrorBoundary<P extends object>( Component: React.ComponentType<P>, FallbackComponent: React.ComponentType<{ error: Error | null }> ): React.FC<P>`: Higher-order component that wraps Component in a class-based error boundary. When a render error is thrown, FallbackComponent is rendered instead and receives the caught error as a prop. `import withErrorBoundary from 'meticulous-ui/reactUtils/withErrorBoundary';`
+- `withSuspense<P extends object>( Component: React.ComponentType<P>, fallback?: React.ReactNode ): React.FC<P>`: Higher-order component that wraps Component in a <Suspense> boundary. The fallback is rendered while the component suspends — useful for co-locating loading UI with the component that needs it rather than placing Suspense manually at every call site. `import withSuspense from 'meticulous-ui/reactUtils/withSuspense';`
+- `memoCompare<P extends object>( Component: React.ComponentType<P>, compare: (prevProps: Readonly<P>, nextProps: Readonly<P>) => boolean ): React.MemoExoticComponent<React.ComponentType<P>>`: A typed wrapper around React.memo with a custom comparison function. When compare returns true the component is not re-rendered. Cleaner than inlining React.memo(Comp, fn) at every definition site. `import memoCompare from 'meticulous-ui/reactUtils/memoCompare';`
+- `createPortalNode(tagName?: keyof HTMLElementTagNameMap): HTMLElement`: Creates a new DOM element with the given tagName (default 'div'), appends it to document.body, and returns it. Use it as the container argument for ReactDOM.createPortal to render modals, toasts, or tooltips outside the normal component tree. `import createPortalNode from 'meticulous-ui/reactUtils/createPortalNode';`
+
+# Tokens
+
+`import { breakpoints, darkTheme, lightTheme, media, motion, radii, shadows, spacing, themeVars, typography, zIndex } from 'meticulous-ui/tokens';`
+
+## breakpoints
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `breakpoints.xs` | `0` | responsive breakpoint in pixels, use through media.up / media.down |
+| `breakpoints.sm` | `640` | responsive breakpoint in pixels, use through media.up / media.down |
+| `breakpoints.md` | `768` | responsive breakpoint in pixels, use through media.up / media.down |
+| `breakpoints.lg` | `1024` | responsive breakpoint in pixels, use through media.up / media.down |
+| `breakpoints.xl` | `1280` | responsive breakpoint in pixels, use through media.up / media.down |
+| `breakpoints.2xl` | `1536` | responsive breakpoint in pixels, use through media.up / media.down |
+
+## darkTheme
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `darkTheme.background` | `#121212` | dark mode value |
+| `darkTheme.surface` | `#212121` | dark mode value |
+| `darkTheme.surfaceMuted` | `#424242` | dark mode value |
+| `darkTheme.surfaceInverse` | `#EEEEEE` | dark mode value |
+| `darkTheme.textPrimary` | `#F5F5F5` | dark mode value |
+| `darkTheme.textSecondary` | `#BDBDBD` | dark mode value |
+| `darkTheme.textDisabled` | `#757575` | dark mode value |
+| `darkTheme.textInverse` | `#212121` | dark mode value |
+| `darkTheme.border` | `#616161` | dark mode value |
+| `darkTheme.borderStrong` | `#9E9E9E` | dark mode value |
+| `darkTheme.primary` | `#90CAF9` | dark mode value |
+| `darkTheme.primaryHover` | `color-mix(in srgb, var(--meticulous-primary) 88%, white)` | dark mode value |
+| `darkTheme.primaryActive` | `color-mix(in srgb, var(--meticulous-primary) 76%, white)` | dark mode value |
+| `darkTheme.onPrimary` | `#212121` | dark mode value |
+| `darkTheme.danger` | `#EF9A9A` | dark mode value |
+| `darkTheme.success` | `#81C784` | dark mode value |
+| `darkTheme.warning` | `#FFD54F` | dark mode value |
+| `darkTheme.info` | `#4FC3F7` | dark mode value |
+| `darkTheme.focusRing` | `#90CAF9` | dark mode value |
+| `darkTheme.overlay` | `rgba(0, 0, 0, 0.7)` | dark mode value |
+
+## lightTheme
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `lightTheme.background` | `#FAFAFA` | light mode value |
+| `lightTheme.surface` | `#FFFFFF` | light mode value |
+| `lightTheme.surfaceMuted` | `#F5F5F5` | light mode value |
+| `lightTheme.surfaceInverse` | `#212121` | light mode value |
+| `lightTheme.textPrimary` | `#212121` | light mode value |
+| `lightTheme.textSecondary` | `#616161` | light mode value |
+| `lightTheme.textDisabled` | `#9E9E9E` | light mode value |
+| `lightTheme.textInverse` | `#FAFAFA` | light mode value |
+| `lightTheme.border` | `#E0E0E0` | light mode value |
+| `lightTheme.borderStrong` | `#757575` | light mode value |
+| `lightTheme.primary` | `#1565C0` | light mode value |
+| `lightTheme.primaryHover` | `color-mix(in srgb, var(--meticulous-primary, #1565C0) 88%, black)` | light mode value |
+| `lightTheme.primaryActive` | `color-mix(in srgb, var(--meticulous-primary, #1565C0) 76%, black)` | light mode value |
+| `lightTheme.onPrimary` | `#FFFFFF` | light mode value |
+| `lightTheme.danger` | `#D32F2F` | light mode value |
+| `lightTheme.success` | `#2E7D32` | light mode value |
+| `lightTheme.warning` | `#BF360C` | light mode value |
+| `lightTheme.info` | `#01579B` | light mode value |
+| `lightTheme.focusRing` | `#1565C0` | light mode value |
+| `lightTheme.overlay` | `rgba(0, 0, 0, 0.5)` | light mode value |
+
+## media
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `media.up` | `(value) => string` | styles from a breakpoint upwards |
+| `media.down` | `(value) => string` | styles below a breakpoint |
+| `media.between` | `(min, max) => string` | styles between two breakpoints |
+
+## motion
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `motion.duration.fast` | `0.15s` | transition and animation duration |
+| `motion.duration.normal` | `0.22s` | transition and animation duration |
+| `motion.duration.slow` | `0.3s` | transition and animation duration |
+| `motion.easing.standard` | `ease` | transition timing function |
+| `motion.easing.decelerate` | `cubic-bezier(0, 0, 0.2, 1)` | transition timing function |
+| `motion.easing.accelerate` | `cubic-bezier(0.4, 0, 1, 1)` | transition timing function |
+| `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | transition timing function |
+
+## radii
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `radii.none` | `0` | border-radius, rounded corners |
+| `radii.sm` | `0.4rem` | subtle rounding for tags and small elements |
+| `radii.md` | `0.8rem` | inputs and small cards |
+| `radii.lg` | `1.2rem` | cards and panels |
+| `radii.xl` | `1.6rem` | modals and large surfaces |
+| `radii.full` | `999.9rem` | pills, badges, avatars, circles |
+
+## shadows
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `shadows.none` | `none` | box-shadow, elevation |
+| `shadows.xs` | `0 0.1rem 0.2rem rgba(0, 0, 0, 0.06)` | barely raised |
+| `shadows.sm` | `0 0.1rem 0.4rem rgba(0, 0, 0, 0.1)` | resting card |
+| `shadows.md` | `0 0.4rem 1.2rem rgba(0, 0, 0, 0.12)` | hovered card, dropdown menu |
+| `shadows.lg` | `0 0.8rem 2.4rem rgba(0, 0, 0, 0.14)` | popover |
+| `shadows.xl` | `0 1.6rem 4rem rgba(0, 0, 0, 0.18)` | modal dialog |
+| `shadows.2xl` | `0 2.4rem 6.4rem rgba(0, 0, 0, 0.24)` | highest elevation |
+
+## spacing
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `spacing.none` | `0` | padding, margin and gap |
+| `spacing.xs` | `0.4rem` | tight gap between an icon and its text |
+| `spacing.sm` | `0.8rem` | compact gap or padding inside small controls |
+| `spacing.md` | `1.2rem` | default gap between related items |
+| `spacing.lg` | `1.6rem` | padding inside cards and gap between fields |
+| `spacing.xl` | `2.4rem` | gap between cards, page padding on tablets |
+| `spacing.2xl` | `3.2rem` | gap between page sections |
+| `spacing.3xl` | `4.8rem` | large separation between sections, hero padding |
+
+## themeVars
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `themeVars.background` | `var(--meticulous-background, #FAFAFA)` | page background |
+| `themeVars.surface` | `var(--meticulous-surface, #FFFFFF)` | card, panel and modal background |
+| `themeVars.surfaceMuted` | `var(--meticulous-surface-muted, #F5F5F5)` | subtle background, hovered row, table header |
+| `themeVars.surfaceInverse` | `var(--meticulous-surface-inverse, #212121)` | inverted background, tooltip |
+| `themeVars.textPrimary` | `var(--meticulous-text-primary, #212121)` | main text |
+| `themeVars.textSecondary` | `var(--meticulous-text-secondary, #616161)` | muted text, captions, helper text |
+| `themeVars.textDisabled` | `var(--meticulous-text-disabled, #9E9E9E)` | disabled text |
+| `themeVars.textInverse` | `var(--meticulous-text-inverse, #FAFAFA)` | text on an inverted background |
+| `themeVars.border` | `var(--meticulous-border, #E0E0E0)` | border and divider |
+| `themeVars.borderStrong` | `var(--meticulous-border-strong, #757575)` | emphasised border, input outline |
+| `themeVars.primary` | `var(--meticulous-primary, #1565C0)` | brand accent, links, primary action |
+| `themeVars.primaryHover` | `var(--meticulous-primary-hover, color-mix(in srgb, var(--meticulous-primary, #1565C0) 88%, black))` | hovered primary action |
+| `themeVars.primaryActive` | `var(--meticulous-primary-active, color-mix(in srgb, var(--meticulous-primary, #1565C0) 76%, black))` | pressed primary action |
+| `themeVars.onPrimary` | `var(--meticulous-on-primary, #FFFFFF)` | text or icon on a primary background |
+| `themeVars.danger` | `var(--meticulous-danger, #D32F2F)` | error, destructive action, delete, invalid |
+| `themeVars.success` | `var(--meticulous-success, #2E7D32)` | success, positive change, confirmation |
+| `themeVars.warning` | `var(--meticulous-warning, #BF360C)` | warning, caution, attention |
+| `themeVars.info` | `var(--meticulous-info, #01579B)` | informational message |
+| `themeVars.focusRing` | `var(--meticulous-focus-ring, #1565C0)` | keyboard focus outline |
+| `themeVars.overlay` | `var(--meticulous-overlay, rgba(0, 0, 0, 0.5))` | backdrop behind a modal |
+
+## typography
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `typography.fontFamily.sans` | `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` | font family |
+| `typography.fontFamily.mono` | `ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace` | font family |
+| `typography.fontSize.xs` | `1.2rem` | captions and badges |
+| `typography.fontSize.sm` | `1.4rem` | helper text and labels |
+| `typography.fontSize.md` | `1.6rem` | body text |
+| `typography.fontSize.lg` | `1.8rem` | emphasised body text |
+| `typography.fontSize.xl` | `2rem` | card title |
+| `typography.fontSize.2xl` | `2.4rem` | section heading |
+| `typography.fontSize.3xl` | `3.2rem` | page title |
+| `typography.fontSize.4xl` | `4rem` | hero title, large metric |
+| `typography.fontWeight.regular` | `400` | font weight, bold text |
+| `typography.fontWeight.medium` | `500` | font weight, bold text |
+| `typography.fontWeight.semibold` | `600` | font weight, bold text |
+| `typography.fontWeight.bold` | `700` | font weight, bold text |
+| `typography.lineHeight.tight` | `1.2` | line height |
+| `typography.lineHeight.normal` | `1.5` | line height |
+| `typography.lineHeight.relaxed` | `1.7` | line height |
+| `typography.letterSpacing.tight` | `-0.01em` | letter spacing |
+| `typography.letterSpacing.normal` | `0` | letter spacing |
+| `typography.letterSpacing.wide` | `0.05em` | letter spacing |
+
+## zIndex
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `zIndex.base` | `0` | z-index, stacking order |
+| `zIndex.sticky` | `100` | z-index, stacking order |
+| `zIndex.dropdown` | `1000` | z-index, stacking order |
+| `zIndex.overlay` | `1000` | z-index, stacking order |
+| `zIndex.modal` | `1000` | z-index, stacking order |
+| `zIndex.popover` | `1100` | z-index, stacking order |
+| `zIndex.toast` | `9999` | z-index, stacking order |
+| `zIndex.tooltip` | `10000` | z-index, stacking order |
+
+# Palettes
+
+Import one with `import blue from 'meticulous-ui/colors/blue';`, or pass its name as `theme`.
+
+- amber: m50 #FFF8E1, m100 #FFECB3, m200 #FFE082, m300 #FFD54F, m400 #FFCA28, m500 #FFC107, m600 #FFB300, m700 #FFA000, m800 #FF8F00, m900 #FF6F00, a100 #FFE57F, a200 #FFD740, a400 #FFC400, a700 #FFAB00
+- black: m50 #FAFAFA, m100 #E0E0E0, m200 #BDBDBD, m300 #9E9E9E, m400 #757575, m500 #616161, m600 #424242, m700 #212121, m800 #121212, m900 #000000
+- blue: m50 #E3F2FD, m100 #BBDEFB, m200 #90CAF9, m300 #64B5F6, m400 #42A5F5, m500 #2196F3, m600 #1E88E5, m700 #1976D2, m800 #1565C0, m900 #0D47A1, a100 #82B1FF, a200 #448AFF, a400 #2979FF, a700 #2962FF
+- blueGray: m50 #ECEFF1, m100 #CFD8DC, m200 #B0BEC5, m300 #90A4AE, m400 #78909C, m500 #607D8B, m600 #546E7A, m700 #455A64, m800 #37474F, m900 #263238
+- brown: m50 #EFEBE9, m100 #D7CCC8, m200 #BCAAA4, m300 #A1887F, m400 #8D6E63, m500 #795548, m600 #6D4C41, m700 #5D4037, m800 #4E342E, m900 #3E2723
+- cider: m50 #FFF1E6, m100 #FFD9B8, m200 #FFBF8A, m300 #FFA45C, m400 #FF8C3A, m500 #FF7300, m600 #E06600, m700 #B24D00, m800 #803300, m900 #4D1A00
+- cyan: m50 #E0F7FA, m100 #B2EBF2, m200 #80DEEA, m300 #4DD0E1, m400 #26C6DA, m500 #00BCD4, m600 #00ACC1, m700 #0097A7, m800 #00838F, m900 #006064, a100 #84FFFF, a200 #18FFFF, a400 #00E5FF, a700 #00B8D4
+- deepOrange: m50 #FBE9E7, m100 #FFCCBC, m200 #FFAB91, m300 #FF8A65, m400 #FF7043, m500 #FF5722, m600 #F4511E, m700 #E64A19, m800 #D84315, m900 #BF360C, a100 #FF9E80, a200 #FF6E40, a400 #FF3D00, a700 #DD2C00
+- deepPurple: m50 #EDE7F6, m100 #D1C4E9, m200 #B39DDB, m300 #9575CD, m400 #7E57C2, m500 #673AB7, m600 #5E35B1, m700 #512DA8, m800 #4527A0, m900 #311B92, a100 #B388FF, a200 #7C4DFF, a400 #651FFF, a700 #6200EA
+- green: m50 #E8F5E9, m100 #C8E6C9, m200 #A5D6A7, m300 #81C784, m400 #66BB6A, m500 #4CAF50, m600 #43A047, m700 #388E3C, m800 #2E7D32, m900 #1B5E20, a100 #B9F6CA, a200 #69F0AE, a400 #00E676, a700 #00C853
+- grey: m50 #FAFAFA, m100 #F5F5F5, m200 #EEEEEE, m300 #E0E0E0, m400 #BDBDBD, m500 #9E9E9E, m600 #757575, m700 #616161, m800 #424242, m900 #212121
+- indigo: m50 #E8EAF6, m100 #C5CAE9, m200 #9FA8DA, m300 #7986CB, m400 #5C6BC0, m500 #3F51B5, m600 #3949AB, m700 #303F9F, m800 #283593, m900 #1A237E, a100 #8C9EFF, a200 #536DFE, a400 #3D5AFE, a700 #304FFE
+- lightBlue: m50 #E1F5FE, m100 #B3E5FC, m200 #81D4FA, m300 #4FC3F7, m400 #29B6F6, m500 #03A9F4, m600 #039BE5, m700 #0288D1, m800 #0277BD, m900 #01579B, a100 #80D8FF, a200 #40C4FF, a400 #00B0FF, a700 #0091EA
+- lightGreen: m50 #F1F8E9, m100 #DCEDC8, m200 #C5E1A5, m300 #AED581, m400 #9CCC65, m500 #8BC34A, m600 #7CB342, m700 #689F38, m800 #558B2F, m900 #33691E, a100 #CCFF90, a200 #B2FF59, a400 #76FF03, a700 #64DD17
+- lime: m50 #F9FBE7, m100 #F0F4C3, m200 #E6EE9C, m300 #DCE775, m400 #D4E157, m500 #CDDC39, m600 #C0CA33, m700 #AFB42B, m800 #9E9D24, m900 #827717, a100 #F4FF81, a200 #EEFF41, a400 #C6FF00, a700 #AEEA00
+- orange: m50 #FFF3E0, m100 #FFE0B2, m200 #FFCC80, m300 #FFB74D, m400 #FFA726, m500 #FF9800, m600 #FB8C00, m700 #F57C00, m800 #EF6C00, m900 #E65100, a100 #FFD180, a200 #FFAB40, a400 #FF9100, a700 #FF6D00
+- pink: m50 #FCE4EC, m100 #F8BBD0, m200 #F48FB1, m300 #F06292, m400 #EC407A, m500 #E91E63, m600 #D81B60, m700 #C2185B, m800 #AD1457, m900 #880E4F, a100 #FF80AB, a200 #FF4081, a400 #F50057, a700 #C51162
+- purple: m50 #F3E5F5, m100 #E1BEE7, m200 #CE93D8, m300 #BA68C8, m400 #AB47BC, m500 #9C27B0, m600 #8E24AA, m700 #7B1FA2, m800 #6A1B9A, m900 #4A148C, a100 #EA80FC, a200 #E040FB, a400 #D500F9, a700 #AA00FF
+- red: m50 #FFEBEE, m100 #FFCDD2, m200 #EF9A9A, m300 #E57373, m400 #EF5350, m500 #F44336, m600 #E53935, m700 #D32F2F, m800 #C62828, m900 #B71C1C, a100 #FF8A80, a200 #FF5252, a400 #FF1744, a700 #D50000
+- teal: m50 #E0F2F1, m100 #B2DFDB, m200 #80CBC4, m300 #4DB6AC, m400 #26A69A, m500 #009688, m600 #00897B, m700 #00796B, m800 #00695C, m900 #004D40, a100 #A7FFEB, a200 #64FFDA, a400 #1DE9B6, a700 #00BFA5
+- violet: m50 #F3E8FF, m100 #E1BFFF, m200 #CE96FF, m300 #BA6EFF, m400 #A955FF, m500 #933DFF, m600 #852AFF, m700 #7718FF, m800 #6800E6, m900 #4D00B3, a100 #D1A8FF, a200 #B36CFF, a400 #9400FF, a700 #7A00E6
+- white: #FFFFFF (a plain string)
+- yellow: m50 #FFFDE7, m100 #FFF9C4, m200 #FFF59D, m300 #FFF176, m400 #FFEE58, m500 #FFEB3B, m600 #FDD835, m700 #FBC02D, m800 #F9A825, m900 #F57F17, a100 #FFFF8D, a200 #FFFF00, a400 #FFEA00, a700 #FFD600
+
+# Icons
+
+Import one with `import Search from 'meticulous-ui/components/Icons/Search';`. Props: `size`, `color`.
+
+Add, AddCircle, AddCircleFilled, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BagFilled, BagOutline, BellFilled, BellOffFilled, BellOffOutline, BellOutline, BookmarkFilled, BookmarkOutline, BoxCoveredFilled, BoxCoveredOutline, BoxFilled, BoxOutline, CalendarDays, CalendarLinesPen, CartCheckFilled, CartCheckOutline, CartCrossFilled, CartCrossOutline, CartFilled, CartMinusFilled, CartMinusOutline, CartOutline, CartPlusFilled, CartPlusOutline, Check, CheckDouble, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ClockCircleOutline, ClockSquareOutline, Close, CloseCircleFilled, CloseCircleOutline, CommentBubbleFilled, CommentBubbleOutline, CommentFilled, CommentLineFilled, CommentLineOutline, CommentOutline, ContactDetailsFilled, ContactDetailsOutline, DeliveryTruckFastFilled, DeliveryTruckFastOutline, DeliveryTruckLeftFilled, DeliveryTruckLeftOutline, DeliveryTruckRightFilled, DeliveryTruckRightOutline, DetailsOutline, DiscordConversation, DiscordFilled, DiscordOutline, DoorClosedFilled, DoorClosedOutline, DoorOpenFilled, DoorOpenOutline, DotsHorizontalFilled, DotsHorizontalOutline, DotsVerticalFilled, DotsVerticalOutline, Download, DownloadBoxFilled, DownloadBoxOutline, EditBoxThick, EditBoxThin, EmailFilled, EmailOutline, ExitArrowInOutline, ExitArrowOutOutline, ExitFullScreen, ExitFullScreenThick, EyeClosed, EyeFilled, EyeOutline, FacebookFilled, FacebookMessengerOutline, FacebookOutline, FacebookRoundFilled, Filter, FilterList, FilterThickFilled, FilterThickOutline, FullScreenArrowThick, FullScreenArrowThin, FullScreenExit, FullScreenFilled, FullScreenOutline, HamburgerMenu, HamburgerSpaced, HeartFilled, HeartOutline, Help, HelpCircleFilled, HelpCircleOutline, HomeFilled, HomeOutline, Info, InfoCircleFilled, InfoCircleOutline, InfoSquareFilled, InfoSquareOutline, InstagramOuline, InstagramRoundFilled, KeyFilled, KeyInSquareFilled, KeyInSquareOutline, KeyOutline, KeySideSquareFilled, KeySideSquareOutline, KeySquareFilled, KeySquareOutline, Link, LinkedinFilled, LinkedinOutline, LinkedinRoundFilled, Loading, LocationArrowFilled, LocationArrowOutline, LocationFilled, LocationOutline, LockKeyhole, LockKeyholeOutline, LockKeyholeUnlocked, LockKeyholeUnlockedOutline, MediaPauseCircleFilled, MediaPauseCircleOuline, MediaPauseFilled, MediaPauseOutline, MediaPlayCircleFilled, MediaPlayCircleOutline, MediaPlayFilled, MediaPlayOutline, MediaStopCircleFilled, MediaStopCircleOutline, MediaStopFilled, MediaStopOutline, Minus, MinusCircle, MinusCircleFilled, MoneyBagOutline, MoneyBriefcaseFilled, MoneyBriefcaseOutline, NoEntry, NoEntryFilled, NoEntryOutline, PaymentCardFilled, PaymentCardOutline, PhoneCallingFilled, PhoneCallingOutline, PhoneFilled, PhoneOutline, Pin, PinAddFilled, PinAddOutline, PinCircleFilled, PinCircleOutline, PinFilled, PinOutline, PinSubFilled, PinSubOutline, PinterestFilled, PinterestOutline, ProfileFemaleOutline, ProfileGroupFilled, ProfileMaleFilled, ProfileMaleOutline, RedditFilled, RedditOutline, RedditRoundFilled, RedditRoundOutline, RupeeOutlined, RupeeSign, SaveFilled, SaveOutline, Search, SettingFilled, SettingOutline, ShareAllFilled, ShareAllOutline, ShareBoxOutline, ShareFilled, ShareOutline, ShareThickFilled, ShieldCheckFilled, ShieldCheckOutline, ShieldCrossFilled, ShieldCrossOutline, ShieldFilled, ShieldOutline, ShieldWarningFilled, ShieldWarningOutline, SnapchatFilled, SnapchatOutline, SortBottomToTop, SortHorizontal, SortTopToBottom, SortVertical, StarFilled, StarOutline, TelegramFilled, TelegramOutline, TelegramRoundFilled, ThumbsDownFilled, ThumbsDownOutline, ThumbsUpFilled, ThumbsUpOutline, TiktokBox, TiktokThickFilled, TiktokThinFilled, TrashBigFilled, TrashBigOutline, TrashFilled, TrashLinesFilled, TrashLinesOutline, TrashOutline, Upload, UploadBoxFilled, UploadBoxOutline, VolumeFilled, VolumeMuteFilled, VolumeMuteOutline, VolumeOffFilled, VolumeOffOutline, VolumeOutline, WalletFilled, WalletOutline, Warning, WarningCircleFilled, WarningCircleOutline, WarningSmall, WarningTriangleFilled, WarningTriangleOutline, WhatsappFilled, WhatsappOutline, Youtube, YoutubeFilled, YoutubeRoundFilled
+
+# Compositions
+
+## Toasts triggered from anywhere in a page
+
+State holds the visible toasts. Each toast removes itself in `onExpire`, because ToastContainer does not change the array you give it.
+
+```tsx
+import { useState } from 'react';
+import type { ToastItem, ToastType } from 'meticulous-ui';
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+import Button from 'meticulous-ui/components/Button';
+
+export default function ToastExample() {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const notify = (type: ToastType, title: string, subtitle?: string) => {
+    const id = crypto.randomUUID();
+    const remove = () => setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    // duration is in seconds
+    setToasts((prev) => [...prev, { id, type, title, subtitle, duration: 5, onExpire: remove }]);
+  };
+
+  return (
+    <>
+      <Button onClick={() => notify('success', 'Saved', 'Your changes are live.')}>Save</Button>
+      <ToastContainer toasts={toasts} />
+    </>
+  );
+}
+```
+
+## Confirmation dialog
+
+`useDisclosure` holds the open state. The actions go in `footer`, which Modal aligns to the right.
+
+```tsx
+import Button from 'meticulous-ui/components/Button';
+import Modal from 'meticulous-ui/components/Modal';
+import P from 'meticulous-ui/components/Typography/P';
+import useDisclosure from 'meticulous-ui/hooks/useDisclosure';
+
+export default function DeleteProject({ onDelete = () => {} }: { onDelete?: () => void }) {
+  const { isOpen, open, close } = useDisclosure();
+
+  const confirm = () => {
+    onDelete();
+    close();
+  };
+
+  return (
+    <>
+      <Button theme='red' onClick={open}>
+        Delete
+      </Button>
+      <Modal
+        isOpen={isOpen}
+        onClose={close}
+        title='Delete project?'
+        footer={
+          <>
+            <Button theme='grey' onClick={close}>
+              Cancel
+            </Button>
+            <Button theme='red' onClick={confirm}>
+              Delete
+            </Button>
+          </>
+        }
+      >
+        <P size='1.6rem'>This cannot be undone.</P>
+      </Modal>
+    </>
+  );
+}
+```
+
+## Date field that opens a calendar
+
+DatePicker is an inline calendar, so a Modal hosts it. `showFooter={false}` makes a click choose the date at once. Modal unmounts its content when closed, so DatePicker picks up the current value the next time it opens.
+
+```tsx
+import { useState } from 'react';
+import Button from 'meticulous-ui/components/Button';
+import DatePicker from 'meticulous-ui/components/DatePicker';
+import Modal from 'meticulous-ui/components/Modal';
+import useDisclosure from 'meticulous-ui/hooks/useDisclosure';
+import formatDate from 'meticulous-ui/utils/formatDate';
+
+export default function DateField() {
+  const [date, setDate] = useState<Date | null>(null);
+  const { isOpen, open, close } = useDisclosure();
+
+  return (
+    <>
+      <Button onClick={open} width={20}>
+        {date ? formatDate(date) : 'Choose a date'}
+      </Button>
+      <Modal isOpen={isOpen} onClose={close} title='Choose a date'>
+        <DatePicker
+          value={date}
+          showFooter={false}
+          onChange={(value: Date | null) => {
+            setDate(value);
+            close();
+          }}
+        />
+      </Modal>
+    </>
+  );
+}
+```
+
+## Searchable, sortable, paginated table
+
+Filtering runs on the debounced query, then `paginate` cuts the page. Table sorts only the rows it is given, so with pagination this sorts one page. To sort everything, use `isManualSort` and sort before paginating.
+
+```tsx
+import { useMemo, useState } from 'react';
+import type { TableColumn } from 'meticulous-ui';
+import Grid from 'meticulous-ui/components/Grid';
+import Input from 'meticulous-ui/components/Input/Input';
+import Pagination from 'meticulous-ui/components/Pagination';
+import Table from 'meticulous-ui/components/Table';
+import useDebounce from 'meticulous-ui/hooks/useDebounce';
+import fuzzySearch from 'meticulous-ui/utils/fuzzySearch';
+import paginate from 'meticulous-ui/utils/paginate';
+
+interface Member {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const MEMBERS: Member[] = [
+  { id: 1, name: 'Asha Rao', email: 'asha@example.com' },
+  { id: 2, name: 'Ben Ortiz', email: 'ben@example.com' },
+  { id: 3, name: 'Chen Li', email: 'chen@example.com' },
+];
+
+const COLUMNS: TableColumn<Member>[] = [
+  { key: 'name', header: 'Name', isSortable: true },
+  { key: 'email', header: 'Email' },
+];
+
+export default function MembersTable() {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const search = useDebounce(query, 300);
+
+  const matches = useMemo(() => (search ? fuzzySearch(MEMBERS, search) : MEMBERS), [search]);
+  const { data, totalPages } = paginate(matches, page, 2);
+
+  return (
+    <Grid gap='1.6rem'>
+      <Input
+        name='member-search'
+        label='Search members'
+        value={query}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setPage(1);
+        }}
+      />
+      <Table<Member> columns={COLUMNS} data={data} aria-label='Members' emptyMessage='No members match.' />
+      {totalPages > 1 && (
+        <Pagination pageNumber={page} setPageNumber={setPage} totalPages={totalPages} />
+      )}
+    </Grid>
+  );
+}
+```
+
+## Form in a dialog
+
+Form renders its own submit button when `onSubmit` is set, so the dialog needs no footer. Each field gets a unique `name` and an `aria-label`, because Form's labels are not tied to their controls.
+
+```tsx
+import type { FormFieldDef } from 'meticulous-ui';
+import Button from 'meticulous-ui/components/Button';
+import Form from 'meticulous-ui/components/Form';
+import Input from 'meticulous-ui/components/Input/Input';
+import Modal from 'meticulous-ui/components/Modal';
+import useDisclosure from 'meticulous-ui/hooks/useDisclosure';
+import isEmail from 'meticulous-ui/utils/isEmail';
+
+const FIELDS: FormFieldDef[] = [
+  {
+    id: 'email',
+    label: 'Email',
+    component: Input,
+    isMandatory: true,
+    compProps: { name: 'invite-email', type: 'email', 'aria-label': 'Email' },
+    validate: (value) => (isEmail(value) ? null : 'Enter a valid email address'),
+  },
+];
+
+export default function InviteMember({
+  onInvite = () => {},
+}: {
+  onInvite?: (values: Record<string, string>) => void;
+}) {
+  const { isOpen, open, close } = useDisclosure();
+
+  return (
+    <>
+      <Button onClick={open}>Invite</Button>
+      <Modal isOpen={isOpen} onClose={close} title='Invite a member'>
+        <Form
+          fields={FIELDS}
+          submitLabel='Send'
+          onSubmit={(values) => {
+            onInvite(values);
+            close();
+          }}
+        />
+      </Modal>
+    </>
+  );
+}
+```
+
+## App shell with sidebar and dark mode
+
+`ThemeProvider` holds the mode and `useTheme` switches it. `RootComponent` goes inside it and sets the root font size that every component relies on.
+
+```tsx
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import type { SidebarNavItem } from 'meticulous-ui';
+import HomeFilled from 'meticulous-ui/components/Icons/HomeFilled';
+import BoxFilled from 'meticulous-ui/components/Icons/BoxFilled';
+import RootComponent from 'meticulous-ui/components/RootComponent';
+import Sidebar from 'meticulous-ui/components/Sidebar';
+import Switch from 'meticulous-ui/components/Switch';
+import ThemeProvider, { useTheme } from 'meticulous-ui/components/ThemeProvider';
+import { spacing } from 'meticulous-ui/tokens';
+
+const NAV_ITEMS: SidebarNavItem[] = [
+  { id: 'home', label: 'Home', icon: <HomeFilled size={20} /> },
+  { id: 'orders', label: 'Orders', icon: <BoxFilled size={20} />, badge: 3 },
+];
+
+function Shell({ children }: { children?: ReactNode }) {
+  const { isDark, toggleMode } = useTheme();
+  const [activeId, setActiveId] = useState('home');
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  return (
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <Sidebar
+        navItems={NAV_ITEMS}
+        activeId={activeId}
+        onNavChange={setActiveId}
+        collapsed={isCollapsed}
+        onCollapseToggle={() => setIsCollapsed((prev) => !prev)}
+      />
+      <main style={{ flex: 1, minWidth: 0, padding: spacing.xl }}>
+        <Switch checked={isDark} onChange={toggleMode} label='Dark mode' />
+        {children}
+      </main>
+    </div>
+  );
+}
+
+export default function App({ children }: { children?: ReactNode }) {
+  return (
+    <ThemeProvider defaultMode='system'>
+      <RootComponent>
+        <Shell>{children}</Shell>
+      </RootComponent>
+    </ThemeProvider>
+  );
+}
+```
+
+## Card and badge from tokens
+
+The library has no Card or Badge. These are custom styled elements that use its tokens, so the card follows dark mode through `themeVars`.
+
+```tsx
+import { styled } from 'styled-components';
+import green from 'meticulous-ui/colors/green';
+import Grid from 'meticulous-ui/components/Grid';
+import { H5 } from 'meticulous-ui/components/Typography/Headings';
+import P from 'meticulous-ui/components/Typography/P';
+import { radii, shadows, spacing, themeVars } from 'meticulous-ui/tokens';
+import formatCompactNumber from 'meticulous-ui/utils/formatCompactNumber';
+
+const Card = styled.section`
+  padding: ${spacing.lg};
+  border: 1px solid ${themeVars.border};
+  border-radius: ${radii.lg};
+  background: ${themeVars.surface};
+  box-shadow: ${shadows.sm};
+`;
+
+const Badge = styled.span`
+  padding: ${spacing.xs} ${spacing.sm};
+  border-radius: ${radii.full};
+  background: ${green.m100};
+  color: ${green.m900};
+  font-size: 1.2rem;
+`;
+
+export default function Metrics() {
+  return (
+    <Grid minChildWidth='22rem' gap={spacing.lg}>
+      <Card>
+        <P size='1.4rem'>Visitors</P>
+        <H5>{formatCompactNumber(48200)}</H5>
+        <Badge>+12% this week</Badge>
+      </Card>
+    </Grid>
+  );
+}
+```
+
+## Multi-step form
+
+Each step is its own Form. The `key` gives every step a fresh Form, since Form reads its initial values once. Validation of a step is what lets the user move on.
+
+```tsx
+import { useState } from 'react';
+import type { FormFieldDef } from 'meticulous-ui';
+import Form from 'meticulous-ui/components/Form';
+import Input from 'meticulous-ui/components/Input/Input';
+import P from 'meticulous-ui/components/Typography/P';
+import isEmail from 'meticulous-ui/utils/isEmail';
+import isRequired from 'meticulous-ui/utils/isRequired';
+
+const STEPS: FormFieldDef[][] = [
+  [
+    {
+      id: 'company',
+      label: 'Company',
+      component: Input,
+      compProps: { name: 'company', 'aria-label': 'Company' },
+      validate: (value) => (isRequired(value) ? null : 'Company is required'),
+    },
+  ],
+  [
+    {
+      id: 'email',
+      label: 'Work email',
+      component: Input,
+      compProps: { name: 'work-email', type: 'email', 'aria-label': 'Work email' },
+      validate: (value) => (isEmail(value) ? null : 'Enter a valid email address'),
+    },
+  ],
+];
+
+export default function Onboarding({
+  onComplete = () => {},
+}: {
+  onComplete?: (values: Record<string, string>) => void;
+}) {
+  const [step, setStep] = useState(0);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const isLast = step === STEPS.length - 1;
+
+  const next = (stepValues: Record<string, string>) => {
+    const all = { ...values, ...stepValues };
+    setValues(all);
+    if (isLast) onComplete(all);
+    else setStep(step + 1);
+  };
+
+  return (
+    <>
+      <P size='1.4rem'>
+        Step {step + 1} of {STEPS.length}
+      </P>
+      <Form key={step} fields={STEPS[step]} submitLabel={isLast ? 'Finish' : 'Next'} onSubmit={next} />
+    </>
+  );
+}
+```

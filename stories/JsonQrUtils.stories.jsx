@@ -1208,11 +1208,11 @@ const result = await getQrAsJsonContent(dataUrl);
 
 // From a file-input
 const [file] = event.target.files;
-const result = await getQrAsJsonContent(file);
+const fromFile = await getQrAsJsonContent(file);
 
 // From an image element already in the DOM
 const img = document.querySelector('#qr-preview');
-const result = await getQrAsJsonContent(img);
+const fromImage = await getQrAsJsonContent(img);
 
 if (result.success) {
   console.log(result.json);   // parsed JS object

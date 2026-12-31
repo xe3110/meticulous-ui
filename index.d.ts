@@ -116,8 +116,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   theme?: ThemeColor | ColorShades;
   size?: ComponentSize;
   width?: string | number;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  /** Icon component, such as `Search`, or element, such as `<Search size={16} />`. */
+  leftIcon?: React.ReactNode | React.ComponentType<IconProps>;
+  /** Icon component, such as `Search`, or element, such as `<Search size={16} />`. */
+  rightIcon?: React.ReactNode | React.ComponentType<IconProps>;
   isLoading?: boolean;
   textColor?: string;
   children?: React.ReactNode;

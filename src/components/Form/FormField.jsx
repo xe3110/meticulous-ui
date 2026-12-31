@@ -56,7 +56,6 @@ const FormFieldInner = forwardRef(
       compProps,
       validate,
       onValueChange,
-      onValidityChange,
       labelMarginBottom = '0.4rem',
       sharedAllProps,
       allProps,
@@ -83,8 +82,6 @@ const FormFieldInner = forwardRef(
     validateRef.current = validate;
     const onValueChangeRef = useRef(onValueChange);
     onValueChangeRef.current = onValueChange;
-    const onValidityChangeRef = useRef(onValidityChange);
-    onValidityChangeRef.current = onValidityChange;
     const compOnChangeRef = useRef(compOnChange);
     compOnChangeRef.current = compOnChange;
 
@@ -110,7 +107,6 @@ const FormFieldInner = forwardRef(
       if (errorRef.current !== null) {
         errorRef.current = null;
         setError(null);
-        onValidityChangeRef.current?.(true);
       }
     }, []);
 

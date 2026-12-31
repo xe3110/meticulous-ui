@@ -1,0 +1,3 @@
+[mcp_servers.meticulous-ui]
+command = "npx"
+args = ["-y", "meticulous-ui@latest", "mcp"]

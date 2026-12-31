@@ -1,0 +1,82 @@
+import type { Concept, SupportLevel } from '../src/knowledge/types.ts';
+
+const c = (id: string, title: string, support: SupportLevel, terms: string, uses: string[], guidance: string): Concept => ({
+  id, title, support, uses, guidance, terms: terms.split(',').map((t) => t.trim()),
+});
+
+/**
+ * Common UI requirements and how far the library covers them.
+ * `available`: a component does this. `composable`: built from existing parts.
+ * `custom`: needs your own component, styled with the tokens. `unsupported`: needs another library.
+ */
+export const concepts: Concept[] = [
+  c('button', 'Button or call to action', 'available', 'button,cta,action,submit', ['Button'], 'Use `Button`. `leftIcon` and `rightIcon` take an icon component.'),
+  c('text-field', 'Text field', 'available', 'text field,text input,email field,password field,search box,search field,phone number input,phone input,phone field,email input', ['Input'], 'Use `Input` with `type`. Always give it a unique `name`.'),
+  c('multiline', 'Multi-line text', 'available', 'textarea,multiline,comment box,message box', ['Textarea'], 'Use `Textarea`. `isDynamic` grows it with its content.'),
+  c('select', 'Single select', 'available', 'select,dropdown,combobox,autocomplete,typeahead,choose one', ['Dropdown'], 'Use `Dropdown`. `searchable` filters the options, and `onLoadMore` with `hasMore` loads more on scroll.'),
+  c('multi-select', 'Multi select', 'available', 'multi select,multiselect,select multiple,choose many', ['Selectbox'], 'Use `Selectbox`. The value is an array.'),
+  c('checkbox', 'Checkbox', 'available', 'checkbox,tick box,accept terms,consent', ['Checkbox'], 'Use `Checkbox`. `value` is the checked state and `onChange` gets a boolean.'),
+  c('radio', 'Radio buttons', 'available', 'radio,radio group,radio buttons,single choice', ['RadioGroup'], 'Use `RadioGroup` with `options`. The horizontal prop is spelled `isHorizonatal`.'),
+  c('switch', 'Toggle switch', 'available', 'switch,toggle,on off,enable disable', ['Switch'], 'Use `Switch`. Set `label` to name it for screen readers.'),
+  c('date', 'Date or date range picker', 'available', 'date picker,datepicker,calendar,date range,booking dates', ['DatePicker'], "Use `DatePicker`, with `mode='range'` for ranges. It is an inline calendar. Open it in a `Modal` to keep the page compact."),
+  c('otp', 'One-time code', 'available', 'otp,one time password,verification code,pin,2fa', ['OtpInput'], 'Use `OtpInput` with `length` and `onComplete`.'),
+  c('upload', 'File upload', 'available', 'file upload,upload file,attachment,upload', ['FileUploader', 'fileToBase64'], 'Use `FileUploader`. `onChange` gets the input event, so read `e.target.files`. It is a button, not a drop area.'),
+  c('form', 'Validated form', 'available', 'form,validation,validated form,contact form,signup form', ['Form', 'Input', 'isEmail', 'isRequired', 'minLength'], 'Use `Form` with a `fields` array and a `validate` function per field.'),
+  c('modal', 'Dialog', 'available', 'modal,dialog,popup,lightbox', ['Modal', 'useDisclosure'], 'Use `Modal` with `isOpen` and `onClose`. It traps focus and closes on Escape. `useDisclosure` holds the state.'),
+  c('toast', 'Notification message', 'available', 'toast,snackbar,notification,flash message', ['ToastContainer'], 'Keep toasts in state and render `ToastContainer`. There is no `Toast.success()`.'),
+  c('tooltip', 'Tooltip', 'available', 'tooltip,hint,hover text', ['Tooltip'], 'Wrap one focusable element in `Tooltip`.'),
+  c('tabs', 'Tabs', 'available', 'tabs,tabbed,segmented control', ['Tabs'], "Use `Tabs` with `items`. `variant='pill'` looks like a segmented control."),
+  c('accordion', 'Accordion', 'available', 'accordion,collapsible,faq,expandable,disclosure', ['Accordion'], 'Use `Accordion` with `items`. `allowMultiple` keeps several open.'),
+  c('table', 'Data table', 'available', 'table,data table,data grid,sortable table,sort columns', ['Table'], 'Use `Table` with `columns` and `data`. It sorts, stripes, and has loading and empty states.'),
+  c('pagination', 'Pagination', 'available', 'pagination,paging,page numbers', ['Pagination'], 'Use `Pagination` with `pageNumber`, `setPageNumber` and `totalPages`.'),
+  c('sidebar', 'Side navigation', 'available', 'sidebar,side nav,side navigation,navigation menu,app shell', ['Sidebar'], 'Use `Sidebar` with `navItems`. It supports badges, nested items and a collapsed mode.'),
+  c('carousel', 'Carousel', 'available', 'carousel,slideshow,image slider,slides,image gallery slider,gallery slider,image carousel', ['Carousel'], 'Use `Carousel` with `data` and `renderCarousel`.'),
+  c('image', 'Image with loading state', 'available', 'image,photo,lazy image,progressive image', ['Image'], 'Use `Image`. Set `aspectRatio` with `height="auto"` to avoid layout shift.'),
+  c('video', 'Video player', 'available', 'video,video player', ['VideoPlayer'], 'Use `VideoPlayer` with `link`.'),
+  c('loading', 'Loading state', 'available', 'loading,skeleton,spinner,loader,placeholder', ['Shimmer', 'Spinner', 'Loader', 'PageLoader'], '`Shimmer` for content that has a known shape, `Spinner` inside controls, `Loader` for sections, `PageLoader` for route changes.'),
+  c('grid', 'Responsive layout', 'available', 'grid,layout,responsive layout,columns', ['Grid', 'GridItem', 'media'], 'Use `Grid` with `minChildWidth` for columns that wrap by themselves.'),
+  c('typography', 'Headings and text', 'available', 'heading,title,paragraph,typography', ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P'], 'Use `H1` to `H6` and `P`.'),
+  c('dark-mode', 'Dark mode', 'available', 'dark mode,theme switcher,color scheme,light mode,light and dark,switch between light and dark,dark mode toggle,dark mode switch,theme toggle', ['RootComponent', 'ThemeProvider', 'useTheme', 'Switch'], 'Set `isDark` on `RootComponent`, or use `ThemeProvider` to follow the system.'),
+  c('timer', 'Clock or countdown', 'available', 'timer,clock,countdown,stopwatch', ['Timer', 'countdown'], 'Use `Timer`. `timerSeconds` sets a countdown.'),
+  c('link', 'Text link', 'available', 'link,anchor,hyperlink', ['Link'], 'Use `Link`. It renders an `<a>` and does not know about your router.'),
+  c('qr', 'QR code', 'available', 'qr code,qr,scan code', ['getJsonContentAsQr', 'getQrAsJsonContent'], 'Use the QR utilities. They load their engine from a CDN and need a browser.'),
+  c('ocr', 'Text recognition from an image', 'available', 'ocr,text recognition,read text from image', ['recognizeImageContent', 'fileToBase64'], 'Use `recognizeImageContent`. It loads Tesseract from a CDN.'),
+
+  c('confirm', 'Confirmation dialog', 'composable', 'confirm dialog,confirmation,delete confirmation,are you sure,confirm before', ['Modal', 'Button', 'useDisclosure'], '`Modal` with two `Button`s in `footer`.'),
+  c('card', 'Card', 'composable', 'card,panel,tile,surface', ['spacing', 'radii', 'shadows', 'themeVars'], 'There is no Card component. Write a small styled `div` with the tokens so it follows dark mode.'),
+  c('stat-card', 'Metric card', 'composable', 'stat card,metric,kpi,statistics', ['Grid', 'H3', 'P', 'formatCompactNumber', 'formatCurrency'], 'A token-styled card in a `Grid`, with `formatCompactNumber` or `formatCurrency` for the number.'),
+  c('badge', 'Badge or tag', 'composable', 'badge,tag,chip,status pill,label', ['radii', 'spacing', 'typography'], 'There is no public Badge. Style a `span` with `radii.full` and palette shades. `Sidebar` has its own badges through `badge`.'),
+  c('avatar', 'Avatar', 'composable', 'avatar,profile picture,initials', ['Image', 'generateInitials', 'radii'], "`Image` with `borderRadius='50%'`, or `generateInitials` in a styled circle."),
+  c('date-field', 'Date field that opens a calendar', 'composable', 'date input,date field,calendar popup', ['Button', 'Modal', 'DatePicker', 'formatDate', 'useDisclosure'], 'A `Button` showing `formatDate(date)` that opens `DatePicker` in a `Modal`.'),
+  c('password-field', 'Password field with rules', 'composable', 'password strength,password rules,strong password', ['Input', 'isPasswordStrong'], "`Input type='password'` with `isPasswordStrong`: 8 characters, upper and lower case, a digit and a symbol."),
+  c('search-list', 'Search with results', 'composable', 'live search,filter list,search results', ['Input', 'useDebounce', 'fuzzySearch', 'Table'], '`Input` with `useDebounce`, and `fuzzySearch` for client-side filtering.'),
+  c('infinite-scroll', 'Infinite scroll', 'composable', 'infinite scroll,infinite list,load more on scroll', ['useIntersectionObserver', 'Loader'], 'Watch a sentinel element with `useIntersectionObserver`. The repository has an InfiniteList folder, but the package does not export it.'),
+  c('dashboard', 'Dashboard', 'composable', 'dashboard,admin panel,analytics page', ['RootComponent', 'Sidebar', 'Grid', 'Table', 'Tabs', 'formatCompactNumber'], '`Sidebar` and `Grid` for the shell, `Table` for data. Charts need another library.'),
+  c('auth-page', 'Sign-in page', 'composable', 'login,sign in,signup,sign up,register,authentication', ['Form', 'Input', 'Link', 'isEmail', 'isPasswordStrong', 'setToken'], '`Form` with `Input` fields in a token-styled card.'),
+  c('settings', 'Settings page', 'composable', 'settings,preferences,account settings', ['Tabs', 'Form', 'Switch', 'Dropdown'], '`Tabs` for sections, `Form` for details, `Switch` for preferences.'),
+  c('wizard', 'Multi-step form', 'composable', 'wizard,stepper,multi step,onboarding steps', ['Form', 'Button', 'P'], 'There is no Stepper. Hold the step in state and show one `Form` per step.'),
+  c('error-boundary', 'Error screen', 'composable', 'error boundary,crash screen,error page', ['withErrorBoundary', 'Button', 'H3'], 'Wrap the component with `withErrorBoundary` and a fallback.'),
+  c('empty-state', 'Empty state', 'composable', 'empty state,no data,no results', ['Table', 'H5', 'P', 'Button'], '`Table` has `emptyMessage`. Elsewhere combine a heading, `P` and `Button`.'),
+  c('navbar', 'Top bar', 'composable', 'navbar,top bar,header,app bar', ['Link', 'Button', 'spacing', 'themeVars', 'zIndex'], 'There is no Navbar. Style a `header` with the tokens.'),
+  c('drawer', 'Drawer', 'composable', 'drawer,slide over,side panel,bottom sheet', ['Modal'], '`Modal` with `isFullOnMobile` slides up from the bottom on phones. A side drawer on desktop needs your own component with `useFocusTrap` and `useScrollLock`.'),
+
+  c('popover', 'Popover or context menu', 'custom', 'popover,context menu,dropdown menu,action menu,kebab menu', ['useOutsideClick', 'useDisclosure', 'zIndex', 'handleKeyboardNavigation'], 'Not in the library. `Dropdown` is a form field, not an action menu. Build one with `useDisclosure` and `useOutsideClick`.'),
+  c('breadcrumb', 'Breadcrumbs', 'custom', 'breadcrumb,breadcrumbs', ['Link'], 'Not in the library. A `nav` with an ordered list of `Link`s is enough.'),
+  c('slider', 'Range slider', 'custom', 'range slider,price slider,volume slider', ['clamp'], "Not in the library. Style `<input type='range'>`."),
+  c('progress', 'Progress bar with a value', 'custom', 'progress bar,upload progress,percentage bar', ['percentage', 'themeVars', 'radii'], "Not in the library: `PageLoader` is an animation without a value. Style a bar with `role='progressbar'`."),
+  c('dropzone', 'Drag-and-drop upload', 'custom', 'dropzone,drag and drop upload,drag and drop file upload,drop files', ['FileUploader', 'fileToBase64'], '`FileUploader` is click only. Add your own drop handlers around it.'),
+  c('rating', 'Star rating', 'custom', 'rating,star rating,review stars', [], 'Not in the library. Use the StarFilled and StarOutline icons in a radio group of your own.'),
+  c('timeline', 'Timeline', 'custom', 'timeline,activity feed,history', ['timeAgo', 'themeVars'], 'Not in the library. Style a list with the tokens and `timeAgo`.'),
+  c('tree', 'Tree view', 'custom', 'tree view,file tree,nested list', [], 'Not in the library. `Sidebar` supports one nested level for navigation only.'),
+  c('virtual-list', 'Virtualised list', 'custom', 'virtual list,virtual scrolling,virtual scroll,virtualized,virtualization,virtualised,windowing,large list', ['Pagination', 'Table'], 'Not in the library, and `Table` renders every row. Paginate, or use a virtualisation library.'),
+  c('number-stepper', 'Number stepper', 'custom', 'number input,quantity stepper,counter', ['Input', 'Button', 'clamp'], "`Input type='number'` works. A stepper with buttons is your own combination."),
+
+  c('chart', 'Charts', 'unsupported', 'chart,charts,graph,bar chart,line chart,pie chart,plot', ['grey', 'blue'], 'The library has no charts. Use a chart library and take the series colors from the palettes.'),
+  c('rich-text', 'Rich text editor', 'unsupported', 'rich text,wysiwyg,text editor,markdown editor', ['Textarea'], 'Not in the library. `Textarea` is plain text.'),
+  c('drag-drop', 'Drag and drop', 'unsupported', 'drag and drop,kanban,sortable list,reorder', [], 'Not in the library. Use a drag-and-drop library.'),
+  c('map', 'Maps', 'unsupported', 'map,google maps,geolocation map', [], 'Not in the library.'),
+  c('code-editor', 'Code editor', 'unsupported', 'code editor,syntax highlighting,code block', [], 'Not in the library.'),
+  c('router', 'Routing', 'unsupported', 'routing,router,page navigation library', ['Link', 'isActiveRoute'], 'The library has no router. `Link` renders an `<a>`.'),
+  c('state', 'State management or data fetching', 'unsupported', 'state management,data fetching,fetch data,redux,query cache', ['createContextHook', 'retry', 'withTimeout'], 'The library leaves this to you. `createContextHook` covers simple shared state.'),
+  c('i18n', 'Translations', 'unsupported', 'i18n,translation,localization,internationalization', ['formatDate', 'formatNumber', 'formatCurrency'], 'No translation system. The formatters take a `locale`.'),
+];

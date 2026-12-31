@@ -59,6 +59,10 @@ function buildEntries(root) {
   // Icons as a standalone entry for tree-shakeable icon imports
   entries['components/Icons/index'] = resolve(root, 'src/components/Icons/index.js');
 
+  // `meticulous-ui/components/Input` and `meticulous-ui/components/Typography`
+  entries['components/Input/index'] = resolve(root, 'src/components/Input/index.js');
+  entries['components/Typography/index'] = resolve(root, 'src/components/Typography/index.js');
+
   // Barrels for the `meticulous-ui/colors` and `meticulous-ui/tokens` subpaths
   entries['colors/index'] = resolve(root, 'src/colors/index.js');
   entries['tokens/index'] = resolve(root, 'src/tokens/index.js');

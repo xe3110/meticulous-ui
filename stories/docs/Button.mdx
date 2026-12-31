@@ -20,6 +20,12 @@ Supports multiple themes, sizes, a loading state (renders an inline spinner), an
 
 <Canvas of={ButtonStories.DifferentSizes} />
 
+## Icons
+
+Pass an icon component, which takes the size and color of the label, or an element that you size yourself.
+
+<Canvas of={ButtonStories.WithIcons} />
+
 ## Loading State
 
 <Canvas of={ButtonStories.LoadingState} />
@@ -89,6 +95,32 @@ Supports multiple themes, sizes, a loading state (renders an inline spinner), an
       </td>
       <td>—</td>
       <td>Overrides the label text color</td>
+    </tr>
+    <tr>
+      <td>
+        <code>leftIcon</code>
+      </td>
+      <td>
+        <code>ComponentType | ReactNode</code>
+      </td>
+      <td>—</td>
+      <td>
+        Icon component or element shown to the left of the label. Without <code>width</code>, the
+        button grows to fit
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>rightIcon</code>
+      </td>
+      <td>
+        <code>ComponentType | ReactNode</code>
+      </td>
+      <td>—</td>
+      <td>
+        Icon component or element shown to the right of the label. Without <code>width</code>, the
+        button grows to fit
+      </td>
     </tr>
     <tr>
       <td>

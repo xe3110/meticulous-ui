@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meticulous-ui": {
+      "command": "npx",
+      "args": ["-y", "meticulous-ui@latest", "mcp"]
+    }
+  }
+}

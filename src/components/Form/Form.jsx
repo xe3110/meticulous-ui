@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useReducer, useRef } from 'react';
 import { styled } from 'styled-components';
 import Button from '../Button/Button';
 import FormField from './FormField';
@@ -15,13 +15,11 @@ const SubmitWrapper = styled.div`
   align-self: flex-start;
 `;
 
-const getInitialValidity = (fields) =>
-  Object.fromEntries(
-    fields.map(({ id, validate, compProps }) => {
-      if (!validate) return [id, true];
-      return [id, validate(compProps?.defaultValue ?? '') === null];
-    })
-  );
+const areAllValid = (fields, values) =>
+  fields.every(({ id, validate, compProps }) => {
+    const value = id in values ? values[id] : (compProps?.defaultValue ?? '');
+    return (validate?.(value) ?? null) === null;
+  });
 
 const Form = forwardRef(
   (
@@ -41,29 +39,29 @@ const Form = forwardRef(
       Object.fromEntries(fields.map(({ id, compProps }) => [id, compProps?.defaultValue ?? '']))
     );
 
+    // Checked against current values, so a rule may depend on another field
+    const isSubmitDisabled = disableUntilValid && !areAllValid(fields, valuesRef.current);
+    const [, rerender] = useReducer((n) => n + 1, 0);
+    const latestRef = useRef(null);
+    latestRef.current = { fields, disableUntilValid, isSubmitDisabled };
+
     // Stable per-field value callbacks
     const fieldCallbacksRef = useRef({});
     const getFieldCallback = useCallback((id) => {
       if (!fieldCallbacksRef.current[id]) {
         fieldCallbacksRef.current[id] = (value) => {
           valuesRef.current[id] = value;
+          const latest = latestRef.current;
+          // Only re-render when the submit button has to change
+          if (
+            latest.disableUntilValid &&
+            latest.isSubmitDisabled === areAllValid(latest.fields, valuesRef.current)
+          ) {
+            rerender();
+          }
         };
       }
       return fieldCallbacksRef.current[id];
-    }, []);
-
-    // Validity tracking (drives disableUntilValid)
-    const [validityMap, setValidityMap] = useState(() => getInitialValidity(fields));
-    const isAllValid = Object.values(validityMap).every(Boolean);
-
-    const validityCallbacksRef = useRef({});
-    const getValidityCallback = useCallback((id) => {
-      if (!validityCallbacksRef.current[id]) {
-        validityCallbacksRef.current[id] = (isValid) => {
-          setValidityMap((prev) => ({ ...prev, [id]: isValid }));
-        };
-      }
-      return validityCallbacksRef.current[id];
     }, []);
 
     // Per-field imperative refs (for submit-time validation + scroll)
@@ -88,16 +86,12 @@ const Form = forwardRef(
         e.preventDefault();
 
         let firstInvalidId = null;
-        const newValidity = {};
 
         for (const { id } of fields) {
           const fieldRef = fieldRefsMap.current[id];
           const isValid = fieldRef?.current?.triggerValidation() ?? true;
-          newValidity[id] = isValid;
           if (!isValid && !firstInvalidId) firstInvalidId = id;
         }
-
-        setValidityMap(newValidity);
 
         if (firstInvalidId) {
           const fieldRef = fieldRefsMap.current[firstInvalidId]?.current;
@@ -125,13 +119,12 @@ const Form = forwardRef(
             compProps={compProps}
             validate={validate}
             onValueChange={getFieldCallback(id)}
-            onValidityChange={getValidityCallback(id)}
             labelMarginBottom={labelMarginBottom}
           />
         ))}
         {onSubmit && (
           <SubmitWrapper>
-            <Button type='submit' disabled={disableUntilValid && !isAllValid}>
+            <Button type='submit' disabled={isSubmitDisabled}>
               {submitLabel}
             </Button>
           </SubmitWrapper>

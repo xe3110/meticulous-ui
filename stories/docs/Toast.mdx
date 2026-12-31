@@ -8,6 +8,8 @@ import * as ToastStories from '../Toast.stories';
 
 Displays brief, non-blocking notifications at the edge of the screen. Four types are supported: `success`, `info`, `warning`, and `error`. Can be imported as `meticulous-ui/components/Toast`.
 
+Keep the toasts in state and pass them to `ToastContainer`. There is no `Toast.success()` or similar.
+
 Click the buttons in the preview below to trigger each toast type.
 
 ## Default
@@ -41,7 +43,7 @@ Set `isDark` on `ToastContainer`; its toasts follow.
       <td>
         <code>
           {
-            "{ id: string; type: 'success' | 'info' | 'warning' | 'error'; title: string; subtitle?: string }[]"
+            "{ id: string; type: 'success' | 'info' | 'warning' | 'error'; title?: string; subtitle?: string; duration?: number; onExpire?: () => void }[]"
           }
         </code>
       </td>
@@ -49,16 +51,6 @@ Set `isDark` on `ToastContainer`; its toasts follow.
         <code>[]</code>
       </td>
       <td>Array of active toasts to render</td>
-    </tr>
-    <tr>
-      <td>
-        <code>setToasts</code>
-      </td>
-      <td>
-        <code>(toasts: Toast[]) =&gt; void</code>
-      </td>
-      <td>—</td>
-      <td>State updater called when a toast is dismissed</td>
     </tr>
     <tr>
       <td>
@@ -125,15 +117,25 @@ Set `isDark` on `ToastContainer`; its toasts follow.
     </tr>
     <tr>
       <td>
-        <code>isDark</code>
+        <code>duration</code>
       </td>
       <td>
-        <code>boolean</code>
+        <code>number</code>
       </td>
-      <td>inherited</td>
       <td>
-        Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
-        when not set
+        Seconds until the toast closes. Defaults to <code>5</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>onExpire</code>
+      </td>
+      <td>
+        <code>() =&gt; void</code>
+      </td>
+      <td>
+        Called when the toast closes, by timeout or by the close button. Remove the toast from your
+        state here
       </td>
     </tr>
   </tbody>
@@ -141,7 +143,6 @@ Set `isDark` on `ToastContainer`; its toasts follow.
 
 ## Accessibility
 
-- The container renders with `role="region"` and `aria-live="polite"` so new toasts are announced by screen readers without interrupting the user
-- Each toast has `role="alert"` for urgent `error` / `warning` types (assertive) and `role="status"` for `success` / `info` (polite)
-- Dismiss buttons have a descriptive `aria-label` so screen readers can identify them
-- Toasts auto-dismiss after a timeout; keyboard users can also dismiss manually via the close button
+- `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
+- The timer pauses while the pointer is over a toast
+- Closing a toast early needs a pointer: the close icon is not a focusable button

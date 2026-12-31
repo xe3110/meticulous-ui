@@ -147,14 +147,12 @@ import teal from 'meticulous-ui/colors/teal';
 import purple from 'meticulous-ui/colors/purple';
 import grey from 'meticulous-ui/colors/grey';
 
-// blue tint
-<Accordion items={items} activeBackground={blue.m50} />
-
-// teal tint
-<Accordion items={items} activeBackground={teal.m50} />
-
-// grey tint
-<Accordion items={items} activeBackground={grey.m100} />
+<>
+  <Accordion items={items} activeBackground={blue.m50} />
+  <Accordion items={items} activeBackground={teal.m50} />
+  <Accordion items={items} activeBackground={purple.m50} />
+  <Accordion items={items} activeBackground={grey.m100} />
+</>
         `,
       },
     },
@@ -194,17 +192,13 @@ import indigo from 'meticulous-ui/colors/indigo';
 import teal from 'meticulous-ui/colors/teal';
 import grey from 'meticulous-ui/colors/grey';
 
-// default white
-<Accordion items={items} />
-
-// soft indigo
-<Accordion items={items} itemBackground={indigo.m50} />
-
-// soft teal
-<Accordion items={items} itemBackground={teal.m50} />
-
-// light grey
-<Accordion items={items} itemBackground={grey.m50} />
+<>
+  {/* White by default */}
+  <Accordion items={items} />
+  <Accordion items={items} itemBackground={indigo.m50} />
+  <Accordion items={items} itemBackground={teal.m50} />
+  <Accordion items={items} itemBackground={grey.m50} />
+</>
         `,
       },
     },

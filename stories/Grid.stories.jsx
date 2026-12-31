@@ -319,24 +319,25 @@ export const Alignment = {
       source: {
         language: 'jsx',
         code: `
-{/* alignItems variants */}
-<Grid columns={3} gap="0.75rem" alignItems="start">
-  {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
-</Grid>
-<Grid columns={3} gap="0.75rem" alignItems="center">
-  {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
-</Grid>
-<Grid columns={3} gap="0.75rem" alignItems="end">
-  {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
-</Grid>
+// alignItems and justifyItems take 'start', 'center', 'end' or 'stretch'
+<>
+  <Grid columns={3} gap="0.75rem" alignItems="start">
+    {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
+  </Grid>
+  <Grid columns={3} gap="0.75rem" alignItems="center">
+    {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
+  </Grid>
+  <Grid columns={3} gap="0.75rem" alignItems="end">
+    {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
+  </Grid>
 
-{/* justifyItems variants */}
-<Grid columns={3} gap="0.75rem" justifyItems="start">
-  {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
-</Grid>
-<Grid columns={3} gap="0.75rem" justifyItems="center">
-  {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
-</Grid>
+  <Grid columns={3} gap="0.75rem" justifyItems="start">
+    {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
+  </Grid>
+  <Grid columns={3} gap="0.75rem" justifyItems="center">
+    {['A', 'B', 'C'].map((l) => <div key={l}>{l}</div>)}
+  </Grid>
+</>
         `,
       },
     },

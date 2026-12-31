@@ -50,6 +50,7 @@ const preview = {
           'Foundation',
           // First in the list, so Storybook opens on it
           ['SamplePage', '*'],
+          'AI Tools',
           'Atoms',
           'Molecules',
           'Organisms',

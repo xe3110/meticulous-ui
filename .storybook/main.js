@@ -4,6 +4,8 @@ import path from 'path';
 const config = {
   stories: ['../stories/*.stories.jsx', '../stories/**/*.mdx'],
   addons: ['@storybook/addon-docs'],
+  // Serves llms.txt and llms-full.txt from the docs site.
+  staticDirs: ['../public'],
   framework: {
     name: '@storybook/react-vite',
     options: {},

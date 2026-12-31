@@ -44,7 +44,6 @@ const SelectboxWrapper = () => {
   return (
     <Selectbox onChange={setValue} value={value} options={OPTIONS} placeholder='Select cities' />
   );
-  argTypes: { isDark: isDarkArgType },
 };
         `,
       },

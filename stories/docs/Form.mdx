@@ -239,8 +239,8 @@ Pass a `ref` to read current field values from outside the form (e.g. a modal fo
       </td>
       <td>No</td>
       <td>
-        Runs on every change and on submit. Return an error string to show inline, or{' '}
-        <code>null</code> to clear. Also drives <code>disableUntilValid</code>
+        Runs on submit. Return an error string to show inline, or <code>null</code> when the value
+        is valid. With <code>disableUntilValid</code> it also runs on every change
       </td>
     </tr>
   </tbody>
@@ -259,8 +259,8 @@ When the submit button is clicked:
 
 1. Each `FormField` is wrapped in `React.memo` — it only re-renders when its own props change.
 2. Value collection uses a `useRef` in Form, not state — a field change never triggers a Form re-render or a sibling re-render.
-3. Validity tracking uses `useState` in Form (needed to drive the disabled button), but all FormField props remain stable references, so `React.memo` still blocks sibling re-renders.
-4. Per-field `onValueChange` and `onValidityChange` callbacks are each created once and stored in ref maps — stable across every render.
+3. With `disableUntilValid`, Form checks every field after each change, and re-renders only when the submit button has to change between enabled and disabled.
+4. Per-field `onValueChange` callbacks are each created once and stored in a ref map — stable across every render.
 5. `handleChange` inside each `FormField` has empty `useCallback` deps. All closured values (`validate`, callbacks) are accessed through refs.
 
 The practical result: typing in one field causes exactly one component to re-render — the field you typed in.
