@@ -1,12 +1,19 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as FileUploaderStories from '../FileUploader.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Molecules/FileUploader' of={FileUploaderStories} />
 
 # FileUploader
 
 A styled file-input button that triggers the browser's file picker. Supports theming, sizing, icons, multiple file selection, and accepted file type filtering. Can be imported as `meticulous-ui/components/Input/FileUploader`.
+
+<WhatsNew version='4.1.1'>
+
+- **`aria-label` and `aria-labelledby` reach the button itself**, so screen readers announce them. They used to stay on the wrapper.
+
+</WhatsNew>
 
 ## Default
 

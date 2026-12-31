@@ -1,12 +1,19 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as TextareaStories from '../Textarea.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Atoms/Textarea' of={TextareaStories} />
 
 # Textarea
 
 A multi-line text input with a floating label, optional helper text, dynamic height, and resize control. Can be imported as `meticulous-ui/components/Input/Textarea`.
+
+<WhatsNew version='4.1.1'>
+
+- **`leftIcon` and `rightIcon` are typed as icon components**, not `string`. Write `leftIcon={Search}` and remove casts such as `Search as unknown as string`, which no longer compile.
+
+</WhatsNew>
 
 ## Default
 

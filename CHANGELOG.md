@@ -7,6 +7,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [4.1.1] — 2026-12-31
+
+### Added
+
+- Toast and ToastContainer: `hasFocusRing` shows an outline around the focused toast. Off by default
+
+### Changed
+
+- Toast: takes focus while it is open. When it closes, focus returns to the element that visibly had it, so a button clicked with the mouse does not get an outline. Escape closes it, and the close icon is a button that Tab reaches
+
+### Fixed
+
+- Form: labels name their controls for screen readers, and clicking one focuses its control
+- `useMediaQuery` and `useWindowSize` threw during server rendering. They now start as `false` and `0`, and take the real value after hydration
+- `leftIcon` and `rightIcon` on Input and Textarea were typed as `string`. They take an icon component, so remove casts such as `Search as unknown as string`
+- `IconProps` was used by the types of every icon but never declared
+- Checkbox, FileUploader and Selectbox: `aria-label` and `aria-labelledby` reach the element that takes focus
+- Toast: `onExpire` could run twice when a toast was closed just before its time ran out
+
+---
+
 ## [4.1.0] — 2026-12-31
 
 ### Added

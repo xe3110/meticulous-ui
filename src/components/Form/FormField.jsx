@@ -2,6 +2,7 @@ import {
   forwardRef,
   memo,
   useCallback,
+  useId,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -47,6 +48,12 @@ const ErrorText = styled.span`
   color: ${themeVar('danger', 'red')};
 `;
 
+// Tried in order: a radio group is entered through its selected option
+const CONTROLS = [
+  'input[type="radio"]:checked:not(:disabled)',
+  ':is(input, textarea, select, button, a[href], [tabindex]):not(:disabled, [tabindex="-1"], [type="hidden"])',
+];
+
 const FormFieldInner = forwardRef(
   (
     {
@@ -73,6 +80,18 @@ const FormFieldInner = forwardRef(
     const [error, setError] = useState(null);
     const [shakeKey, setShakeKey] = useState(0);
     const errorRef = useRef(null);
+
+    const labelId = useId();
+    const fieldProps = { ...mergedAllProps, ...restCompProps };
+    const isNamed = fieldProps['aria-label'] || fieldProps['aria-labelledby'];
+
+    // Works for every component, whether or not it has a native control that `htmlFor` could target
+    const focusControl = () => {
+      for (const selector of CONTROLS) {
+        const control = wrapperRef.current?.querySelector(selector);
+        if (control) return control.focus();
+      }
+    };
 
     // Keep a ref so triggerValidation always sees the latest value
     const valueRef = useRef(defaultValue ?? '');
@@ -113,12 +132,17 @@ const FormFieldInner = forwardRef(
     return (
       <Wrapper ref={wrapperRef} key={shakeKey} $shake={shakeKey > 0}>
         <LabelWrapper $labelMarginBottom={labelMarginBottom}>
-          <Label>
+          <Label id={labelId} htmlFor={fieldProps.id} onClick={focusControl}>
             {label}
             {isMandatory && <Required aria-hidden='true'> *</Required>}
           </Label>
         </LabelWrapper>
-        <Component {...mergedAllProps} {...restCompProps} value={value} onChange={handleChange} />
+        <Component
+          aria-labelledby={label && !isNamed ? labelId : undefined}
+          {...fieldProps}
+          value={value}
+          onChange={handleChange}
+        />
         {error && <ErrorText role='alert'>{error}</ErrorText>}
       </Wrapper>
     );

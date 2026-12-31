@@ -108,6 +108,17 @@ export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorEle
 export declare const Link: React.FC<LinkProps>;
 
 // ---------------------------------------------------------------------------
+// Icons
+// ---------------------------------------------------------------------------
+
+export interface IconProps extends Omit<React.SVGAttributes<SVGSVGElement>, 'color'> {
+  /** Width and height. Defaults to 24. */
+  size?: number | string;
+  /** Defaults to `currentColor`. */
+  color?: string;
+}
+
+// ---------------------------------------------------------------------------
 // Button
 // ---------------------------------------------------------------------------
 
@@ -157,6 +168,8 @@ export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
   subtitle?: string;
   /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
   isDark?: boolean;
+  /** Shows the browser's focus outline around a toast opened with the keyboard. Defaults to false. */
+  hasFocusRing?: boolean;
 }
 
 export interface ToastItem {
@@ -172,6 +185,8 @@ export interface ToastContainerProps extends React.HTMLAttributes<HTMLDivElement
   toasts: ToastItem[];
   /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
   isDark?: boolean;
+  /** Shows the browser's focus outline around a toast opened with the keyboard. Defaults to false. */
+  hasFocusRing?: boolean;
 }
 
 export declare const Toast: React.FC<ToastProps>;
@@ -223,8 +238,10 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   helperText?: string;
   background?: string;
   outerBackground?: string;
-  leftIcon?: string;
-  rightIcon?: string;
+  /** Icon component, such as `Search`. */
+  leftIcon?: React.ComponentType<IconProps>;
+  /** Icon component, such as `Search`. */
+  rightIcon?: React.ComponentType<IconProps>;
   placeholder?: string;
   /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
   isDark?: boolean;
@@ -258,8 +275,10 @@ export interface TextareaProps extends Omit<
   isResizeNone?: boolean;
   rows?: string | number;
   cols?: string | number;
-  leftIcon?: string;
-  rightIcon?: string;
+  /** Icon component, such as `Search`. */
+  leftIcon?: React.ComponentType<IconProps>;
+  /** Icon component, such as `Search`. */
+  rightIcon?: React.ComponentType<IconProps>;
   placeholder?: string;
   /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. */
   isDark?: boolean;
@@ -1810,11 +1829,13 @@ export declare function useIntersectionObserver(
   ref: React.RefObject<Element>,
   options?: IntersectionObserverInit
 ): IntersectionObserverEntry | null;
+/** False during server rendering and hydration, then the real value. */
 export declare function useMediaQuery(query: string): boolean;
 export declare function useOutsideClick(
   ref: React.RefObject<Element>,
   callback: (e: MouseEvent | TouchEvent) => void
 ): void;
+/** Zero for both during server rendering and hydration, then the real size. */
 export declare function useWindowSize(): { width: number; height: number };
 export declare function useOnlineStatus(): boolean;
 export declare function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T) => void];

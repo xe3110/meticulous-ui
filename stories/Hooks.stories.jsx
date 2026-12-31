@@ -100,6 +100,17 @@ const Description = styled.p`
   color: ${blueGray.m600};
 `;
 
+const NewNote = styled.p`
+  margin: 1.6rem 0 0;
+  padding: 1.2rem 1.6rem;
+  font-size: 1.4rem;
+  line-height: 1.7;
+  color: ${blueGray.m800};
+  background: ${blue.m50};
+  border-left: 5px solid ${blue.m700};
+  border-radius: 8px;
+`;
+
 const CardBody = styled.div`
   padding: 3.2rem;
   display: flex;
@@ -739,6 +750,10 @@ const UseMediaQueryPage = () => (
             Returns whether a CSS media query currently matches and re-renders when the match
             changes. Useful for responsive logic that must live in JavaScript rather than CSS.
           </Description>
+          <NewNote>
+            <strong>New in 4.1.1:</strong> Safe in server rendering, for example in Next.js. Returns{' '}
+            <Code>false</Code> on the server and the real value after hydration.
+          </NewNote>
         </CardHeader>
         <CardBody>
           <div>
@@ -756,15 +771,20 @@ function Layout() {
           </div>
           <div>
             <SectionLabel $color={deepOrange.m700}>Source</SectionLabel>
-            <Pre>{`const useMediaQuery = (query) => {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const handler = (e) => setMatches(e.matches);
-    mql.addEventListener('change', handler);
-    return () => mql.removeEventListener('change', handler);
-  }, [query]);
-  return matches;
+            <Pre>{`// There is no screen on the server. React uses this for hydration too, then corrects it.
+const getServerSnapshot = () => false;
+
+const useMediaQuery = (query) => {
+  const subscribe = useCallback(
+    (onChange) => {
+      const mql = window.matchMedia(query);
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    },
+    [query]
+  );
+
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, getServerSnapshot);
 };`}</Pre>
           </div>
         </CardBody>
@@ -1064,6 +1084,10 @@ const UseWindowSizePage = () => (
             Returns the current viewport dimensions and re-renders on every window resize. Useful
             for calculations that depend on the viewport size and cannot be done purely in CSS.
           </Description>
+          <NewNote>
+            <strong>New in 4.1.1:</strong> Safe in server rendering, for example in Next.js. Width
+            and height are <Code>0</Code> on the server and take the real values after hydration.
+          </NewNote>
         </CardHeader>
         <CardBody>
           <div>
@@ -1081,18 +1105,20 @@ function Canvas() {
           </div>
           <div>
             <SectionLabel $color={pink.m700}>Source</SectionLabel>
-            <Pre>{`const useWindowSize = () => {
-  const [size, setSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
-  useEffect(() => {
-    const handler = () =>
-      setSize({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
-  return size;
+            <Pre>{`const subscribe = (onChange) => {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+};
+const getWidth = () => window.innerWidth;
+const getHeight = () => window.innerHeight;
+// There is no window on the server. React uses this for hydration too, then corrects it.
+const getServerSnapshot = () => 0;
+
+const useWindowSize = () => {
+  const width = useSyncExternalStore(subscribe, getWidth, getServerSnapshot);
+  const height = useSyncExternalStore(subscribe, getHeight, getServerSnapshot);
+
+  return useMemo(() => ({ width, height }), [width, height]);
 };`}</Pre>
           </div>
         </CardBody>

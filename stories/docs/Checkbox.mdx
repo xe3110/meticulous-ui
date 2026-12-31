@@ -1,12 +1,19 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as CheckboxStories from '../Checkbox.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Atoms/Checkbox' of={CheckboxStories} />
 
 # Checkbox
 
 A controlled checkbox input with a label and configurable accent color. Can be imported as `meticulous-ui/components/Input/Checkbox`.
+
+<WhatsNew version='4.1.1'>
+
+- **`aria-label` and `aria-labelledby` reach the checkbox itself**, so screen readers announce them. They used to stay on the wrapper.
+
+</WhatsNew>
 
 ## Default
 

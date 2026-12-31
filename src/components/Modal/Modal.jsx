@@ -6,6 +6,7 @@ import grey from '../../colors/grey';
 import white from '../../colors/white';
 import getShades from '../../tokens/getShades';
 import { themeVar } from '../../tokens/theme';
+import { getFocusOrigin, restoreFocus } from '../Toast/toastFocus';
 import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 
 const fadeIn = keyframes`
@@ -210,7 +211,7 @@ const Modal = ({
     if (isOpen) {
       clearTimeout(closeTimerRef.current);
       // remember what was focused before opening
-      triggerRef.current = document.activeElement;
+      triggerRef.current = getFocusOrigin();
       setShouldRender(true);
       setIsClosing(false);
     } else {
@@ -219,7 +220,7 @@ const Modal = ({
         setIsClosing(false);
         setShouldRender(false);
         // restore focus to the element that opened the modal
-        triggerRef.current?.focus();
+        restoreFocus(triggerRef.current);
       }, 220);
     }
     return () => clearTimeout(closeTimerRef.current);
@@ -254,7 +255,10 @@ const Modal = ({
 
   const handleKeyDown = useCallback(
     (e) => {
-      if (e.key === 'Escape') onClose?.();
+      if (e.key === 'Escape') {
+        e.preventDefault(); // handled here, so a toast stays open
+        onClose?.();
+      }
       handleTabKey(e);
     },
     [onClose, handleTabKey]

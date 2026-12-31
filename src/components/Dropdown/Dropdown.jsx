@@ -355,6 +355,7 @@ const Dropdown = ({
         }
         break;
       case 'Escape':
+        e.preventDefault(); // handled here, so a toast stays open
         setOpen(false);
         break;
       default:

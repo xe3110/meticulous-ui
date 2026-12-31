@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../../Spinner/Spinner';
 import white from '../../../colors/white';
@@ -138,9 +138,12 @@ const FileUploader = ({
   accept,
   isMultiple,
   onChange,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...rest
 }) => {
   const inputRef = useRef(null);
+  const labelId = useId();
   const { m400: $selectedColor, m500: $hoverColor, m600: $activeColor } = getPalette(theme) ?? blue;
   const { height: $height, width: $width, font: $font } = SIZE[size] || {};
   const enabledTxtClr = labelColor || ['white', 'yellow'].includes(theme) ? grey.m600 : white;
@@ -172,7 +175,10 @@ const FileUploader = ({
         disabled,
         $isLoading: isLoading,
       }}
+      role='button'
       tabIndex={0}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy && label ? `${ariaLabelledBy} ${labelId}` : ariaLabelledBy}
       aria-disabled={disabled}
       onKeyDown={handleKeyDown}
     >
@@ -191,6 +197,7 @@ const FileUploader = ({
       <ContentWrapper $isLoading={isLoading}>
         {PrefixIcon && <PrefixIcon color={txtClr} size={$font + 19} />}
         <PWrapper
+          id={labelId}
           color={txtClr}
           size={`${$font}rem`}
           $prefixIcon={!!PrefixIcon}

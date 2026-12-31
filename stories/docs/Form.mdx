@@ -1,12 +1,20 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as FormStories from '../Form.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Molecules/Form' of={FormStories} />
 
 # Form
 
 A field-driven form that renders any component per field. Can be imported as `meticulous-ui/components/Form`.
+
+<WhatsNew version='4.1.1'>
+
+- **Labels are linked to their fields.** Clicking a label focuses its field, and the label is the field's name for screen readers.
+- **Your own components** get `aria-labelledby` as a prop. Pass it on to the element that takes focus.
+
+</WhatsNew>
 
 The core design goal is **isolated re-renders**: when the user changes field A, field B does not re-render. Each field owns its own value and error state internally. The parent `Form` collects values through a ref, not state.
 
@@ -267,7 +275,8 @@ The practical result: typing in one field causes exactly one component to re-ren
 
 ## Accessibility
 
-- Labels are rendered as native `<label>` elements.
+- Each `label` names its control through `aria-labelledby`, and clicking it focuses the control. An `aria-label` or `aria-labelledby` in `compProps` takes precedence.
+- A component of your own gets `aria-labelledby` as a prop. Pass it on to the element that takes focus.
 - Mandatory markers use `aria-hidden="true"` so screen readers skip the `*` glyph.
 - Inline error messages use `role="alert"` so they are announced immediately by screen readers.
 - The submit button receives the native `disabled` attribute when `disableUntilValid` is active.

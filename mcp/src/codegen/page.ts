@@ -183,7 +183,7 @@ const isNarrow = useMediaQuery(media.down('md'));`,
   </Content>
 </Shell>`,
       custom: [CARD, '`Shell` and `Content` place the sidebar beside the page.'],
-      notes: ['The library has no charts. Add a chart library if you need them, and use the palettes for its colors.', '`useMediaQuery` needs a browser, so render this page on the client.'],
+      notes: ['The library has no charts. Add a chart library if you need them, and use the palettes for its colors.', '`useMediaQuery` is false during server rendering. Before 4.1.1 it throws there, so render this page on the client.'],
     };
   },
 

@@ -32,6 +32,8 @@ export const mdxToMarkdown = (mdx: string) => {
     .replace(/^(?:import|export) [\s\S]*?;\s*$/gm, '')
     .replace(/<table[\s\S]*?<\/table>/g, table)
     .replace(/<(?:Meta|Canvas|Controls|Stories|Primary|ArgTypes|Source)\b[\s\S]*?\/>/g, '')
+    .replace(/<WhatsNew version='([^']+)'>/g, '**New in $1**')
+    .replace(/<\/WhatsNew>/g, '')
     .replace(/<\/?(?:div|section|br|p)\b[^>]*>/g, '')
     .replace(/\u0000(\d+)\u0000/g, (_, i) => fences[Number(i)])
     .replace(/\n{3,}/g, '\n\n')

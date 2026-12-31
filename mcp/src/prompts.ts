@@ -42,7 +42,7 @@ ${RULES}`,
       text: (a) => `Build a form with meticulous-ui for these fields: ${a.fields}
 
 1. Call generate_form with one entry per field. Set types, options and rules explicitly.
-2. Keep its adapters and aria-labels: they work around confirmed problems.
+2. Keep its adapters: they work around confirmed problems. Keep the aria-labels if the project uses a version before 4.1.1.
 3. For a rule it cannot express, extend that field's validate function, and look for a helper with search_utilities.
 4. Connect onSubmit to the project's own API code. Throw an Error to show a message under the form.
 

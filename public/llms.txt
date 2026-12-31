@@ -1,6 +1,6 @@
 # meticulous-ui
 
-> A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications. Version 4.1.0. React 18 or later, styled-components 6, ESM only.
+> A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications. Version 4.1.1. React 18 or later, styled-components 6, ESM only.
 
 Import each item from its own path, such as `meticulous-ui/components/Button`, or by name from `meticulous-ui`. Icons are not exported from the root: use `meticulous-ui/components/Icons/<Name>`. Toasts are rendered with `ToastContainer`. There is no `Toast.success()`.
 

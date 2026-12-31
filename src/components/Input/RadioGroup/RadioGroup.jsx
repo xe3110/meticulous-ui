@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import PropTypes from 'prop-types';
 import getShades from '../../../tokens/getShades';
 import { themeVar } from '../../../tokens/theme';
@@ -37,8 +38,10 @@ const RadioGroup = ({
   label,
   ariaLabel,
   name,
+  'aria-labelledby': ariaLabelledBy,
   ...rest
 }) => {
+  const legendId = useId();
   const { isDark } = useDarkMode();
   const shades = getShades(theme ?? color, isDark) ?? getShades(blue, isDark);
   const shade = isDark ? { m500: shades.accent, m800: shades.accent } : shades;
@@ -64,10 +67,11 @@ const RadioGroup = ({
     <Wrapper
       role='radiogroup'
       aria-label={!label ? ariaLabel : undefined}
+      aria-labelledby={ariaLabelledBy && label ? `${ariaLabelledBy} ${legendId}` : ariaLabelledBy}
       $isHorizonatal={isHorizonatal}
       {...rest}
     >
-      {label && <legend>{label}</legend>}
+      {label && <legend id={legendId}>{label}</legend>}
       {options.map(renderOption)}
     </Wrapper>
   );

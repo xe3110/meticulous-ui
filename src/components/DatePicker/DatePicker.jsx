@@ -618,7 +618,7 @@ const DatePicker = ({
   );
 
   return (
-    <Wrapper $scope={scope} {...rest}>
+    <Wrapper role='group' $scope={scope} {...rest}>
       {showSelectedDisplay && (
         <SelectedDisplay>
           {mode === MODE.RANGE ? (

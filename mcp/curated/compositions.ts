@@ -215,7 +215,7 @@ export default function MembersTable() {
     title: 'Form in a dialog',
     terms: ['form in modal', 'edit dialog', 'create dialog', 'modal form'],
     uses: ['Modal', 'Form', 'Input', 'Button', 'isEmail', 'useDisclosure'],
-    explanation: "Form renders its own submit button when `onSubmit` is set, so the dialog needs no footer. Each field gets a unique `name` and an `aria-label`, because Form's labels are not tied to their controls.",
+    explanation: "Form renders its own submit button when `onSubmit` is set, so the dialog needs no footer. Each field gets a unique `name` and an `aria-label`, because Form ties its labels to the controls only since 4.1.1.",
     code: `import type { FormFieldDef } from 'meticulous-ui';
 import Button from 'meticulous-ui/components/Button';
 import Form from 'meticulous-ui/components/Form';

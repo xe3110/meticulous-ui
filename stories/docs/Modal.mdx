@@ -1,12 +1,19 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
 import * as ModalStories from '../Modal.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Atoms/Modal' of={ModalStories} />
 
 # Modal
 
 A Modal renders in a portal over the page. It can be imported as `meticulous-ui/components/Modal`.
+
+<WhatsNew version='4.1.1'>
+
+- **Works with an open Toast.** One <kbd>Esc</kbd> closes either the dialog or the toast, and closing the dialog does not take focus from a toast.
+
+</WhatsNew>
 
 Supports an optional title (string or React element), body content, footer, keyboard dismissal (`Esc`), overlay click to close, animated open/close transitions, and a mobile bottom-sheet mode.
 

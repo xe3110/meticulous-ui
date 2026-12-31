@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useId, useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import getShades from '../../../tokens/getShades';
 import { themeVar } from '../../../tokens/theme';
@@ -71,9 +71,12 @@ const Checkbox = ({
   tabIndex,
   innerShade: innerShadeOverride,
   outerShade: outerShadeOverride,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...rest
 }) => {
   const [focused, setFocused] = useState(false);
+  const labelId = useId();
 
   const { isDark } = useDarkMode();
   const shade = getShades(theme ?? color, isDark) ?? getShades(blue, isDark);
@@ -114,6 +117,8 @@ const Checkbox = ({
         onBlur={focusHandler(false)}
         disabled={disabled}
         tabIndex={tabIndex}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy && label ? `${ariaLabelledBy} ${labelId}` : ariaLabelledBy}
       />
       <Box
         $value={value}
@@ -124,7 +129,7 @@ const Checkbox = ({
         $outerShade={outerShade}
         aria-hidden='true'
       />
-      <P color={textColor} size='1.92rem'>
+      <P id={labelId} color={textColor} size='1.92rem'>
         {label}
       </P>
     </Wrapper>

@@ -1,4 +1,4 @@
-# meticulous-ui 4.1.0: full API reference
+# meticulous-ui 4.1.1: full API reference
 
 A comprehensive React UI component library with a wide range of customizable components, icons, colors, and utilities for building modern web applications.
 
@@ -31,9 +31,7 @@ export default function App() {
 - **ToastContainer does not remove expired toasts, and `duration` is in seconds.** A dismissed toast hides itself but stays in the array you passed. `ToastContainer` has no `setToasts` prop. `duration` is in seconds and defaults to 5. Give each toast an `onExpire` that filters it out of state by `id`. Pass `duration: 5`, not `duration: 5000`.
 - **Form values are typed as strings but can be other types.** `validate` and `onSubmit` are typed with `string`. At runtime Checkbox and Switch give booleans, DatePicker gives a Date, Selectbox gives an array, and any untouched field is an empty string. Form reads `event.target.value`, so FileUploader gives the browser's fake path and not the File. Narrow the value before using it. Wrap FileUploader in a small adapter that calls `onChange(Array.from(e.target.files ?? []))`.
 - **Switch does not take its value from Form.** Form passes `value`, but Switch reads `checked`. The switch still reports changes, but a default value is not shown. Use Checkbox, which reads `value`, or wrap Switch: `({ value, onChange }) => <Switch checked={value === true} onChange={onChange} />`.
-- **Form labels are not tied to their controls.** Form renders `<label>` without `htmlFor`, so clicking it does not focus the field and screen readers do not announce it as the field name. Pass `'aria-label'` in the field's `compProps`.
 - **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
-- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
 - **`width` on Button and FileUploader is a number of rem.** The value is followed by `rem` in the CSS. `width={20}` means 20rem, and `width='100%'` becomes the invalid `100%rem`. Pass a unitless number. For a full-width button, size it in rem: these components have no fluid width.
 - **Components look 1.6 times too large without RootComponent.** Sizes are in rem and assume 1rem = 10px. RootComponent sets the root font size to 62.5% and the body to 1.6rem. Without it, 1rem is the browser default of 16px. Wrap the app once in `<RootComponent>`. In an app whose other CSS relies on 16px rem, that CSS shrinks, so convert it or move it to px.
 - **DatePicker reads `value` and `rangeValue` only once.** They set the first selection. Later changes from the parent are ignored. Change its `key` to reset it: `<DatePicker key={date?.getTime() ?? 0} value={date} />`.
@@ -42,7 +40,6 @@ export default function App() {
 - **The `white` palette is a plain string.** `meticulous-ui/colors/white` is '#FFFFFF' at runtime, but its type says it has shades, so `white.m500` compiles and gives undefined. Use `white` directly as a color.
 - **Icons are not exported from the package root.** `import { Search } from 'meticulous-ui'` fails. The barrel `meticulous-ui/components/Icons` has a default export with every icon, but no types for it. Import each icon from its own file: `import Search from 'meticulous-ui/components/Icons/Search'`.
 - **The package has no "use client" directive.** In the Next.js App Router, rendering its components from a Server Component fails. Add `'use client'` at the top of the file that imports from meticulous-ui.
-- **`useMediaQuery` and `useWindowSize` throw during server rendering.** They read `window` during the first render. Use them only in components rendered on the client, such as with `next/dynamic` and `ssr: false`, or use CSS media queries through `media` from `meticulous-ui/tokens`.
 - **The package is ESM only since 3.11.6.** Versions 3.7.0 to 3.11.5 also shipped a CommonJS build. `require("meticulous-ui")` no longer works, and Jest needs to transform the package. Import it from ES modules. In Jest, add `transformIgnorePatterns: ['/node_modules/(?!meticulous-ui)']` with a transformer such as babel-jest, or use Vitest.
 - **Version 3.12.3 has no JavaScript in it.** The npm package 3.12.3 contains only package.json, the README, assets and types, so nothing can be imported. Install 3.12.4 or later.
 - **styled-components 6 must be installed once.** It is a peer dependency. If it is missing, imports fail. With two copies, styles can go missing. Run `npm install styled-components@^6`, then check `npm ls styled-components` shows one version.
@@ -132,6 +129,7 @@ import { Toast } from 'meticulous-ui';
 | `title` | `string` |  | Primary notification text |
 | `subtitle` | `string` |  | Secondary detail text shown below the title |
 | `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+| `hasFocusRing` | `boolean` | `false` | Shows the browser's focus outline around a toast opened with the keyboard. Defaults to false. |
 | `hasClockwiseRotation` | `unknown` | `false` | **Missing from the types.** Reverses the progress ring rotation direction |
 
 Also accepts `React.HTMLAttributes<HTMLDivElement>`.
@@ -140,7 +138,9 @@ Also accepts `React.HTMLAttributes<HTMLDivElement>`.
 
 - `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
 - The timer pauses while the pointer is over a toast
-- Closing a toast early needs a pointer: the close icon is not a focusable button
+- A toast takes focus when it appears. When it closes, focus returns to the element that had it, if its focus was visible (`:focus-visible`) and the user has not moved focus elsewhere
+- <kbd>Esc</kbd> closes the focused toast, or the newest one when focus is elsewhere. An open
+- <kbd>Tab</kbd> from the toast reaches its close button, which shows an outline
 
 ### Example: Show toasts from state
 
@@ -189,6 +189,7 @@ import { ToastContainer } from 'meticulous-ui';
 | --- | --- | --- | --- |
 | `toasts` (required) | `ToastItem[]` | `[]` | Array of toast config objects, each with `{ id, type, title, subtitle, duration, onExpire }` |
 | `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
+| `hasFocusRing` | `boolean` | `false` | Shows the browser's focus outline around a toast opened with the keyboard. Defaults to false. |
 
 Also accepts `React.HTMLAttributes<HTMLDivElement>`.
 
@@ -207,7 +208,9 @@ Also accepts `React.HTMLAttributes<HTMLDivElement>`.
 
 - `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
 - The timer pauses while the pointer is over a toast
-- Closing a toast early needs a pointer: the close icon is not a focusable button
+- A toast takes focus when it appears. When it closes, focus returns to the element that had it, if its focus was visible (`:focus-visible`) and the user has not moved focus elsewhere
+- <kbd>Esc</kbd> closes the focused toast, or the newest one when focus is elsewhere. An open
+- <kbd>Tab</kbd> from the toast reaches its close button, which shows an outline
 
 ### Example: Show toasts from state
 
@@ -1426,7 +1429,6 @@ import { Form } from 'meticulous-ui';
 ### Known problems
 
 - **Form values are typed as strings but can be other types.** `validate` and `onSubmit` are typed with `string`. At runtime Checkbox and Switch give booleans, DatePicker gives a Date, Selectbox gives an array, and any untouched field is an empty string. Form reads `event.target.value`, so FileUploader gives the browser's fake path and not the File. Narrow the value before using it. Wrap FileUploader in a small adapter that calls `onChange(Array.from(e.target.files ?? []))`.
-- **Form labels are not tied to their controls.** Form renders `<label>` without `htmlFor`, so clicking it does not focus the field and screen readers do not announce it as the field name. Pass `'aria-label'` in the field's `compProps`.
 
 ### Props
 
@@ -1456,7 +1458,8 @@ Also accepts `Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'>`. Forw
 
 ### Accessibility
 
-- Labels are rendered as native `<label>` elements.
+- Each `label` names its control through `aria-labelledby`, and clicking it focuses the control. An `aria-label` or `aria-labelledby` in `compProps` takes precedence.
+- A component of your own gets `aria-labelledby` as a prop. Pass it on to the element that takes focus.
 - Mandatory markers use `aria-hidden="true"` so screen readers skip the `*` glyph.
 - Inline error messages use `role="alert"` so they are announced immediately by screen readers.
 - The submit button receives the native `disabled` attribute when `disableUntilValid` is active.
@@ -1947,7 +1950,6 @@ import { Input } from 'meticulous-ui';
 ### Known problems
 
 - **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
-- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
 
 ### Props
 
@@ -1966,8 +1968,8 @@ import { Input } from 'meticulous-ui';
 | `helperText` | `string` | `''` | Shows beneath the input box, can be an error statement as well. |
 | `background` | `string` | `'transparent'` | Defines background color of Input box |
 | `outerBackground` | `string` | `themeVar('surface', white)` | Defines background color of Label, when over Input box line |
-| `leftIcon` | `string` |  | Icon component placed on the left inside the input box. |
-| `rightIcon` | `string` |  | Icon component placed on the right inside the input box. |
+| `leftIcon` | `React.ComponentType<IconProps>` |  | Icon component, such as `Search`. |
+| `rightIcon` | `React.ComponentType<IconProps>` |  | Icon component, such as `Search`. |
 | `placeholder` | `string` |  |  |
 | `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
 
@@ -2018,7 +2020,6 @@ import { Textarea } from 'meticulous-ui';
 ### Known problems
 
 - **Input and Textarea ids come from `name`.** The element id is `input-<name>` or `textarea-<name>`, and `name` defaults to `input` or `textarea`. Fields without a name share one id, so labels point to the wrong field. Give every Input and Textarea on the page a unique `name`.
-- **`leftIcon` and `rightIcon` on Input and Textarea are typed as string but need a component.** The implementation renders the value as a component. A string such as 'Search' produces an unknown HTML element and no icon. Pass the icon component. In TypeScript, cast it: `leftIcon={Search as unknown as string}`.
 
 ### Props
 
@@ -2039,8 +2040,8 @@ import { Textarea } from 'meticulous-ui';
 | `isResizeNone` | `boolean` |  | Boolean prop, if true then cannot resize Textarea |
 | `rows` | `string \| number` | `'2'` | Defines the height of the Textarea |
 | `cols` | `string \| number` | `'20'` | Defines the width of the Textarea |
-| `leftIcon` | `string` |  |  |
-| `rightIcon` | `string` |  |  |
+| `leftIcon` | `React.ComponentType<IconProps>` |  | Icon component, such as `Search`. |
+| `rightIcon` | `React.ComponentType<IconProps>` |  | Icon component, such as `Search`. |
 | `placeholder` | `string` |  |  |
 | `isDark` | `boolean` |  | Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when omitted. Since 4.0.0. |
 | `type` | `unknown` |  | **Missing from the types.** |
@@ -2938,7 +2939,7 @@ export default function MembersTable() {
 
 ## Form in a dialog
 
-Form renders its own submit button when `onSubmit` is set, so the dialog needs no footer. Each field gets a unique `name` and an `aria-label`, because Form's labels are not tied to their controls.
+Form renders its own submit button when `onSubmit` is set, so the dialog needs no footer. Each field gets a unique `name` and an `aria-label`, because Form ties its labels to the controls only since 4.1.1.
 
 ```tsx
 import type { FormFieldDef } from 'meticulous-ui';

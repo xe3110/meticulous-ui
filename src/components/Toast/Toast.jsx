@@ -17,6 +17,8 @@ import grey from '../../colors/grey';
 import { themeVar } from '../../tokens/theme';
 import { DarkModeScope, useDarkMode } from '../ThemeProvider/darkMode';
 
+import { useToastFocus } from './toastFocus';
+
 // constants
 import { COLOR_MAP, DARK_COLOR_MAP, INFO, ERROR, SUCCESS, WARNING } from './constants';
 
@@ -77,6 +79,7 @@ const ToastWrapper = styled.div`
   padding: 0.64rem 2.56rem;
   box-shadow: rgba(0, 0, 0, 0.14) 0px 3px 8px;
   transition: all 0.5s ease;
+  ${({ $hasFocusRing }) => !$hasFocusRing && 'outline: none;'}
 
   &.fade-in {
     opacity: 1;
@@ -216,7 +219,11 @@ const timerProgress = keyframes`
   to   { stroke-dashoffset: 0; }
 `;
 
-const CloseButtonContainer = styled.div`
+const CloseButtonContainer = styled.button`
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -351,7 +358,12 @@ const Logo = ({ type, $main, $side }) => {
 
 const EMPTY_TOASTS = [];
 
-export const ToastContainer = ({ toasts = EMPTY_TOASTS, isDark: isDarkProp, ...rest }) => {
+export const ToastContainer = ({
+  toasts = EMPTY_TOASTS,
+  isDark: isDarkProp,
+  hasFocusRing = false,
+  ...rest
+}) => {
   const { isDark, scope } = useDarkMode(isDarkProp, { isPortal: true });
   const [allToasts, setAllToasts] = useState(toasts);
   const [isMounted, setIsMounted] = useState(false);
@@ -367,12 +379,12 @@ export const ToastContainer = ({ toasts = EMPTY_TOASTS, isDark: isDarkProp, ...r
   if (!isMounted) return null;
 
   const renderToasts = ({ type, id, title, subtitle, duration, onExpire = noop }, i) => (
-    <Toast {...{ type, title, subtitle, duration }} key={id} onExpire={onExpire} />
+    <Toast {...{ type, title, subtitle, duration, hasFocusRing }} key={id} onExpire={onExpire} />
   );
 
   return createPortal(
     <DarkModeScope value={isDark}>
-      <ToastsContainer $scope={scope} {...rest}>
+      <ToastsContainer data-toast-container='' $scope={scope} {...rest}>
         {[...allToasts].reverse().map(renderToasts)}
       </ToastsContainer>
     </DarkModeScope>,
@@ -383,6 +395,8 @@ export const ToastContainer = ({ toasts = EMPTY_TOASTS, isDark: isDarkProp, ...r
 ToastContainer.propTypes = {
   /** Dark colors when true, light when false. Follows the surrounding component or ThemeProvider when not set */
   isDark: PropTypes.bool,
+  /** Shows the browser's focus outline around a toast opened with the keyboard. Defaults to `false` */
+  hasFocusRing: PropTypes.bool,
   /** Array of toast config objects, each with `{ id, type, title, subtitle, duration, onExpire }` */
   toasts: PropTypes.arrayOf(
     PropTypes.shape({
@@ -396,15 +410,8 @@ ToastContainer.propTypes = {
   ),
 };
 
-const remove = (setFadeOut, setShow, onExpire) => () => {
-  setFadeOut(true);
-  setTimeout(() => {
-    setShow(false);
-    onExpire();
-  }, 500);
-};
-
 const Toast = ({
+  hasFocusRing = false,
   type = INFO,
   visible = true,
   duration = 5,
@@ -423,10 +430,28 @@ const Toast = ({
   const timerRef = useRef(null);
   const remainingRef = useRef((duration - 0.5) * 1000);
   const startTimeRef = useRef(null);
+  const isClosingRef = useRef(false);
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
+
+  const close = () => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    clearTimeout(timerRef.current);
+    setFadeOut(true);
+    setTimeout(() => {
+      isClosingRef.current = false;
+      setShow(false);
+      onExpireRef.current();
+    }, 500);
+  };
+
+  const wrapperRef = useToastFocus(show && !fadeOut, close);
 
   const startTimer = (ms) => {
+    if (isClosingRef.current) return;
     startTimeRef.current = Date.now();
-    timerRef.current = setTimeout(remove(setFadeOut, setShow, onExpire), ms);
+    timerRef.current = setTimeout(close, ms);
   };
 
   useEffect(() => {
@@ -455,6 +480,9 @@ const Toast = ({
   if (show) {
     return (
       <ToastWrapper
+        ref={wrapperRef}
+        tabIndex={-1}
+        $hasFocusRing={hasFocusRing}
         $bg={bg}
         $scope={scope}
         role={type === ERROR ? 'alert' : 'status'}
@@ -470,7 +498,7 @@ const Toast = ({
           <Title>{title}</Title>
           {subtitle && <Subtitle>{subtitle}</Subtitle>}
         </Message>
-        <CloseButtonContainer onClick={remove(setFadeOut, setShow, onExpire)}>
+        <CloseButtonContainer type='button' aria-label='Close notification' onClick={close}>
           <ProgressRing
             aria-hidden='true'
             viewBox='0 0 28 28'
@@ -482,11 +510,7 @@ const Toast = ({
             <circle cx='14' cy='14' r='12' />
             <circle cx='14' cy='14' r='12' />
           </ProgressRing>
-          <Close
-            aria-label='Close notification'
-            size={13}
-            color={themeVar('textSecondary', grey.m600)}
-          />
+          <Close aria-hidden='true' size={13} color={themeVar('textSecondary', grey.m600)} />
         </CloseButtonContainer>
       </ToastWrapper>
     );
@@ -504,6 +528,8 @@ Toast.propTypes = {
   duration: PropTypes.number,
   /** Called when the toast auto-dismisses or is closed */
   onExpire: PropTypes.func,
+  /** Shows the browser's focus outline around the toast opened with the keyboard. Defaults to `false` */
+  hasFocusRing: PropTypes.bool,
   /** Reverses the progress ring rotation direction */
   hasClockwiseRotation: PropTypes.bool,
   /** Primary notification text */

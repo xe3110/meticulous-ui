@@ -75,14 +75,22 @@ const Example = () => {
         `,
       },
     },
-    controls: { include: ['isDark'] },
+    controls: { include: ['isDark', 'hasFocusRing'] },
     actions: { disable: true },
   },
-  argTypes: { isDark: isDarkArgType },
+  args: { hasFocusRing: false },
+  argTypes: {
+    isDark: isDarkArgType,
+    hasFocusRing: {
+      control: 'boolean',
+      description: "Shows the browser's focus outline around a toast opened with the keyboard",
+      table: { defaultValue: { summary: 'false' } },
+    },
+  },
 };
 
 // Default story
-export const Default = () => {
+export const Default = ({ hasFocusRing }) => {
   const [toasts, setToasts] = useState([]);
   const [duration, setDuration] = useState(5);
 
@@ -94,7 +102,7 @@ export const Default = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.28rem' }}>
-      <ToastContainer toasts={toasts} />
+      <ToastContainer toasts={toasts} hasFocusRing={hasFocusRing} />
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
         <label htmlFor='duration' style={{ fontSize: '1.4rem', fontWeight: 500 }}>
           Duration (s):
@@ -152,6 +160,24 @@ export const ClockwiseRotation = () => (
 );
 
 ClockwiseRotation.storyName = 'Has Clockwise Rotation';
+
+export const FocusRing = Default.bind({});
+FocusRing.args = { hasFocusRing: true };
+FocusRing.storyName = 'Has Focus Ring';
+FocusRing.parameters = {
+  docs: {
+    source: {
+      language: 'jsx',
+      code: `
+import { ToastContainer } from 'meticulous-ui/components/Toast';
+
+const App = () => (
+  <ToastContainer hasFocusRing toasts={toasts} />
+);
+`,
+    },
+  },
+};
 
 export const Dark = darkStory(
   Default,

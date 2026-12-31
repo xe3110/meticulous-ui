@@ -64,7 +64,8 @@
   "3.12.2",
   "3.12.4",
   "4.0.0",
-  "4.0.1"
+  "4.0.1",
+  "4.1.0"
  ],
  "exports": {
   "Button": [
@@ -2706,6 +2707,20 @@
    "prop": "theme",
    "from": "'light' | 'dark'",
    "to": "ThemeColor | ColorShades | 'light' | 'dark'"
+  },
+  {
+   "version": "4.1.0",
+   "component": "Button",
+   "prop": "leftIcon",
+   "from": "React.ReactNode",
+   "to": "React.ReactNode | React.ComponentType<IconProps>"
+  },
+  {
+   "version": "4.1.0",
+   "component": "Button",
+   "prop": "rightIcon",
+   "from": "React.ReactNode",
+   "to": "React.ReactNode | React.ComponentType<IconProps>"
   }
  ],
  "peerDependencies": [

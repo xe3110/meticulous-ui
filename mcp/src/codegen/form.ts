@@ -288,7 +288,7 @@ ${b.needsRef ? `  const formRef = useRef${isTs ? '<FormHandle>' : ''}(null);
 
   const notes = [
     'Form checks every field on submit, shows each error under its field, scrolls to the first one, and calls `onSubmit` only when all pass.',
-    'Every field has its own `aria-label` or label, because Form does not tie its labels to the controls.',
+    'Every field has its own `aria-label` or label, because Form ties its labels to the controls only since 4.1.1.',
   ];
   if (!isPlain) notes.push('Form types its values as strings. The casts give each field the type it really has at runtime; a field the user never touched is an empty string.');
   if (customCode.length) notes.push('Small adapter components are included for fields that do not follow the `value` and `onChange` contract of Form.');

@@ -217,6 +217,8 @@ const Selectbox = ({
   isLoadingMore = false,
   loaderColor,
   isDark: isDarkProp,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...rest
 }) => {
   const { isDark, scope } = useDarkMode(isDarkProp);
@@ -228,6 +230,9 @@ const Selectbox = ({
 
   const listboxId = useId();
   const triggerId = useId();
+  const valueId = useId();
+  // A name replaces the content of a button, so the number of selected items is added to it
+  const name = ariaLabelledBy ?? (ariaLabel ? triggerId : undefined);
   const containerRef = useRef(null);
   const menuRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -359,6 +364,7 @@ const Selectbox = ({
         if (opt && !opt.disabled) handleToggleOption(opt.value);
         break;
       case 'Escape':
+        e.preventDefault(); // handled here, so a toast stays open
         setOpen(false);
         break;
       default:
@@ -436,6 +442,8 @@ const Selectbox = ({
         <Box
           id={triggerId}
           role='button'
+          aria-label={ariaLabel}
+          aria-labelledby={name && `${name} ${valueId}`}
           onClick={toggle}
           $isOpen={isOpen}
           $border={border}
@@ -447,7 +455,7 @@ const Selectbox = ({
           aria-disabled={isDisabled || undefined}
           aria-activedescendant={activeIndex !== -1 ? getOptionId(activeIndex) : undefined}
         >
-          <PWrapper color={value.length > 0 ? TEXT : MUTED} size='1.92rem'>
+          <PWrapper id={valueId} color={value.length > 0 ? TEXT : MUTED} size='1.92rem'>
             {displayLabel}
           </PWrapper>
           <ChevronDownWrapper color={MUTED} size={22} $isOpen={isOpen} aria-hidden />

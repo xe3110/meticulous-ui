@@ -207,7 +207,7 @@ const OtpInput = ({
   const tabStopIndex = firstEmpty === -1 ? length - 1 : firstEmpty;
 
   return (
-    <OTPWrapper onPaste={handlePaste} $scope={scope} {...rest}>
+    <OTPWrapper role='group' onPaste={handlePaste} $scope={scope} {...rest}>
       {otp.map(
         renderNums({
           inputsRef,

@@ -1,12 +1,22 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 
 import * as ToastStories from '../Toast.stories';
+import WhatsNew from './WhatsNew';
 
 <Meta title='Organisms/Toast' of={ToastStories} />
 
 # Toast
 
 Displays brief, non-blocking notifications at the edge of the screen. Four types are supported: `success`, `info`, `warning`, and `error`. Can be imported as `meticulous-ui/components/Toast`.
+
+<WhatsNew version='4.1.1'>
+
+- **Takes focus while open.** When the toast closes, focus returns to the element that visibly had it, such as a text field or a button reached with <kbd>Tab</kbd>. A button clicked with the mouse is not focused again.
+- **<kbd>Esc</kbd> closes it**, one toast per press.
+- **The close icon is a button**, so <kbd>Tab</kbd> reaches it.
+- **No outline by default.** Set `hasFocusRing` to show one around the focused toast.
+
+</WhatsNew>
 
 Keep the toasts in state and pass them to `ToastContainer`. There is no `Toast.success()` or similar.
 
@@ -15,6 +25,12 @@ Click the buttons in the preview below to trigger each toast type.
 ## Default
 
 <Canvas of={ToastStories.Default} />
+
+## Focus outline
+
+A toast shows no outline while it has focus. Set `hasFocusRing` on `ToastContainer` to show the browser's outline, which appears when the toast was opened with the keyboard.
+
+<Canvas of={ToastStories.FocusRing} />
 
 ## Dark
 
@@ -64,6 +80,18 @@ Set `isDark` on `ToastContainer`; its toasts follow.
         Dark colors when true, light when false. Follows the surrounding component or ThemeProvider
         when not set
       </td>
+    </tr>
+    <tr>
+      <td>
+        <code>hasFocusRing</code>
+      </td>
+      <td>
+        <code>boolean</code>
+      </td>
+      <td>
+        <code>false</code>
+      </td>
+      <td>Shows the browser's focus outline around a toast opened with the keyboard</td>
     </tr>
   </tbody>
 </table>
@@ -145,4 +173,7 @@ Set `isDark` on `ToastContainer`; its toasts follow.
 
 - `error` toasts have `role="alert"` and `aria-live="assertive"`; the other types have `role="status"` and `aria-live="polite"`
 - The timer pauses while the pointer is over a toast
-- Closing a toast early needs a pointer: the close icon is not a focusable button
+- A toast takes focus when it appears. When it closes, focus returns to the element that had it, if its focus was visible (`:focus-visible`) and the user has not moved focus elsewhere
+- <kbd>Esc</kbd> closes the focused toast, or the newest one when focus is elsewhere. An open
+  `Modal`, `Dropdown`, `Selectbox` or `Tooltip` that has focus takes the key first
+- <kbd>Tab</kbd> from the toast reaches its close button, which shows an outline

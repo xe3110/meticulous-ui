@@ -1,18 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
+
+const subscribe = (onChange) => {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+};
+const getWidth = () => window.innerWidth;
+const getHeight = () => window.innerHeight;
+// There is no window on the server. React uses this for hydration too, then corrects it.
+const getServerSnapshot = () => 0;
 
 const useWindowSize = () => {
-  const [size, setSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
+  const width = useSyncExternalStore(subscribe, getWidth, getServerSnapshot);
+  const height = useSyncExternalStore(subscribe, getHeight, getServerSnapshot);
 
-  useEffect(() => {
-    const handler = () => setSize({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
-
-  return size;
+  return useMemo(() => ({ width, height }), [width, height]);
 };
 
 export default useWindowSize;
